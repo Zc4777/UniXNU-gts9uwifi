@@ -1,0 +1,24 @@
+{
+  "recovery_version": 172,
+  "identical_to_original": true,
+  "AP_sha256": "db6e61c86ae9b057f45d1e1d183b83da22c49221a226fe6b5aa752fca14a4ba7",
+  "AP_bytes": 100669440,
+  "userdata_included": false,
+  "withdrawn_version": 173,
+  "hardware_report": "user: no serial enumeration, stalls at Apple logo",
+  "USB_regression_evidence": {
+    "wrong_backend_sha256": "47931a830eb927d0bb56797526ea0f0fd483f6dbe5194ae111bf3c3456d49b34",
+    "correct_backend_sha256": "ef56ad88ebac5cda42aeacfb3e48bc67ae55fee049bcf1303097460b8fe8ce19",
+    "repeater_marker_present_in_v172_binary": true,
+    "repeater_marker_missing_in_v173_binary": true,
+    "partial_cold_start_strings_remain_in_v173": true
+  },
+  "Apple_logo_cause": "unconfirmed: no new serial capture; withdraw charger/MUIC/ADC and audio changes together for recovery",
+  "restored_sources": {
+    "AudioProbe.cpp": "bf876be3d007eb71ebc59b0531ca7acf2e6a9c36b53e8a7959f11bcb89440891",
+    "GtsBattery167.cpp": "0a8106247a83b96b18ab6c70d317262f0c0bb4e04efecb5e4f98ec4ca5af7e25",
+    "usb/Dwc3.c": "16681b8e405b0d3862cb3289005f210b80b5bea2cc33adc26b2258d18ab9cea6",
+    "tests/test_dwc3.c": "8fe809c2e9c73775952b999150e33f66ec6d37e820e0342f2f839a53bc418110"
+  },
+  "limits": "172 previously booted and supplied serial; v172 audio and unplug/replug issues remain. Current recovery boot awaits user flash."
+}

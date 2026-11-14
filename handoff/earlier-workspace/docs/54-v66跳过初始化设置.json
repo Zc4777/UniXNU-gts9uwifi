@@ -1,0 +1,74 @@
+{
+  "status": "validated_setup_skip_candidate_hardware_pending",
+  "kernel_sha256": "88986102d8b2908b3a7387f4671d6f9974e8f99af66e1d6bc27eb6d753496a75",
+  "tar_sha256": "03c7ae2fafdd8f96a4db1bf0718e33a1ee8f1a76d961e0e715180756d392587c",
+  "efi_changes": [
+    "EFI/UniXNU/Payloads/kernel.macho",
+    "EFI/UniXNU/unixnu.toml"
+  ],
+  "changes": "after writable persistent Data mounts, before launchd: merge only Setup completion and mini-buddy flags into two preference files",
+  "preferences": {
+    "com.apple.purplebuddy": {
+      "SetupDone": true,
+      "SetupFinishedAllSteps": true,
+      "SetupVersion": 11,
+      "daemonizeNeedsToRun": false
+    },
+    "com.apple.purplebuddy.notbackedup": "seven documented mini-buddy flags false"
+  },
+  "safety": "first original backed up via exclusive, fsynced staging then atomic exclusive rename; merged temporary file fsynced and atomically replaces original; unrelated bplist objects/keys retained; symlink, cross-mount, readonly, unsupported/corrupt files refused; existing first backup never overwritten",
+  "persistence": "flags persist on Data; reflashing old boot does not undo preferences; original backup suffix .unixnu-setup66-backup, zero-byte backup means original absent",
+  "unchanged": [
+    "no userdata image, format or reset",
+    "activation, password and keystore behavior",
+    "v65 performance policy",
+    "v64 physical sidekeys and touch",
+    "original Apple executable hashes and signed system inputs",
+    "root authentication and 3E CPU/memory"
+  ],
+  "tests": {
+    "plist": {
+      "passed": true,
+      "valid_fixtures_merged_and_unrelated_keys_preserved": 23,
+      "conservative_refusals": 1,
+      "malformed_fuzz_cases": 2500,
+      "ASan_UBSan": true,
+      "idempotent_and_input_unchanged": true,
+      "header_sha256": "e8e5434e31817e0ce77e27756f1b07b308291878638102f277b00cc26a7d0619",
+      "hardware_not_verified": true
+    },
+    "policy": {
+      "passed": true,
+      "actual_policy_body_sha256": "69754bf130c6c941157f8251a01af4db5562b570818308d2169b19c2e2fd17d8",
+      "ASan_UBSan": true,
+      "cases": [
+        "TEST status=0 scenario=0",
+        "TEST status=0 scenario=1",
+        "TEST status=30 scenario=2",
+        "TEST status=5 scenario=3",
+        "TEST status=5 scenario=4",
+        "TEST status=5 scenario=5",
+        "TEST status=22 scenario=6",
+        "TEST status=40 scenario=7",
+        "TEST status=22 scenario=8"
+      ],
+      "missing_preferences_and_repeat_boot_checked": true,
+      "original_backup_and_unrelated_preferences_preserved": true,
+      "kernel_API_and_ownership_checks_substituted_for_host": true,
+      "real_host_file_IO_used": true,
+      "hardware_skip_not_verified": true
+    },
+    "original_Apple_text_and_boot_tar_roundtrip": true
+  },
+  "expected_logs": [
+    "GTSSETUP66 preference=purplebuddy status=0",
+    "GTSSETUP66 preference=minibuddy status=0",
+    "GTSSETUP66 policy-status=0 before-launchd=1"
+  ],
+  "instructions_zh": "Odin AP 只刷 boot-skip-setup-v66-3E.tar，不刷 userdata。首次启动会先保存两个原偏好文件备份再合并设置完成标志。USB 保持连接，启动约2分钟后短按电源键唤醒，观察是否进入桌面。",
+  "references": [
+    "https://unixnu.com/guide/skip-setup",
+    "https://github.com/dipa-studio/ios-sweet/blob/main/tools/sweet-root-tweaks.py"
+  ],
+  "limits": "hardware desktop outcome pending; only binary plist root dictionaries up to 256 entries / 64KiB supported; insufficient reference width rejected; backups are preference backups, not a full Data backup; no guarantee of desktop/app readiness"
+}

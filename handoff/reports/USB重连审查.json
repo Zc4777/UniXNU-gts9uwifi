@@ -1,0 +1,9 @@
+{
+  "firmware_changed": false,
+  "hardware_commands_sent": false,
+  "source_sha256": "16681b8e405b0d3862cb3289005f210b80b5bea2cc33adc26b2258d18ab9cea6",
+  "model": "actual172/174 DWC3 source with controlled MMIO/DMA peer",
+  "confirmed_defect": "recovery resets softwareevent_offset but hardware producer stays at old position",
+  "result": "current-usb-recovery-audit: /mnt/c/Users/Zc4777/Documents/Codex/2026-11-13/f-tab-s9-ultra-wifi-172-2/work/recovery-from173/withdrawn173-test_dwc3.c:311: int main(void): Assertion `dwc3_recover(dev)==0 && producer==0' failed.",
+  "limit": "proves recovery defect, not which controller/Type-C state occurred during the physical cable unplug"
+}

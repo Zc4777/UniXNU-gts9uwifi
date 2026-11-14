@@ -1,0 +1,42 @@
+{
+  "version": 177,
+  "base": 176,
+  "AP_sha256": "ffdd7f7ec53c0830b01942e1e64c26aa83cbd70a54b16a151904b9fb68fb711f",
+  "AP_bytes": 100669440,
+  "hardware_tested": false,
+  "userdata_included": false,
+  "changed_existing_sources": [
+    "package/GtsGmuStartup74.cpp",
+    "package/GtsGmuPreflight74.h",
+    "package/WifiProbe.cpp",
+    "scripts/build-gts-legacy-display.py"
+  ],
+  "added_sources": [
+    "package/GtsWifiPreflight177.h",
+    "package/GtsGmuFirmware177.h"
+  ],
+  "USB_and_charging_unchanged": true,
+  "original_OS_executable_unchanged": true,
+  "payload_changes": [
+    "EFI/UniXNU/Payloads/kernel.macho"
+  ],
+  "GPU": {
+    "change": "isolated canonical DATA source decoded to owned lifetime allocation, full SHA256 and 15-block preflight retained",
+    "hardware_acceleration_restored": "pending serial verification"
+  },
+  "wifi": {
+    "change": "memory-only BAR/BHI/MHI inspection and read-only apps SMMU resource inventory",
+    "SMMU_writes": 0,
+    "DMA_enabled": false,
+    "firmware_loaded": false,
+    "network_interface_published": false,
+    "official_firmware_hashes_verified": true
+  },
+  "checks": {
+    "host_startup_negative_cases": 24,
+    "host_decoder_negative_cases": 8,
+    "host_parser_extents": 66844,
+    "host_pcie_cases": 27,
+    "packed_ARM64_groups": 4
+  }
+}

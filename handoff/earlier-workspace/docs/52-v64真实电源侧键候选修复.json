@@ -1,0 +1,33 @@
+{
+  "status": "validated_functional_candidate_hardware_pending",
+  "kernel_sha256": "b4e926e5f84293f2ec19b4735f90f1212c34c0794f76d763d030c6e1a26f030e",
+  "tar_sha256": "d76e0602618048e24db3e27ef2782c55d0eb6e9aebec26b49c20651c3e78d4c7",
+  "efi_changes": [
+    "EFI/UniXNU/Payloads/kernel.macho"
+  ],
+  "feature": "real PMK8550 PON Power and Volume Down -> separate Consumer HID device -> native event parser; no generated press",
+  "hardware": "stock SM-X910 DT SID0 PON_HLOS 0x1300; subtype9 required; RT_STS 0x10 bits7/6; only observer read-command writes",
+  "input": "20ms read interval, two stable successful samples before changes; retry failed HID submission; stop after three consecutive bus errors; held-report cancellation on teardown/fault",
+  "checks": {
+    "original_Apple_text_unchanged": true,
+    "kernel_configuration_unchanged": true,
+    "display_ABI_slots": 358,
+    "HIDDevice_ABI_slots": 207,
+    "event_driver_ABI_slots": 220,
+    "touch_descriptor_and_report_encoder_unchanged": true,
+    "boot_metadata_and_ADT_unchanged": true,
+    "Data_mount_persistence_config_unchanged": true,
+    "host_ASan_UBSan_and_descriptor_checks_passed": true
+  },
+  "unchanged": "v63 migration bypass, keystore behavior, root authentication, 3E CPU/memory, UFS and original display driver",
+  "instructions_zh": "Odin AP 只刷本包，保留 userdata；USB 保持连接，启动约2分钟后短按一次电源键并松开，等5秒后从底边上滑；不要长按或组合按键。",
+  "expected_logs": [
+    "GTSKEY64 ready=1",
+    "GTSKEY64 parser-ready=1",
+    "GTSKEY64 physical=80 mask=2 hid=0",
+    "GTSKEY64 native-keyboard-event=1",
+    "GTSKEY64 physical=0 mask=0 hid=0",
+    "GTSPOWER64"
+  ],
+  "limitations": "Hardware reads/native parser consumption/screen wake remain unverified; not a proven black-screen fix. Volume Up not implemented. No GPU or protected keybag added."
+}

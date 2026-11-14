@@ -1,0 +1,258 @@
+{
+  "date": "2026-11-14",
+  "maintenance": "stopped",
+  "device": "Samsung Galaxy Tab S9 Ultra Wi-Fi SM-X910 / gts9uwifi / SM8550-AC",
+  "last_artifact": "boot-wifi-driver-v205.tar",
+  "last_artifact_sha256": "7e60b771f6e72964c2937693a101283595ff01e77af9fb236a3ceea0482db5d0",
+  "core": {
+    "commit": "5e839fb26be0332a521e870b6bf0bcdf82520409",
+    "upstream": "https://github.com/UniXNU/UniXNU.git",
+    "working_tree_status": "M components.toml\n M docs/drivers/adreno-metal.md\n M docs/drivers/adreno740.md\n M docs/drivers/apple-key-store-state.md\n M docs/drivers/arm-cpu.md\n M docs/drivers/gop-framebuffer.md\n M docs/drivers/sheng-hid-input.md\n M docs/zh/drivers/adreno-metal.md\n M docs/zh/drivers/adreno740.md\n M docs/zh/drivers/apple-key-store-state.md\n M docs/zh/drivers/arm-cpu.md\n M docs/zh/drivers/gop-framebuffer.md\n M docs/zh/drivers/sheng-hid-input.md\n m drivers/Adreno740\n m drivers/AdrenoMetal\n m drivers/AppleKeyStoreState\n m drivers/ArmCpu\n m drivers/ArmDTPlatform\n m drivers/DarwinBoot\n m drivers/GopFramebuffer\n m drivers/RamBlock\n ? kits/VerifiedRoot\n M profiles/os/ipados-17.7.11-21H461/profile.toml\n M scripts/build-arm-driver.py\n M scripts/build-sheng-source-drivers.py\n M scripts/build-xnu-4k-baseline.sh\n M scripts/data/adreno-compiler-inputs.json\n M scripts/linux/setup-toolchain.py\n M scripts/prepare-xnu-source.py\n M scripts/unixnu/devicetree.py\n?? package/GtsLegacyDisplay.cpp\n?? patches/mesa/turnip-darwin-initial-fault-baseline.patch\n?? patches/mesa/turnip-darwin-published-plugin-wire.patch\n?? patches/xnu/zzzz-gts9uwifi-bringup.patch\n?? patches/xnu/zzzz-gts9uwifi-console.patch",
+    "deleted_files": []
+  },
+  "modules": [
+    {
+      "path": "handoff/modules/ShengUfs",
+      "original_location": "ShengUfs",
+      "commit": "99d8bcd3e43dd24fc3c8437c67b5d4cc71ab94d0",
+      "upstream": "https://github.com/UniXNU/ShengUfs.git",
+      "working_tree_status": "M GccUfs.h\n M NativeUfs.cpp\n M README.md\n M RootCommands.h\n M RootQueue.h\n M RootTransportLayout.h\n M SmmuTakeover.h\n M tests/RootCommands.cpp\n M tests/RootCommandsBridge.cpp\n M tests/RootWindowRead.cpp\n M tests/SmmuTakeover.cpp\n?? LinkAdoption.h\n?? LinkWake.h\n?? QcomUniproMode.h\n?? QcomUtpTimer.h\n?? RootAuthorization.h\n?? UfsExitWait.h\n?? UfsLogPolicy.h\n?? UfsMemCore.h\n?? UfsPhyRestore.h\n?? UfsRailProbe.h\n?? UfsRefClock.h\n?? UfsRpmhPower.h\n?? UfsSymbolClock.h\n?? UfsUniproClock.h\n?? UicCommand.h\n?? tests/RootAuthorization.cpp"
+    },
+    {
+      "path": "handoff/modules/QcomXnuUsbDebug-gts175",
+      "original_location": "QcomXnuUsbDebug-gts175"
+    },
+    {
+      "path": "handoff/modules/Ath12kWifi",
+      "original_location": "Ath12kWifi",
+      ".source-revision.json": {
+        "repo": "UniXNU/Ath12kWifi",
+        "revision": "5f7f5a8a9f02f7ab45ed10a2f226e348c519a838",
+        "archive_sha256": "f545d9f341411ddb34ea678de221f55c10f332d65861df382db45d78a1cd85d0"
+      }
+    },
+    {
+      "path": "handoff/modules/upstream200/Adreno740",
+      "original_location": "tools/gts-upstream200/Adreno740",
+      "upstream": "https://github.com/UniXNU/Adreno740.git",
+      "upstream_commit": "54b41b8f59e90a167f6f75160739c5f825945fbc"
+    },
+    {
+      "path": "handoff/modules/upstream200/AdrenoMetal",
+      "original_location": "tools/gts-upstream200/AdrenoMetal",
+      "upstream": "https://github.com/UniXNU/AdrenoMetal.git",
+      "upstream_commit": "73d582fd4d5772b1f5fa83581a25077a16f2b6cd"
+    },
+    {
+      "path": "handoff/modules/upstream200/ArmCpu",
+      "original_location": "tools/gts-upstream200/ArmCpu",
+      "commit": "d90e457b8392623853ec85c860feef546c767621",
+      "upstream": "https://github.com/UniXNU/ArmCpu.git",
+      "working_tree_status": "UU ArmCpu.cpp\nM  README.md\n?? ArmCpuStartupPlan.h\n?? ArmCpuStartupReady.h",
+      "upstream_commit": "d90e457b8392623853ec85c860feef546c767621"
+    },
+    {
+      "path": "handoff/modules/upstream200/ArmDTPlatform",
+      "original_location": "tools/gts-upstream200/ArmDTPlatform",
+      "upstream": "https://github.com/UniXNU/ArmDTPlatform.git",
+      "upstream_commit": "e8bd8d5de395c6cbc00d762c1bef57dbd15a448d"
+    },
+    {
+      "path": "handoff/modules/upstream200/GopFramebuffer",
+      "original_location": "tools/gts-upstream200/GopFramebuffer",
+      "upstream": "https://github.com/UniXNU/GopFramebuffer.git",
+      "upstream_commit": "b0d812d578efa2acb005b66f73168891719af09a"
+    },
+    {
+      "path": "handoff/modules/upstream200/ArmSmmu4K",
+      "original_location": "tools/gts-upstream200/ArmSmmu4K",
+      "upstream": "https://github.com/UniXNU/ArmSmmu4K.git",
+      "upstream_commit": "83969cd874503e65997ff7639f7dcf3d0a92cd17"
+    },
+    {
+      "path": "handoff/modules/upstream200/AdrenoFirmware",
+      "original_location": "tools/gts-upstream200/AdrenoFirmware",
+      "upstream": "https://github.com/UniXNU/AdrenoFirmware.git",
+      "upstream_commit": "20ad3d7aca14bd46aecab6335c780f5413fa054b"
+    },
+    {
+      "path": "handoff/modules/upstream200/AdrenoPM4",
+      "original_location": "tools/gts-upstream200/AdrenoPM4",
+      "upstream": "https://github.com/UniXNU/AdrenoPM4.git",
+      "upstream_commit": "282606b528b2595bc4274ea7490b62b323f35a5f"
+    },
+    {
+      "path": "handoff/modules/upstream200/sm8550",
+      "original_location": "tools/gts-upstream200/sm8550",
+      "upstream": "https://github.com/UniXNU/UniXNU-sm8550-common",
+      "upstream_commit": "2dc650ca76ae38715cd0712e60a44b14fe251745"
+    },
+    {
+      "path": "handoff/modules/core-local/Adreno740",
+      "original_location": "UniXNU/drivers/Adreno740",
+      "commit": "a9a2cbb43b89d672e2921e19721a6438b738b17f",
+      "upstream": "https://github.com/UniXNU/Adreno740.git",
+      "working_tree_status": "M NativeAdrenoGpuContext.cpp\n M NativeAdrenoMemory.h\n M NativeAdrenoSubmit.cpp\n M NativeAdrenoVm.cpp\n M README.md"
+    },
+    {
+      "path": "handoff/modules/core-local/AdrenoMetal",
+      "original_location": "UniXNU/drivers/AdrenoMetal",
+      "commit": "a0f0287be80a5d8aef5c6b97a6cab62129e152bd",
+      "upstream": "https://github.com/UniXNU/AdrenoMetal.git",
+      "working_tree_status": "M README.md"
+    },
+    {
+      "path": "handoff/modules/core-local/AppleKeyStoreState",
+      "original_location": "UniXNU/drivers/AppleKeyStoreState",
+      "commit": "42ff83e08b2265fe741d4adaf084bebe003452ba",
+      "upstream": "https://github.com/UniXNU/AppleKeyStoreState.git",
+      "working_tree_status": "M README.md"
+    },
+    {
+      "path": "handoff/modules/core-local/ArmCpu",
+      "original_location": "UniXNU/drivers/ArmCpu",
+      "commit": "93a5030c5d983d0ef90f0fca93879d6e36ad1ba8",
+      "upstream": "https://github.com/UniXNU/ArmCpu.git",
+      "working_tree_status": "M ArmCpu.cpp\n M README.md\n?? ArmCpuStartupPlan.h\n?? ArmCpuStartupReady.h"
+    },
+    {
+      "path": "handoff/modules/core-local/ArmDTPlatform",
+      "original_location": "UniXNU/drivers/ArmDTPlatform",
+      "commit": "417ff95d6a6e8607ddea9309ec45c3bfd4a67c60",
+      "upstream": "https://github.com/UniXNU/ArmDTPlatform.git",
+      "working_tree_status": "M ArmDTPlatform.cpp"
+    },
+    {
+      "path": "handoff/modules/core-local/DarwinBoot",
+      "original_location": "UniXNU/drivers/DarwinBoot",
+      "commit": "3c75734014cdab0acd9541e88057b7606ee7ae08",
+      "upstream": "https://github.com/UniXNU/DarwinBoot.git",
+      "working_tree_status": "M DarwinBootPkg/Driver/DarwinBoot.c\n M DarwinBootPkg/Driver/DarwinBoot.inf\n M DarwinBootPkg/Driver/WindowSize.h\n M Test/window-size.c\n?? Test/__pycache__/"
+    },
+    {
+      "path": "handoff/modules/core-local/GopFramebuffer",
+      "original_location": "UniXNU/drivers/GopFramebuffer",
+      "commit": "19ef3a75ad2c53da85b8d923553d922716fce377",
+      "upstream": "https://github.com/UniXNU/GopFramebuffer.git",
+      "working_tree_status": "M README.md"
+    },
+    {
+      "path": "handoff/modules/core-local/RamBlock",
+      "original_location": "UniXNU/drivers/RamBlock",
+      "commit": "4be2d7eb05ef5a98126c91e0302c149140c0e3e1",
+      "upstream": "https://github.com/UniXNU/RamBlock.git",
+      "working_tree_status": "M README.md\n M Test/seeddisk.cpp\n M Test/sparse.cpp"
+    },
+    {
+      "path": "handoff/modules/core-local/VerifiedRoot",
+      "original_location": "UniXNU/kits/VerifiedRoot",
+      "commit": "974f043d0c71ba2e60331483a41c6c6d35274ee3",
+      "upstream": "https://github.com/UniXNU/VerifiedRoot.git",
+      "working_tree_status": "?? tools/__pycache__/"
+    }
+  ],
+  "private_inputs": [
+    {
+      "path": "package/GtsGmuFirmware177.h",
+      "bytes": 137333,
+      "sha256": "0cd4d45d16c6f92359c4ef4fc5e8e7ef06efb863a5db1c1176d74782516abb0a",
+      "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+    },
+    {
+      "path": "package/GtsGmuFirmware74.h",
+      "bytes": 318595,
+      "sha256": "eee9a4d035a1ca1a9d161b73f747ab1692cfcae22669197e77b85f5875c86d80",
+      "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+    },
+    {
+      "path": "package/GtsGpuSqe85.h",
+      "bytes": 387164,
+      "sha256": "bb3becafd0f77f2ff1e14b6831fd075d1a9f81f0797587dee92a27e0fe0a1760",
+      "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+    },
+    {
+      "path": "package/GtsGpuSqe86.h",
+      "bytes": 157434,
+      "sha256": "e4bcbfc5cab6c6c69198ae469772b97be8d80438255c22013c8f45faea1b1826",
+      "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+    },
+    {
+      "path": "package/GtsGpuSqe87.h",
+      "bytes": 157530,
+      "sha256": "20d1aefc1d4a447e1fd6cb949bce60debe515a33a4c40aeea3f5b9187282ec9c",
+      "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+    },
+    {
+      "path": "package/GtsGpuZapAsset110.h",
+      "bytes": 25102,
+      "sha256": "1861fb8702e82b1348126c7a176455bcde67b5b737c8260d52a8e9f51f3051fc",
+      "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+    },
+    {
+      "path": "package/GtsWifiFw178-amss.lz4",
+      "bytes": 3472897,
+      "sha256": "0bb091152e03e27f5f50e4bc05e6aa911a41c7ce532e20be5d4e4745e2cb5588",
+      "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+    },
+    {
+      "path": "package/GtsWifiFw178-amss.zlib",
+      "bytes": 3090638,
+      "sha256": "fe573416d8bc0524085a874811cd3e348b2ec017744379203e0629c2f91c99ff",
+      "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+    },
+    {
+      "path": "package/GtsWifiFw178-board.lz4",
+      "bytes": 14947,
+      "sha256": "23a134ec995374d2f9573c25aff43ebc055304b0cfb391ba90429c4dde0d266d",
+      "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+    },
+    {
+      "path": "package/GtsWifiFw178-board.zlib",
+      "bytes": 11737,
+      "sha256": "320aa72751a63f2f2d47b5a5e19e94c09747dee49502abe33aaa0c46c1771a33",
+      "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+    },
+    {
+      "path": "package/GtsWifiFw178-board2.lz4",
+      "bytes": 378781,
+      "sha256": "d6571ceb72c0b3c1d264c9323b1d38c081e9496759997c11a70207d54d040810",
+      "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+    },
+    {
+      "path": "package/GtsWifiFw178-board2.zlib",
+      "bytes": 300799,
+      "sha256": "a5e521b0e49e36bbefbd16a964eb54ecf0d1fb70f6cd7c89a4edcc09f7cfce3c",
+      "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+    },
+    {
+      "path": "package/GtsWifiFw178-m3.lz4",
+      "bytes": 177988,
+      "sha256": "4990093db25cad5cae5e4f0738e8d90dfec71ceead07bccdcaca568e2156141d",
+      "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+    },
+    {
+      "path": "package/GtsWifiFw178-m3.zlib",
+      "bytes": 156533,
+      "sha256": "619df5e43d017b0f2f7bd6a14c6881f861320f3a93b27b93ce99152633ff9cb0",
+      "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+    },
+    {
+      "path": "handoff/history/work/172-white-apple.bin",
+      "bytes": 141379,
+      "sha256": "a148d9aa18bfab4f9a5f79fb18686061a8a1bbfcbdce9ac6bf9cb1c582a23847",
+      "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+    },
+    {
+      "path": "handoff/history/work/serial-v172-review.bin",
+      "bytes": 3297842,
+      "sha256": "c18a82ef5146f3d2b05eca6f8ab4f84b36d69da1c502387e8bef448f9b7d7424",
+      "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+    }
+  ],
+  "notes": [
+    "This is a source handoff, not a tested clean-room rebuild.",
+    "Original checkouts and their Git index states are retained unchanged.",
+    "The ArmCpu snapshot preserves the working file used by the build; its source checkout still has an unmerged index entry.",
+    "No serial device access, firmware build, flash, or post-build test was performed for this handoff."
+  ]
+}

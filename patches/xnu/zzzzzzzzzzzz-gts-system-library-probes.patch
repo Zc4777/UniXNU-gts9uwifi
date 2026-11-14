@@ -1,0 +1,31 @@
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -7049,6 +7049,28 @@
+ 	printf("OWNERCACHE39 stage=%d status=%d authorized=%d readonly=%d selected=%x mounted=%x root=%d flags=%llx\n",
+ 	    native_owner_cache_stage, status, authorized, native_owner_cache_readonly,
+ 	    (unsigned)native_owner_cache_selected_device, (unsigned)native_owner_cache_mounted_device, native_owner_cache_root_recheck, (unsigned long long)native_owner_cache_dyld_flags);
++
++	printf("OWNERUNION47 native=%d mount_flags=%llx original_root=%llx current_root=%llx\n",
++	    native_owner_cache_native_union, (unsigned long long)native_owner_cache_actual_mount_flags,
++	    (unsigned long long)native_owner_cache_original_root, (unsigned long long)native_owner_cache_current_root);
++	if (status == 0 && authorized && native_owner_cache_native_union) {
++		static const char *const paths[] = {
++		    "/usr/lib/libobjc-trampolines.dylib",
++		    "/System/Library/PrivateFrameworks/PlugInKitDaemon.framework/PlugInKitDaemon",
++		    "/sbin/launchd"};
++		for (unsigned i = 0; i < sizeof(paths) / sizeof(paths[0]); ++i) {
++			vnode_t probe = NULLVP;
++			int error = vnode_lookup(paths[i], 0, &probe, vfs_context_current());
++			dev_t device = NODEV;
++			if (!error) {
++				vnode_t dev = vfs_devvp(vnode_mount(probe));
++				if (dev) { device = vnode_specrdev(dev); vnode_put(dev); }
++				vnode_put(probe);
++			}
++			printf("OWNERFILE47 path=%s lookup=%d device=%x systemos=%x\n", paths[i], error,
++			    (unsigned)device, (unsigned)native_owner_cache_selected_device);
++		}
++	}
+ 	__asm__ volatile("" : : "r"(status), "r"(authorized) : "memory");
+ }
+ 

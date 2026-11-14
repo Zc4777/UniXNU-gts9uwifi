@@ -1,0 +1,46 @@
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -7392,11 +7392,21 @@
+ 	if (error) {
+ 		return error;
+ 	}
+-	int resid = 0;
+-	error = vn_rdwr(UIO_WRITE, vp, (caddr_t)(uintptr_t)data, (int)size, 0, UIO_SYSSPACE, IO_NOAUTH | IO_UNIT, vfs_context_ucred(ctx),
+-	    &resid, vfs_context_proc(ctx));
+-	if (!error && resid) {
+-		error = EIO;
++	/* A bridge can be larger than 16MiB. Keep each filesystem write bounded;
++	 * a rejected large IO_UNIT must not disable every boot addon mount. */
++	const uint32_t chunk195 = 64 * 1024;
++	uint64_t written195 = 0;
++	while (!error && written195 < size) {
++		const int length195 = (int)(size - written195 < chunk195 ? size - written195 : chunk195);
++		int resid195 = 0;
++		error = vn_rdwr(UIO_WRITE, vp, (caddr_t)(uintptr_t)(data + written195), length195, (off_t)written195,
++		    UIO_SYSSPACE, IO_NOAUTH | IO_UNIT, vfs_context_ucred(ctx), &resid195, vfs_context_proc(ctx));
++		if (!error && resid195) error = EIO;
++		if (!error) written195 += (unsigned)length195;
++	}
++	if (size > chunk195 || error) {
++		printf("GTSINSTALL195 path=%s write=%llu/%llu chunk=%u error=%d\n", path,
++		    (unsigned long long)written195, (unsigned long long)size, chunk195, error);
+ 	}
+ 	if (!error) {
+ 		struct vnode_attr va;
+@@ -7512,6 +7522,8 @@
+ 		snprintf(path, sizeof(path), "/private/var/ngpu/%s", name);
+ 		uint8_t *data = kalloc_data(size ? size : 1, Z_WAITOK);
+ 		int error = data ? native_gpu_addon_inflate(addon + at, packed, data, size) : ENOMEM;
++		if (error) printf("GTSINSTALL195 path=%s stage=inflate bytes=%llu packed=%llu error=%d\n", path,
++		    (unsigned long long)size, (unsigned long long)packed, error);
+ 		if (!error) {
+ 			error = native_gpu_addon_write(path, data, size, mode, ctx);
+ 			if (error == ENOENT && !(error = native_gpu_addon_parents(p, scratch, path))) {
+@@ -7524,6 +7536,7 @@
+ 		if (error < 0) {
+ 			native_gpu_addon_same++;
+ 		} else if (error) {
++			printf("GTSINSTALL195 path=%s stage=install bytes=%llu error=%d\n", path, (unsigned long long)size, error);
+ 			native_gpu_addon_failed++;
+ 			native_gpu_addon_error = error;
+ 		} else {

@@ -1,104 +1,63 @@
-# Board description of the Xiaomi Pad 6S Pro (sheng, SM8550), read by the unixnu build driver.
+schema_version = 2
 
 [board]
 name = "gts9uwifi"
 soc = "SM8550"
-description = "Samsung Galaxy Tab S9 Ultra (Wi-Fi)"
-kit = "sheng"                      # the package/ of this repository appears as kits/sheng in the build tree
+soc_source = "sm8550"
+os_profile = "ipados-17.7.11-21H461"
+description = "Samsung Galaxy Tab S9 Ultra (Wi-Fi), SM-X910"
+kit = "gts9uwifi"
 
-# The target OS image: the unchanged iPad7,1 iPadOS 17.7.11 restore image. Give --ipsw PATH to use a local file; without
-# it the remote url is read with range requests, only the members that are needed.
-[ipsw]
-url = "https://updates.cdn-apple.com/2025SpringFCS/fullrestores/122-77166/DCA6CFE8-90E9-4B92-880D-3DE171798E40/iPad_Pro_HFR_17.7.11_21H461_Restore.ipsw"
-product = "iPad7,1"
-version = "17.7.11"
-build = "21H461"
-device_class = "j120ap"
-chip_id = 0x8011
-board_id = 12
-fetch = ["KernelCache", "DeviceTree", "StaticTrustCache", "Cryptex1,SystemTrustCache"]   # the small components
-
-[ipsw.sha256]
-"044-76040-038.dmg" = "3f99b859c9728379110b66657c7b15285bcb1925ad8b5726542e2cdcf8b1028d"
-"044-76034-038.dmg" = "b4908cde41d23e6bc05e6af51a2c9eeb00cf0f863a6a18b1600c96a3fd70414f"
-
-# The raw image for the userdata partition: the OS and SystemOS disk images of the IPSW behind a manifest.
-# first_lba and last_lba are the GPT entry "userdata" of LUN 0, read from the tablet.
-[userdata]
-first_lba = 0x2f3840
-last_lba = 0x3d0abfa
-lba_bytes = 4096
-windows = [
-  { name = "OS", component = "OS" },
-  { name = "SystemOS", component = "Cryptex1,SystemOS" },
-]
+[components]
+include = ["ArmDTPlatform", "ArmCpu", "SoftwareAES", "XnuPrelink", "DarwinBoot", "ShengUfs", "RamBlock", "QcomXnuUsbDebug", "GopFramebuffer", "AppleKeyStoreState", "ArmSmmu4K", "Sm8550Platform", "AdrenoPM4", "Ath12kWifi"]
 
 [kernel]
 defconfig = "gts9uwifi_defconfig"
-# Archive builders of the kernel step, in order. Each is a script of the build tree with its arguments. The VerifiedRoot
-# and VirtIO verified bundles are not built here; they need the volume policies of the target image.
+
+# Bring-up set. The storage (ShengUfs), GPU (Adreno740) and legacy display
+# components are not carried by this repository yet; their archives would leave
+# undefined symbols. Add one at a time together with its component and archive.
 archives = [
   "build-corecrypto-14.py",
   "build-corecrypto-14.py --namespace",
-  "build-arm-driver.py ArmDTPlatform",
-  "build-arm-driver.py ArmCpu",
-  "build-arm-driver.py NativeAES",
-  "build-native-aes-bindings.py",
-  "build-arm-driver.py NativeUfs",
-  "build-arm-driver.py NativeVirtioBlock",
-  "build-arm-driver.py NativeRamBlock",
+  "component:ArmDTPlatform",
+  "component:ArmCpu",
+  "component:SoftwareAES",
+  "component:ShengUfs",
+  "component:RamBlock",
+  # CDC-ACM debug console over DWC3: the only log channel that survives the
+  # panel and needs no storage.
+  "component:QcomXnuUsbDebug",
+  # Board stubs for the boot-diagnostic symbols the USB console addresses.
+  "build-gts-stubs.py",
+  # The iOS 17 arm64 path links the legacy NativeUfs driver, which needs the
+  # original IOStorageFamily implementation. Compile it for this profile and fold
+  # the objects into libShengUfs.a, so the kernel's single -force_load brings in
+  # driver and family together. The profile copy carries the two source pins the
+  # builder requires (IOStorageFamily, IOHIDFamily).
+  "build-sheng-source-drivers.py --tree . --device /home/zc4777/unixnu-work/sheng-device --profile /home/zc4777/unixnu-work/profile-17-ufs.toml --touch-firmware /home/zc4777/unixnu-work/touch-dummy.bin",
+  "merge-ufs-family.py",
+  "build-software-aes-bindings.py",
   "build-mockfs-fixture.py",
-  "build-sheng-platform-power.py",
-  "build-boot-progress.py",
   "build-libpthread-kernel.py",
-  "build-arm-driver.py NativeAdreno",
-  "build-native-adreno-kits.py",
-  "build-native-adreno-accelerator.py",
-  "build-native-legacy-display.py",
+  "component:AppleKeyStoreState",
+  "build-gts-dev-keystore60.py",
+  "build-gts-legacy-display.py",
 ]
 
-[kernel.prelink]
-tool = "kits/NativePrelink/emit_prelink.py"
-kernel = "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf"
-kernelcache_sha256 = "f18b4df865405f2a287b84977d7aca745e056d656d9fc9df1662970ce2969de7"
-slide = "-0x1000000"
-early_security_init = "com.apple.driver.AppleMobileFileIntegrity=0xfffffff005ab4ae0"
-roots = [
-  "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib",
-  "com.apple.driver.AppleARMPlatform",
-  "com.apple.driver.AppleARMWatchdogTimer",
-  "com.apple.driver.AppleAudioClockLibs",
-  "com.apple.driver.AppleEffaceableStorage",
-  "com.apple.driver.AppleIISController",
-  "com.apple.driver.AppleM2ScalerCSCDriver",
-  "com.apple.driver.AppleMobileFileIntegrity",
-  "com.apple.driver.ApplePMGR",
-  "com.apple.driver.IODARTFamily",
-  "com.apple.filesystems.apfs",
-  "com.apple.iokit.CoreAnalyticsFamily",
-  "com.apple.iokit.IOAVFamily",
-  "com.apple.iokit.IOAudio2Family",
-  "com.apple.iokit.IOCECFamily",
-  "com.apple.iokit.IOCryptoAcceleratorFamily",
-  "com.apple.iokit.IOGPUFamily",
-  "com.apple.iokit.IOHDCPFamily",
-  "com.apple.iokit.IOMobileGraphicsFamily",
-  "com.apple.iokit.IOReportFamily",
-  "com.apple.iokit.IOSlowAdaptiveClockingFamily",
-  "com.apple.iokit.IOStorageFamily",
-  "com.apple.iokit.IOSurface",
-  "com.apple.kec.Libm",
-  "com.apple.kec.corecrypto",
-  "com.apple.kext.AppleMatch",
-  "com.apple.kext.CoreTrust",
-  "com.apple.security.AppleImage4",
-  "com.apple.security.sandbox",
-  "com.apple.iokit.IOHIDFamily",
-  "com.apple.iokit.IOHIDEventDriver",
-]
+config_fragments = ["arch:configs/common.config", "soc:configs/sm8550.config", "os:configs/ipados.config"]
+
+# The arch, SoC and OS series are what apply UniXNU's XNU patches (sparse
+# prelink, arm64 fixes) at all: the schema 1 layout never ran the patch step,
+# and the kernel panicked in kalloc_type_view_parse on the prelink index.
+patch_series = ["arch:patches/xnu/series", "soc:patches/xnu/series", "os:patches/xnu/series", "device:patches/xnu/series"]
+
+[device_tree]
+source = "device:dts/gts9uwifi.dts"
+include_dirs = ["soc:dts"]
 
 [firmware]
-config = "gts9uwifi"                   # Resources/Configs/sheng.toml in the Mu-Silicium checkout (--uefi)
+config = "gts9uwifi"
 dsc = "Platforms/Samsung/gts9uwifiPkg/gts9uwifi.dsc"
 fd = "Build/gts9uwifiPkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
 preflight = ["scripts/check-gts9uwifi.py"]
@@ -126,96 +85,202 @@ MEMORY_PROTECTION = "TRUE"
 SHIP_MODE = "FALSE"
 BUILDID_STRING = "gts9uwifi-research"
 
-# The ramdisk of the boot image: a FAT volume with the UniXNU config, the kernel, its device tree and
-# the optional trust cache and Data seed. The loader (DarwinBoot) is part of the firmware volume.
+[bootimg]
+# The firmware device tree appended to the kernel. It is not dts/gts9uwifi.dts:
+# the Samsung ABL matches the base tree's root compatible and msm-id/board-id,
+# so the tree comes from the tablet's own vendor_boot image
+# (scripts/fetch-gts9uwifi-dtb.py, run as a preflight).
+dtb = "build/gts9uwifi/gts9uwifi.dtb"
+
+# ABL turns the panel off when the appended tree has no splash reservation.
+[[bootimg.dtb_node]]
+path = "/reserved-memory/splash_region"
+[[bootimg.dtb_node.props]]
+name = "label"
+type = "s"
+value = "cont_splash_region"
+[[bootimg.dtb_node.props]]
+name = "reg"
+type = "x"
+value = ["0x0", "0xb8000000", "0x0", "0x2b00000"]
+
+# ShengBootMemoryDxe scans the root for device_type = "memory"; the base tree
+# carries /memory with a zero reg, so a real window is added here. A new node
+# name is required because `unixnu bootimg` creates nodes with fdtput -c.
+[[bootimg.dtb_node]]
+path = "/memory@80000000"
+[[bootimg.dtb_node.props]]
+name = "device_type"
+type = "s"
+value = "memory"
+[[bootimg.dtb_node.props]]
+name = "reg"
+type = "x"
+value = ["0x0", "0x80000000", "0x0", "0x80000000"]
+
 [payload]
 volume = "GTS9UWIFIESP"
-size_mib = 192
+# 84 MiB, not sheng's 192: the boot partition is 96 MiB and the image also
+# carries gzip(BootShim + FD) and the appended device tree.
+size_mib = 84
 loader = "firmware"
 title = "Boot"
-dram_size = "0x80000000"             # SMEM RAM table observed on the device
-skip_setup_tool = "scripts/seed-data-skip-setup.py"   # used by --skip-setup
-panic_screen = true                  # patch panic() screen output into the payload copy of the kernel
-# The original static/System trust caches, and the owner trust bundle built around them.
+panic_screen = false
+# Probe only: the panic screen and the stage code do not both fit in the
+# kernel's padding (payload-patch: "the padding ends at ..."). The reset
+# marker answers a narrower question first, then the panic screen comes back.
+# Entry probe instead of --no-reset: the kernel draws the stage bands (blue at
+# entry, magenta before the MMU is on) and then, 6 seconds after the MMU is
+# enabled, asks PSCI for a reset. A reboot after that delay is the signal that
+# the CPU got that far; a hang means it died earlier. The frame buffer is not
+# mapped at that point, so time is the only channel.
+# Bisection step 2: the MMU-on probe fired (the tablet rebooted by itself), so
+# ask the next question - does the kernel reach bsd_init()? The reset lands after
+# that call instead of after the MMU is enabled. bsd_init -> vfs_mountroot is
+# as deep as the probe reaches: a reset there means the kernel got to root mount.
 trust_cache_sha256 = [
+  # v38: original StaticTrustCache first, then original SystemTrustCache; no new entries.
+  "7416ca4f8377146626bb284e2133c76bee6cb4e3ee0af5d648b186235a7323a7",
   "7416ca4f8377146626bb284e2133c76bee6cb4e3ee0af5d648b186235a7323a7",
   "8900d6a93d7a59ce1a872a5c081e559f4240a218f97e12d44d22dda46644d68f",
+  # the two caches this tablet's IPSW actually extracts (scripts/../out/ipsw)
+  "9742f3d566369e6c48f63b3dc0740b06c243d13c6650e25bbf44616e13d6d097",
+  "4563bdbf6ed8f72237d45dbba3ccde432634338f95c10d79d5d4631678a97c7c",
 ]
+
+# Bring-up arguments only; the sheng driver arguments (`native-ufs-root`,
+# `sheng-pmgr`, `sheng-touch`, ...) select drivers this image does not contain.
 kernel_args = [
   "-v",
-  "serial=3",
+  "gts-gpu-stage=3",
+  "gts-skip-setup=1",
+  "gts-fb-wc=1",
+  "gts-ui-wait=0",
+  "boot-ui-focus=Setup",
+  "boot-ui-focus2=SpringBoard",
+  "boot-ui-focus3=backboardd",
+  "boot-ui-focus4=securityd",
+  # A DEVELOPMENT kernel gates kprintf() behind disable_kprintf_output; this is
+  # the boot argument that clears it. Output only appears once the video console
+  # is acquired (scripts/patch-kernel-console.py) - a board with no UART has no
+  # other channel.
+  "-enable_kprintf_spam",
+  "cpus=8",
+  "sheng-smp=1",
+  "sheng-smp-gic=1",
+  "armcpu-self-ipi=1",
+  "armcpu-edge=1",
   "debug=0x14e",
   "kt_fixed_zones=120",
-  "offline-legacy-register=1",
+  "armcpu-diagnostics=1",
+  "armcpu-spi-ipi=1",
+  "-no_slto_panic",
+  "ml-timeout-lock-panic-scale=40",
+  # ShengUfs is linked in now: let it own the root device instead of waiting for a
+  # media that nothing publishes.
+  "native-ufs-root=1",
+  "sheng-data-persist=2",
+  "gts-mg-cache-refresh=51",
+  "offline-legacy-phase=4",
   "offline-legacy-gop=1",
+  "offline-legacy-register=1",
   "offline-legacy-unit-scale=2",
   "offline-legacy-pm=1",
   "offline-legacy-validate=1",
   "offline-legacy-transfer=1",
   "offline-legacy-cpu-present=1",
-  "offline-hid-home=1",
-  "offline-hid-input=1",
-  "offline-legacy-phase=4",
-  "offline-mobile-graphics-client=1",
-  "offline-mobile-graphics-load=1",
-  "offline-apfs-load=1",
-  "boot-progress=2",
-  "-apfs_shared_datavolume",
-  "offline-key-events=1",
-  "native-ufs-root=1",
-  "sheng-pmgr=2",
-  "armcpu-diagnostics=1",
-  "sheng-disable-watchdogd=1",
-  "sheng-lite=1",
-  "boot-ui-focus4=SpringBoard",
-  "sheng-smp=1",
-  "sheng-cpufreq=3",
-  "sheng-touch=4",
-  "sheng-aks=1",
-  "sheng-gpu-power=9",
-  "sheng-gpu-metal=1",
-  "sheng-fb-gpu=1",
-  "sheng-banner=0",
-  "sheng-gpu-perf=8",
-  "sheng-gpu-addon=1",
-  "armcpu-spi-ipi=1",
-  "-no_slto_panic",
-  "ml-timeout-lock-panic-scale=40",
-  "sheng-touch-hid=1",
-  "sheng-data-persist=2",
-  "sheng-staged-apps=1",
-  "sheng-buttons=1",
-  "sheng-backlight=1",
-  "sheng-wifi=1",
-  "sheng-vsync=144",
+  "sheng-vsync=120",
+
+  # On bring-up failure, panic with the whole transport diagnostic (stage, HC
+  # CAP/HCS/HCE, UTRL, SMMU stream, OCS) plus the GCC snapshot taken before the
+  # controller is touched. Without it the screen only says "NOP OUT".
+  "native-ufs-diagnostics=1",
+  # USB CDC-ACM debug console (docs/18). The only log channel that
+  # needs neither storage nor a working panel.
+  "qcom-usb-debug=1",
+  "qcom-usb-ctl=1",
 ]
 
-# Fixups of signed text, applied by the kernel after signature validation (patches/xnu/native-text-fixup.patch); they reach it as
-# /chosen/text-fixups, not on the command line. Each is <file name>,<file offset>,<original>,<replacement>, in hex.
 text_fixups = [
-  # +[AWAttentionAwarenessConfiguration initialize] (21H461) only forces +[AWClientPreferences initialize] and deadlocks
-  # SpringBoard startup against it (ABBA between the main thread and Siri's SASMyriadController); it returns at once instead.
   "dyld_shared_cache_arm64.15,421e8bc,28ad1bb0008544f9,c0035fd6008544f9",
-  # PosterBoardServices: PRSPosterPathURLResourceValues and PRSPosterPathFileAttributes require NSFileProtectionNone, which a Data
-  # volume without data protection never reports, so PosterBoard's data store is never viable ("Failed to migrate to Version 61
-  # from 59") and no poster, hence no wallpaper, is ever made. Both dictionaries keep only their first entry (readable / POSIX mode).
   "dyld_shared_cache_arm64.13,1b05bec,44008052,24008052",
   "dyld_shared_cache_arm64.13,1b05b08,44008052,24008052",
-  # BTAudioHALPlugin's factory returns NULL, so audiomxd skips it: with bluetoothd disabled (sheng-lite) the plugin reconnects to the
-  # missing com.apple.BTAudioHALPlugin.xpc in a tight loop (about 2700 times a second, millions of log lines, one core busy).
   "BTAudioHALPlugin,38bec,ffc300d1f44f01a9,000080d2c0035fd6",
 ]
 
 [payload.adt]
-tool = "scripts/make-gts9uwifi-adt.py"
-chip_id = "207"
-owned_memory_size = "0x130000000"
-root_match_volume_uuid = "04769D26-2CA0-4825-B443-E2E5F88300F2"
-cpu_regs = "0,0x100,0x200,0x300,0x400,0x500,0x600,0x700"
 packed_data_ramdisk = true
-persistent_data = true               # sheng-data-persist keeps Data writes, so Data is not ephemeral storage
-ipad_identity = true
-unique_chip_id = "required"          # the platform seed is not stored in any repository
+persistent_data = true
+root_match_volume_uuid = "04769D26-2CA0-4825-B443-E2E5F88300F2"
+chip_id = "207"
+# The 84 MiB payload ramdisk sits in the same 344 MiB run (0x15800000 at
+# 0xBF400000), so a 320 MiB window overlaps it and the window's zeroing eats the
+# payload: reading the kernel file back returns zeros over __PRELINK_TEXT. 192 MiB
+# leaves room for both; the kernel image itself spans only 64 MiB.
+# v41: requested ceiling; loader uses only an actually allocated free run.
+# This does not declare unknown addresses to be RAM.
+owned_memory_size = "0x300000000"
 
-# Image parameters come from the Mu-Silicium device config; [bootimg.image] would override them.
+[userdata]
+# Taken from the tablet's own GPT; verify with tools/device/dump-gts9uwifi.sh
+# before the userdata image is ever written.
+first_lba = 0x375600
+last_lba = 0x3b63ff6
+lba_bytes = 4096
+windows = [
+  { name = "OS", component = "OS" },
+  { name = "SystemOS", component = "Cryptex1,SystemOS" },
+]
 
+[adt.product.string]
+model = "J120AP"
+artwork-display-gamut = "sRGB"
+
+[adt.product.u32]
+thin-bezel = 1
+
+[adt.defaults.u32]
+sleep-disabled = 1
+# No Apple PMGR or SEP: report a virtual platform, so AMFI does not wait for an ApplePMGRNub.
+vmm-present = 1
+# XNU clips desiredvnodes to CONFIG_VNODES; this is its own formula for the owned window.
+# Quoted: an unquoted kern.maxvnodes would parse as a nested table and the ADT
+# writer would try to pack a table as an integer.
+"kern.maxvnodes" = 32768
+
+[adt.chosen.u32]
+# Publish logical UI policy before any original display family caches it.
+display-scale = 2
+display-rotation = 0
+# This SoC has no CTRR: kernel text stays writable by hardware, which XNU must be told.
+kernel-ctrr-to-be-enabled = 0
+
+[adt.buttons.string]
+compatible = "buttons"
+device_type = "buttons"
+
+[adt.buttons.strings]
+button-names = ["hold", "voldown", "volup"]
+
+[adt.buttons.u32]
+home-button-type = 2
+
+[package]
+unixnu = "../UniXNU"
+
+[package.defconfig]
+"ipados-17.7.11-21H461" = "gts9uwifi_defconfig"
+
+
+[[bootimg.dtb_node]]
+path = "/reserved-memory/adspslpi_region@9ea00000"
+[[bootimg.dtb_node.props]]
+name = "reg"
+type = "x"
+value = ["0x0", "0x9ea00000", "0x0", "0x59b4000"]
+[[bootimg.dtb_node]]
+path = "/reserved-memory/gts-audio-dma@d0000000"
+[[bootimg.dtb_node.props]]
+name = "reg"
+type = "x"
+value = ["0x0", "0xd0000000", "0x0", "0x10000"]

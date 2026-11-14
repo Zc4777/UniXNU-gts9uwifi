@@ -1,0 +1,107 @@
+{
+  "plugin": {
+    "passed": true,
+    "platform": "iOS",
+    "minimum": "17.0",
+    "load_dylibs": [
+      "@loader_path/libgts_metal_bridge194.dylib",
+      "/usr/lib/libobjc.A.dylib",
+      "/System/Library/Frameworks/Foundation.framework/Foundation",
+      "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+      "/System/Library/Frameworks/Metal.framework/Metal",
+      "/System/Library/Frameworks/IOSurface.framework/IOSurface",
+      "/usr/lib/libc++.1.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ],
+    "cdhash": "01917e4cc79b6a8d0130f2815407473888705f2b",
+    "code_directories": [
+      {
+        "hash_type": 2,
+        "cdhash": "01917e4cc79b6a8d0130f2815407473888705f2b",
+        "pages": 201,
+        "code_limit": 823248,
+        "flags": 2
+      }
+    ],
+    "entitlements": null,
+    "signature_offset": 823248,
+    "sha256": "079d5dd1317ecc3dcdf7ea98db2a4b5b008c37a36504c737a45c77c65f83e91d",
+    "bytes": 830048
+  },
+  "turnip": {
+    "passed": true,
+    "platform": "iOS",
+    "minimum": "17.0",
+    "load_dylibs": [
+      "/usr/lib/libSystem.B.dylib",
+      "/usr/lib/libz.1.dylib",
+      "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+      "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics",
+      "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+      "/usr/lib/libobjc.A.dylib",
+      "/System/Library/Frameworks/QuartzCore.framework/QuartzCore",
+      "/System/Library/Frameworks/Metal.framework/Metal",
+      "/usr/lib/libc++.1.dylib"
+    ],
+    "cdhash": "4bb7ae31d4cf78f74f749fac14b30cea6d9bc07a",
+    "code_directories": [
+      {
+        "hash_type": 2,
+        "cdhash": "4bb7ae31d4cf78f74f749fac14b30cea6d9bc07a",
+        "pages": 4147,
+        "code_limit": 16985968,
+        "flags": 2
+      }
+    ],
+    "entitlements": null,
+    "signature_offset": 16985968,
+    "sha256": "29928da163e3548c5b10e17c5e3ce6ef9f264685ce6ed3f5338fc32917b64529",
+    "bytes": 17119024
+  },
+  "turnip_imports": [
+    "/usr/lib/libSystem.B.dylib",
+    "/usr/lib/libz.1.dylib",
+    "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+    "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics",
+    "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+    "/usr/lib/libobjc.A.dylib",
+    "/System/Library/Frameworks/QuartzCore.framework/QuartzCore",
+    "/System/Library/Frameworks/Metal.framework/Metal",
+    "/usr/lib/libc++.1.dylib"
+  ],
+  "source": {
+    "core": "7d85ede80092050f4d87f72ac7229bb605ce07fb",
+    "mesa": "85fda3b36405bcaea8bffc64aa4f2651dc90770d",
+    "stage": "/home/zc4777/unixnu-work/tools/gts-turnip199",
+    "patches": {
+      "patches/mesa/freedreno-tools-nir.patch": "77e966b6e9a725892d10889a4d8deeefb03a32ae3a007904868132e56350191f",
+      "patches/mesa/ir3-darwin-build-id.patch": "be3ca7840a16cb7696d8d7e67195c8d097cf0e38a3b5011edc674a5aed9c6975",
+      "patches/mesa/ir3-portable-asm-roundtrip.patch": "bfc5552bc2bd6e1668d75773cce7bf62fd19065e6281bf7da49f9ddfc2e79339",
+      "patches/mesa/offline-adreno-compiler-probe.patch": "b7d7a113beb5ef99edea24858d906194d4b4755c987520545ad2f7f3136bb4fb",
+      "patches/mesa/turnip-darwin-kmd.patch": "300a6be0b076c10e15c701a7d5c5f89f89fbe0bab44837329ed35474bf173861",
+      "patches/mesa/turnip-graphics-cache-feedback.patch": "07f397e38d9acfb0085db4c19567c84fd8a3bcd63d6fd05192857abfbde5aed2",
+      "patches/mesa/turnip-empty-scissor.patch": "dec657626dcd8e8d3f1447e44574f31e4afb8c90b6ebf7d589ba10ee0f8b6461",
+      "patches/mesa/turnip-builtin-shader-pack.patch": "3c606dc99643c3ca3e4736c5783348cd85cbff3fbc55161e53226ab459f34473",
+      "patches/mesa/turnip-host-import-images.patch": "8bc141db41848a59b16493b4ca8a359e0f18f1cad5f14147ff18d15f79c0c3c4",
+      "patches/mesa/turnip-render-mode-for-attachment-memory.patch": "47779b6c8c3b14b6c276f30a252d9730a3e338ba9f8e976fc4b2c63a0e060fc9",
+      "patches/mesa/turnip-gmem-mutable-swap.patch": "98c576038cb0a6ddfd3ee871ebb830639056606819138e1f2de96603fa059767",
+      "patches/mesa/turnip-current-queue-priorities.patch": "25a64d842b26336b052720ababd5fa00ef4c6507351e5b75f51492b768593588",
+      "patches/mesa/turnip-frame-diagnostics.patch": "cd15bbb8f932d564a99300e63d3d6c5a6a714b311596e80619092c5d3fa5e25a",
+      "patches/mesa/turnip-transient-attachments-in-gmem.patch": "afc6a9b2417d4e2ad56f2965971a039c186e37d59fb72352c2de9959edea8f4e",
+      "patches/mesa/turnip-gmem-swap-trace.patch": "e0ffcf1508c2c441d4ad27775219980bcfb6d014fa6017a417ce69f944c0195f",
+      "patches/mesa/turnip-thread-render-mode.patch": "5a567d4c136dae860f0be4880d7446b862c2d1cd48e09b618c761034512c597e",
+      "patches/mesa/turnip-gmem-memory-side-swap.patch": "79168ffd251bfd90bc88027c49bc9eaaab93779e69331bb499f874f6e4e2d183",
+      "patches/mesa/turnip-darwin-submit-cuts.patch": "d8df7d7bd35ded5612e83ded065f0aaba70f1466cfcd9f5bcebeb4aeedbfea33",
+      "patches/mesa/turnip-render-mode-turns.patch": "c9985686bd37840eccd96a0f2872972ba5576a5d5c06afbfbbef313e23b98eec",
+      "patches/mesa/turnip-darwin-keep-device-after-restart.patch": "55824a09087c6efd9eef9d4f505f2edf80441c000f721c7ac31a1b4d68794d65",
+      "patches/mesa/ir3-fragment-consts-leave-pipeline-space.patch": "da2562e395fc3701e0c3d40089e8bdd02862b9fa50e6453af817e9b01de81561",
+      "patches/mesa/turnip-shaders-shared-across-pipeline-caches.patch": "54b2438548f90ee0f9a187725d4d58c31988f24b150f1020d1a9472284f0acee",
+      "patches/mesa/turnip-darwin-sweep-retired-on-cache-miss.patch": "acf17b799ee6954609d370a4a79a9758d82d331ecb1e10704ac658ed4d1c0872"
+    }
+  },
+  "flow": 3,
+  "render_mode": "auto",
+  "concurrent_binning": false,
+  "addon_bytes": 13779688,
+  "hardware_tested": false
+}

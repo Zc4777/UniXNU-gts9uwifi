@@ -1,0 +1,37 @@
+{
+  "repository": "https://git.codelinaro.org/clo/ath-firmware/ath12k-firmware",
+  "revision": "8664bd3e37fd67ac9b5eaf5c1b02f8069b358843",
+  "files": {
+    "amss.bin": {
+      "bytes": 6090816,
+      "sha256": "43aadfd3df887f27de74020273aee484bac6a31dd53068f91baf2a9b094d6a68",
+      "packed_bytes": 3090638,
+      "packed_sha256": "fe573416d8bc0524085a874811cd3e348b2ec017744379203e0629c2f91c99ff"
+    },
+    "m3.bin": {
+      "bytes": 299660,
+      "sha256": "0e72f44df7defc269fe92dcea25d4d409046c04b77d41c510c52879b3dfc1055",
+      "packed_bytes": 156533,
+      "packed_sha256": "619df5e43d017b0f2f7bd6a14c6881f861320f3a93b27b93ce99152633ff9cb0"
+    },
+    "board-2.bin": {
+      "bytes": 2431968,
+      "sha256": "6a98237c743d864773a547e81e23f0c6dc721dcd7331926bee7381e2152e00fd",
+      "packed_bytes": 300799,
+      "packed_sha256": "a5e521b0e49e36bbefbd16a964eb54ecf0d1fb70f6cd7c89a4edcc09f7cfce3c"
+    },
+    "board.bin": {
+      "bytes": 88760,
+      "sha256": "d4f92e9f11bc530d7287f346b96ad3f7e56e6ad6c12f2a0977b267a0ee274a6a",
+      "packed_bytes": 11737,
+      "packed_sha256": "320aa72751a63f2f2d47b5a5e19e94c09747dee49502abe33aaa0c46c1771a33"
+    }
+  },
+  "board_fallback": {
+    "API2_exact_name": "bus=pci,vendor=17cb,device=1107,subsystem-vendor=17cb,subsystem-device=1107,qmi-chip-id=2,qmi-board-id=255",
+    "ELF_wrapper_preserved": true,
+    "from_official_board2": true,
+    "Samsung_HMT2_used": false
+  },
+  "hardware_verified": false
+}

@@ -1,0 +1,19 @@
+[[source]]
+name = "sm8550"
+kind = "soc"
+git = "https://github.com/UniXNU/UniXNU-sm8550-common"
+commit = "a9f45dc60c035084b95463781538380f4c3606c9"
+
+# Official source subset staged before accelerator publication, matching the iPadOS17 component pin.
+[[source]]
+name = "Adreno740"
+kind = "refer"
+git = "https://github.com/UniXNU/Adreno740.git"
+commit = "a9a2cbb43b89d672e2921e19721a6438b738b17f"
+
+# Production wireless stack staged for Samsung X910; board v176 gates endpoint DMA.
+[[source]]
+name = "Ath12kWifi"
+kind = "driver"
+git = "https://github.com/UniXNU/Ath12kWifi.git"
+commit = "5f7f5a8a9f02f7ab45ed10a2f226e348c519a838"

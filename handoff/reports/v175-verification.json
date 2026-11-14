@@ -1,0 +1,36 @@
+{
+  "version": 175,
+  "base": 174,
+  "hardware_tested": false,
+  "userdata_included": false,
+  "wifi_enabled": false,
+  "AP_sha256": "a6847a05362ec68415b71bc00f58cd5b386907b6c6f2889485d4fd50b97fbe34",
+  "AP_bytes": 100669440,
+  "changed_package_sources": [
+    "GtsBattery167.cpp",
+    "GtsCharge175.h"
+  ],
+  "USB_source_differences": [
+    "kernel/QcomXnuUsbDebug.c",
+    "usb/Dwc3.c",
+    "tests/test_domain.c",
+    "tests/test_dwc3.c",
+    "tests/test_usb_control.c"
+  ],
+  "checks": {
+    "charge_cases": 287,
+    "ADC_cases": 10,
+    "USB_models": 28,
+    "USB_worker_recoveries": 105,
+    "packed_ARM64_groups": 4
+  },
+  "limits": [
+    "Only5V switching charging; fixed PD/PPS not implemented",
+    "Current above500mA requires valid Type-C Rp or BC1.2 charging-port classification",
+    "Conservative fuel-gauge die-temperature fallback remains; pack thermistor not implemented",
+    "USB hotplug and positive net charging require hardware validation"
+  ],
+  "payload_changes": [
+    "kernel.macho"
+  ]
+}

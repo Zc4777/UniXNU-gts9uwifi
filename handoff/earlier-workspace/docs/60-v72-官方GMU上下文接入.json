@@ -1,0 +1,185 @@
+{
+  "status": "validated_v72_official_GMU_SMMU_candidate_hardware_pending",
+  "kernel_sha256": "a9f61b6118597583d620af02df2c1962a22a3c48ca27875e07c345481992fa2c",
+  "tar_sha256": "2cdeef6a6c35f7b6ea26af0dca67d563bdee4c2b614f89e4de0d8728fb187134",
+  "efi_changes": [
+    "EFI/UniXNU/Payloads/kernel.macho"
+  ],
+  "source_changes": [
+    "kits/gts9uwifi/GtsGmuContext72.cpp",
+    "kits/gts9uwifi/GtsGpuPlatform72.cpp",
+    "kits/gts9uwifi/GtsLegacyDisplay.cpp",
+    "scripts/build-gts-gmu-context72.py",
+    "scripts/build-gts-legacy-display.py"
+  ],
+  "basis": {
+    "version": 71,
+    "log_sha256": "ae3b0109db851cf466fbd09e652b97a6c28c1d23d98b371bc4e96c82416fac3c",
+    "gpu_lines": [
+      "GTSGPU71 thread=0 stage=ufferLegacy::sta3",
+      "GTSGPU71 begin stage=3 cpu-present-retained=1",
+      "GTSGPU71 enter-window=0 pa=171000 offset=4",
+      "GTSGPU71 enter-window=1 pa=3d90000 offset=9108",
+      "GTSGPU71 write-window=1 offset=9108 value=22f800",
+      "GTSGPU71 write-window=1 offset=9108 value=f822f800",
+      "GTSGPU71 write-window=1 offset=7000 value=80000001",
+      "GTSGPU71 enter-window=0 pa=171000 offset=10",
+      "GTSGPU71 write-window=0 offset=18 value=1",
+      "GTSGPU71 write-window=1 offset=911c value=1",
+      "GTSGPU71 enter-window=1 pa=3d90000 offset=911c",
+      "GTSGPU71 enter-window=2 pa=3da0000 offset=0",
+      "GTSGPU71 base error=0 complete=3 writes=5 step=8 cx-ready=1 smmu-ready=1",
+      "GTSGPU71 smmu scr0=2f0406 id0=4c017e18 id1=40000016 id2=5511 gfsr=0 streams=0 gmu-clock=80002001",
+      "GTSGPU71 enter-window=3 pa=152000 offset=0",
+      "GTSGPU71 enter-window=1 pa=3d90000 offset=1000",
+      "GTSGPU71 enter-window=4 pa=3d6a000 offset=14000",
+      "GTSGPU71 enter-window=5 pa=3d50000 offset=404",
+      "GTSGPU71 enter-window=6 pa=3d9e000 offset=e4",
+      "GTSGPU71 write-window=3 offset=0 value=e1a57f",
+      "GTSGPU71 enter-window=3 pa=152000 offset=0",
+      "GTSGPU71 write-window=1 offset=1010 value=44440016",
+      "GTSGPU71 write-window=1 offset=1014 value=eaaa",
+      "GTSGPU71 write-window=1 offset=1020 value=20485699",
+      "GTSGPU71 write-window=1 offset=1024 value=182261",
+      "GTSGPU71 write-window=1 offset=1028 value=82aa299c",
+      "GTSGPU71 write-window=1 offset=101c value=5",
+      "GTSGPU71 write-window=1 offset=1030 value=3",
+      "GTSGPU71 write-window=1 offset=1034 value=9000",
+      "GTSGPU71 write-window=1 offset=1038 value=34",
+      "GTSGPU71 write-window=1 offset=1000 value=100",
+      "GTSGPU71 write-window=1 offset=1004 value=0",
+      "GTSGPU71 enter-window=1 pa=3d90000 offset=1000",
+      "GTSGPU71 write-window=1 offset=1000 value=104",
+      "GTSGPU71 write-window=1 offset=1004 value=1",
+      "GTSGPU71 write-window=1 offset=1018 value=7",
+      "GTSGPU71 write-window=1 offset=1000 value=c0000005",
+      "GTSGPU71 write-window=1 offset=93ec value=2",
+      "GTSGPU71 write-window=1 offset=93f0 value=505",
+      "GTSGPU71 write-window=1 offset=93ec value=3",
+      "GTSGPU71 write-window=1 offset=93ec value=0",
+      "GTSGPU71 write-window=1 offset=9318 value=2",
+      "GTSGPU71 write-window=1 offset=931c value=303",
+      "GTSGPU71 write-window=1 offset=9318 value=3",
+      "GTSGPU71 write-window=1 offset=9318 value=0",
+      "GTSGPU71 write-window=1 offset=9004 value=1",
+      "GTSGPU71 write-window=1 offset=911c value=1",
+      "GTSGPU71 enter-window=0 pa=171000 offset=154",
+      "GTSGPU71 enter-window=1 pa=3d90000 offset=9148",
+      "GTSGPU71 enter-window=0 pa=171000 offset=154",
+      "GTSGPU71 clocks error=0 step=8 ready=1 writes=26 lock-polls=2 hub-polls=2 gmu-polls=2",
+      "GTSGPU71 sources vote-before=e0257f after=e1a57f pll-before=100 mode=e0000005 op=1 l=44440016 alpha=eaaa hub-before=0 after=505 gmu-before=0 after=303",
+      "GTSGPU71 branches gmu-before=2001 after=2001 ahb=0 cxo=1 hub=1 demet=1 axi=300003 memnoc=3",
+      "GTSGPU71 preflight observed=1 reset=1 hfi=0 rsc-busy=0 retention=0",
+      "GTSGPU71 pll-config=20485699 expected=20485699",
+      "GTSGPU71 enter-window=4 pa=3d6a000 offset=14000",
+      "GTSGPU71 enter-window=6 pa=3d9e000 offset=e4",
+      "GTSGPU71 enter-window=5 pa=3d50000 offset=404",
+      "GTSGPU71 enter-window=4 pa=3d6a000 offset=14600",
+      "GTSGPU71 gmu-state reset=1 retention=0 rsc-busy=0 hfi=0 firmware-started=0 acceleration=0"
+    ],
+    "observed": "PLL readback correct, clocks ready, idle reset-held GMU, no firmware started"
+  },
+  "changes": [
+    "stage official GMU context/allocator/VM and ArmSmmu4K code from pinned components",
+    "after real clock-ready/reset/HFI/RSC/retention checks and empty stream scan: one GMU bank1/asid1/slot2/SID5 bring-up",
+    "retain all page tables and five GMU buffers and full SMMU mapping on all outcomes; log actual register and payload readback",
+    "remove two obsolete counter placeholders now owned by real cache code; optional absent diagnostic pointer adapted to null in generated owned translation unit"
+  ],
+  "components": {
+    "Adreno740": "a9a2cbb43b89d672e2921e19721a6438b738b17f",
+    "ArmSmmu4K": "83969cd874503e65997ff7639f7dcf3d0a92cd17"
+  },
+  "gmu_build": {
+    "objects": [
+      "build/gts-gmu72/ArmSmmu4K.o",
+      "build/gts-gmu72/ArmSmmu4KAudit.o",
+      "build/gts-gmu72/ArmSmmu4KContext.o",
+      "build/gts-gmu72/ArmSmmu4KLive.o",
+      "build/gts-gmu72/ArmSmmu4KMmio.o",
+      "build/gts-gmu72/ArmSmmu4KProgram.o",
+      "build/gts-gmu72/ArmSmmu4KStreams.o",
+      "build/gts-gmu72/ArmSmmu4KTableMemory.o",
+      "build/gts-gmu72/NativeAdrenoCpu.o",
+      "build/gts-gmu72/NativeAdrenoMemory.compat72.o",
+      "build/gts-gmu72/NativeAdrenoSmmuMemory.o",
+      "build/gts-gmu72/NativeAdrenoSmmuContext.o",
+      "build/gts-gmu72/NativeAdrenoGmuMemory.o",
+      "build/gts-gmu72/NativeAdrenoGmuContext.o",
+      "build/gts-gmu72/NativeAdrenoVm.o",
+      "build/gts-gmu72/GtsGmuContext72.o"
+    ],
+    "source_sha256": {
+      "kits/ArmSmmu4K/ArmSmmu4K.c": "0adb19b483e56e723014ed6cfe2c29f9d9735ae2770f62cf0057b22937dbd157",
+      "kits/ArmSmmu4K/ArmSmmu4KAudit.c": "594739cebc43926b1cb0a0e965867bcf1edfb90fab9c51465b65fa47be3755c1",
+      "kits/ArmSmmu4K/ArmSmmu4KContext.c": "fb993f53ef899b9969a71311b61b5dbe9446c515d7a6e6ad7d4840796eb1b6a3",
+      "kits/ArmSmmu4K/ArmSmmu4KLive.c": "de3d7a55c92f825dfa7fe512f84fc146facabcee26af5eb4fdd85898ea1daafa",
+      "kits/ArmSmmu4K/ArmSmmu4KMmio.c": "439e6b50a3431c607611aa3b9af1f4f548e53b2fa1c452645a458c0606f7df38",
+      "kits/ArmSmmu4K/ArmSmmu4KProgram.c": "93df000cefafd06cc46a24f0079a08dda312a74c7f35f901f255efc74e6919ee",
+      "kits/ArmSmmu4K/ArmSmmu4KStreams.c": "359610de6974c1885b4b7bbf72e6b321a013e1cc44200e1a8f566d09722c009a",
+      "kits/ArmSmmu4K/ArmSmmu4KTableMemory.c": "b39d3d4fc292b921672c089e930986345637aa029b422821867c72e7203feb92",
+      "refer/Adreno740/NativeAdrenoCpu.cpp": "b6bb0dc6643a9e580fb0ab8d45d3239827a86f7b576ebadb1fe5fa65b80ee965",
+      "refer/Adreno740/NativeAdrenoMemory.cpp": "130928e5d862d61660ad54af25c363e5477fc6c4d41f3386daf3c8b2f4d1040b",
+      "refer/Adreno740/NativeAdrenoSmmuMemory.cpp": "0318a5ab2710aa64c5d885d76a18c8eecca00e58a0de7d6cb34264960e275040",
+      "refer/Adreno740/NativeAdrenoSmmuContext.cpp": "183df8450e60c355f90eef689f85bd44061f5a36e42920819420fa5d447a3039",
+      "refer/Adreno740/NativeAdrenoGmuMemory.cpp": "54cc3b8749ea157a3918711a386756385f1594036e67094ac14ff4367b9da17b",
+      "refer/Adreno740/NativeAdrenoGmuContext.cpp": "0ed3348b09a9ecac01651beaa7d53b3e225d14413c10b5dfb5bc36a98912fda1",
+      "refer/Adreno740/NativeAdrenoVm.cpp": "bd37a1bf356d59c7232583f1094f61b41ead988efdef6487e5d7975c7a4dfc0e",
+      "kits/gts9uwifi/GtsGmuContext72.cpp": "2de1bf57659d24183903b05eae544e325fc72926bbd4b4b4e0577696604c6d49"
+    },
+    "generated_sha256": {
+      "build/gts-gmu72/NativeAdrenoMemory.compat72.cpp": "7b28e57fee5edb126207cf2b05d98dc0b00d01e2a5568ec272da936649efceb5"
+    },
+    "optional_imports_absent": [
+      "native_pmap_user_mappings"
+    ],
+    "service_linked": false,
+    "firmware_started": false,
+    "hardware": false
+  },
+  "tests": {
+    "passed": true,
+    "results": [
+      {
+        "test": "test_gmuctx",
+        "result": "PASS: 1 complete GMU context bring-up with exact routes and TTBR0, 1 non-FAULT S2CR, 1 ignored context write, 1 enabled-bank refusal, 1 36-bit OAS context, 1 sheng-observed ID2/TCR2 context, 2 ID2 refusals, 5 argument refusals and 1 board entry with a stuck fault status over a software SMMU peer"
+      }
+    ],
+    "source_sha256": {
+      "drivers/Adreno740/NativeAdrenoMemory.cpp": "130928e5d862d61660ad54af25c363e5477fc6c4d41f3386daf3c8b2f4d1040b",
+      "drivers/Adreno740/NativeAdrenoSmmuMemory.cpp": "0318a5ab2710aa64c5d885d76a18c8eecca00e58a0de7d6cb34264960e275040",
+      "drivers/Adreno740/NativeAdrenoSmmuContext.cpp": "183df8450e60c355f90eef689f85bd44061f5a36e42920819420fa5d447a3039",
+      "drivers/Adreno740/NativeAdrenoGmuMemory.cpp": "54cc3b8749ea157a3918711a386756385f1594036e67094ac14ff4367b9da17b",
+      "drivers/Adreno740/NativeAdrenoGmuContext.cpp": "0ed3348b09a9ecac01651beaa7d53b3e225d14413c10b5dfb5bc36a98912fda1",
+      "drivers/Adreno740/NativeAdrenoVm.cpp": "bd37a1bf356d59c7232583f1094f61b41ead988efdef6487e5d7975c7a4dfc0e",
+      "kits/ArmSmmu4K/ArmSmmu4KAudit.c": "594739cebc43926b1cb0a0e965867bcf1edfb90fab9c51465b65fa47be3755c1",
+      "kits/ArmSmmu4K/ArmSmmu4KProgram.c": "93df000cefafd06cc46a24f0079a08dda312a74c7f35f901f255efc74e6919ee",
+      "kits/ArmSmmu4K/ArmSmmu4KMmio.c": "439e6b50a3431c607611aa3b9af1f4f548e53b2fa1c452645a458c0606f7df38",
+      "kits/ArmSmmu4K/ArmSmmu4KContext.c": "fb993f53ef899b9969a71311b61b5dbe9446c515d7a6e6ad7d4840796eb1b6a3",
+      "kits/ArmSmmu4K/ArmSmmu4K.c": "0adb19b483e56e723014ed6cfe2c29f9d9735ae2770f62cf0057b22937dbd157",
+      "kits/ArmSmmu4K/ArmSmmu4KTableMemory.c": "b39d3d4fc292b921672c089e930986345637aa029b422821867c72e7203feb92",
+      "kits/ArmSmmu4K/ArmSmmu4KLive.c": "de3d7a55c92f825dfa7fe512f84fc146facabcee26af5eb4fdd85898ea1daafa",
+      "kits/ArmSmmu4K/ArmSmmu4KStreams.c": "359610de6974c1885b4b7bbf72e6b321a013e1cc44200e1a8f566d09722c009a",
+      "drivers/Adreno740/tests/test_gmuctx.cpp": "948e36d75a4e610da405f49ce757bc442a6349b391866182e7bc737228340b8c"
+    },
+    "hardware": false
+  },
+  "test_limits": "host XNU memory doubles, cache/query services and timing stubs; AArch64 dsb barriers replaced only in host copies; ASan/UBSan enabled, leak checking off because contexts intentionally retained; actual kernel uses real CPU/cache/MMIO code",
+  "unchanged": [
+    "hardware-proven v71 clock constants and ownership checks",
+    "Setup skip, persistent Data, root authentication",
+    "CPU framebuffer, touch, physical keys, 3E CPU/memory",
+    "original Apple code, trust caches, ADT, UEFI, boot args and device tree"
+  ],
+  "expected_logs": [
+    "GTSGMU72 context-step=1",
+    "GTSGMU72 context-status=0 step=7",
+    "GTSGMU72 payload-status=0"
+  ],
+  "instructions_zh": "Odin AP 只刷 boot-gmu-smmu-v72-3E.tar。不刷 userdata。保持 USB 连接，启动约2分钟后检查日志。失败可刷回 boot-gpu-pll-audit-v71-3E.tar 或 boot-skip-setup-v66-3E.tar。",
+  "references": [
+    "https://github.com/UniXNU/Adreno740/tree/a9a2cbb43b89d672e2921e19721a6438b738b17f",
+    "https://github.com/UniXNU/ArmSmmu4K/tree/83969cd874503e65997ff7639f7dcf3d0a92cd17",
+    "https://unixnu.com/porting/gpu"
+  ],
+  "limits": "v72 hardware result pending; GMU held in reset, no firmware release or DMA workload; no accelerator service/Metal/GPU command execution; production fault handling and board RPMh/firmware prerequisites required before firmware start"
+}

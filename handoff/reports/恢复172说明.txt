@@ -1,0 +1,8 @@
+﻿173 已撤回：用户实测 USB 无法枚举、启动停在白苹果。
+已确认173构建显式覆盖到了缺少三星 USB 冷启动/PHY/repeater 补丁的组件副本；最终173镜像也缺少172中的repeater初始化标记。173仍保留部分旧cold-start字符串，因此不能宣称整个冷启动代码全部丢失；具体链接复用还需审计。
+这是173选源回归证据。白苹果根因尚无新日志，不能把两种现象都归因于USB。
+恢复：Odin AP 选择原 F:\Tab S9 Ultra WIFI\out\boot-audio-asp-v172.tar，或本聊天 boot-recovery-original-v172.tar。两者SHA256完全一致。
+只刷AP，不刷userdata、不清空Data。
+172之前已由用户确认可进系统、加键生效；其铃声无声和USB拔插问题仍存在。本次先恢复启动和首次串口连接。
+173新增充电/MUIC/ADC及音频诊断源码已备份并撤回。原173镜像保留为回归证据，不再推荐刷入。
+恢复包SHA256：db6e61c86ae9b057f45d1e1d183b83da22c49221a226fe6b5aa752fca14a4ba7

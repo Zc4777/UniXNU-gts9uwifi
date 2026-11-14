@@ -1,11 +1,20 @@
-# Proprietary files of the Xiaomi Pad 6S Pro (sheng). They stay out of Git: scripts/extract-files.py copies them
-# into .cache/firmware/ (see "unixnu tree"), checks every file against its SHA-256 and refuses any other content.
+# Proprietary files of the Samsung Galaxy Tab S9 Ultra (Wi-Fi), SM-X910.
+# They stay out of Git: scripts/extract-files.py copies them into .cache/firmware/
+# (see "unixnu tree"), checks every file against its SHA-256 and refuses any other content.
 #
 # path|sha256       path relative to the source (a dump directory, a mounted partition, an ssh path or the fetch base)
 # -path|sha256      optional file: a missing one is reported, not an error
 # @fetch BASE       public mirror used when no source is given; BASE + path is the file URL
 #
-@fetch https://raw.githubusercontent.com/ianchb/sheng-firmware/2c1e2729a085c7f0470c855d236e49455c4601f0/
+# No public mirror exists for this tablet's files yet, so nothing is fetched
+# automatically: point scripts/extract-files.py at a dump of /vendor or at the
+# stock firmware package and fill in the digest after the first copy.
 
-# Touch: Novatek NT36532 host-download firmware, N81A panel, CSOT
-novatek/novatek_nt36532_n81a_fw_csot.bin|750508bb4d75472d35ce5852ec8470d66afa6bf4a4274c136b3759034260ef59
+# Touch: the Goodix GT9916 ("berlin") firmware Samsung ships for this panel.
+# The exact path and digest come from the tablet's /vendor/firmware; until then
+# the entry is optional so a tree can be assembled without it.
+#
+# -goodix/gt6936_gts9u.bin|<sha256 from the dump>
+#
+# The sheng Novatek firmware that used to be listed here does not apply: this
+# tablet has a Goodix controller on I2C4 at 0x5d, not a Novatek NT36532 on SPI.

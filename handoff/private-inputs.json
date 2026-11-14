@@ -1,0 +1,98 @@
+[
+  {
+    "path": "package/GtsGmuFirmware177.h",
+    "bytes": 137333,
+    "sha256": "0cd4d45d16c6f92359c4ef4fc5e8e7ef06efb863a5db1c1176d74782516abb0a",
+    "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+  },
+  {
+    "path": "package/GtsGmuFirmware74.h",
+    "bytes": 318595,
+    "sha256": "eee9a4d035a1ca1a9d161b73f747ab1692cfcae22669197e77b85f5875c86d80",
+    "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+  },
+  {
+    "path": "package/GtsGpuSqe85.h",
+    "bytes": 387164,
+    "sha256": "bb3becafd0f77f2ff1e14b6831fd075d1a9f81f0797587dee92a27e0fe0a1760",
+    "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+  },
+  {
+    "path": "package/GtsGpuSqe86.h",
+    "bytes": 157434,
+    "sha256": "e4bcbfc5cab6c6c69198ae469772b97be8d80438255c22013c8f45faea1b1826",
+    "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+  },
+  {
+    "path": "package/GtsGpuSqe87.h",
+    "bytes": 157530,
+    "sha256": "20d1aefc1d4a447e1fd6cb949bce60debe515a33a4c40aeea3f5b9187282ec9c",
+    "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+  },
+  {
+    "path": "package/GtsGpuZapAsset110.h",
+    "bytes": 25102,
+    "sha256": "1861fb8702e82b1348126c7a176455bcde67b5b737c8260d52a8e9f51f3051fc",
+    "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+  },
+  {
+    "path": "package/GtsWifiFw178-amss.lz4",
+    "bytes": 3472897,
+    "sha256": "0bb091152e03e27f5f50e4bc05e6aa911a41c7ce532e20be5d4e4745e2cb5588",
+    "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+  },
+  {
+    "path": "package/GtsWifiFw178-amss.zlib",
+    "bytes": 3090638,
+    "sha256": "fe573416d8bc0524085a874811cd3e348b2ec017744379203e0629c2f91c99ff",
+    "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+  },
+  {
+    "path": "package/GtsWifiFw178-board.lz4",
+    "bytes": 14947,
+    "sha256": "23a134ec995374d2f9573c25aff43ebc055304b0cfb391ba90429c4dde0d266d",
+    "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+  },
+  {
+    "path": "package/GtsWifiFw178-board.zlib",
+    "bytes": 11737,
+    "sha256": "320aa72751a63f2f2d47b5a5e19e94c09747dee49502abe33aaa0c46c1771a33",
+    "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+  },
+  {
+    "path": "package/GtsWifiFw178-board2.lz4",
+    "bytes": 378781,
+    "sha256": "d6571ceb72c0b3c1d264c9323b1d38c081e9496759997c11a70207d54d040810",
+    "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+  },
+  {
+    "path": "package/GtsWifiFw178-board2.zlib",
+    "bytes": 300799,
+    "sha256": "a5e521b0e49e36bbefbd16a964eb54ecf0d1fb70f6cd7c89a4edcc09f7cfce3c",
+    "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+  },
+  {
+    "path": "package/GtsWifiFw178-m3.lz4",
+    "bytes": 177988,
+    "sha256": "4990093db25cad5cae5e4f0738e8d90dfec71ceead07bccdcaca568e2156141d",
+    "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+  },
+  {
+    "path": "package/GtsWifiFw178-m3.zlib",
+    "bytes": 156533,
+    "sha256": "619df5e43d017b0f2f7bd6a14c6881f861320f3a93b27b93ce99152633ff9cb0",
+    "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+  },
+  {
+    "path": "handoff/history/work/172-white-apple.bin",
+    "bytes": 141379,
+    "sha256": "a148d9aa18bfab4f9a5f79fb18686061a8a1bbfcbdce9ac6bf9cb1c582a23847",
+    "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+  },
+  {
+    "path": "handoff/history/work/serial-v172-review.bin",
+    "bytes": 3297842,
+    "sha256": "c18a82ef5146f3d2b05eca6f8ab4f84b36d69da1c502387e8bef448f9b7d7424",
+    "reason": "Generated header containing owner-provided Samsung/Qualcomm firmware; restore from the matching original firmware with the preserved generation scripts."
+  }
+]

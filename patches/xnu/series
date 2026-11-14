@@ -1,0 +1,63 @@
+# Device patch series, one patch path per line in application order.
+#
+# Empty on purpose: the board patches this port needs so far live in the arch,
+# SoC and OS series that board.toml [kernel] patch_series applies. Add a patch
+# here only when it is this tablet's own (for example a panel or SPMI quirk that
+# no other board shares), and keep it next to the file it changes.
+0001-qcom-usb-debug-console.patch
+0002-qcom-usb-debug-worker.patch
+zzzz-gts9uwifi-bringup.patch
+zzzz-gts9uwifi-console.patch
+
+zzzzz-gts-root-auth-log.patch
+
+zzzzzz-gts-systemos-log.patch
+
+zzzzzzz-gts-data-log.patch
+
+zzzzzzzz-gts-smp-clusters.patch
+
+zzzzzzzzz-gts-crash-diagnostics.patch
+
+zzzzzzzzzz-gts-bootstrap-12g.patch
+
+zzzzzzzzzzz-gts-cpu-start-stages.patch
+
+zzzzzzzzzzzz-gts-system-library-probes.patch
+
+zzzzzzzzzzzzz-gts-display-mode-state.patch
+
+zzzzzzzzzzzzzz-gts-mg-cache-refresh.patch
+
+zzzzzzzzzzzzzzz-gts-skip-setup.patch
+
+zzzzzzzzzzzzzzzz-gts-gpu-user-probe113.patch
+
+zzzzzzzzzzzzzzzzz-gts-gpu-launch-cache114.patch
+
+zzzzzzzzzzzzzzzzzz-gts-gpu-boot-carrier115.patch
+
+zzzzzzzzzzzzzzzzzzz-gts-owner-static-trust116.patch
+
+zzzzzzzzzzzzzzzzzzzz-gts-owner-exec117.patch
+
+zzzzzzzzzzzzzzzzzzzzz-gts-frontend122.patch
+zzzzzzzzzzzzzzzzzzzzzz-gts-desktop144.patch
+zzzzzzzzzzzzzzzzzzzzzzz-gts-startup145.patch
+zzzzzzzzzzzzzzzzzzzzzzzz-gts-loader151.patch
+zzzzzzzzzzzzzzzzzzzzzzzzz-gts-wallpaper158.patch
+zzzzzzzzzzzzzzzzzzzzzzzzzz-gts-display-readback159.patch
+zzzzzzzzzzzzzzzzzzzzzzzzzzz-gts-cpu-eight160.patch
+zzzzzzzzzzzzzzzzzzzzzzzzzzzz-gts-fresh169.patch
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzz-gts-audio170.patch
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-wifi189.patch
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-wifi190-install.patch
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-wifi191-capability.patch
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-wifi192-cache-generation.patch
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-wifi193-association.patch
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-web194-cryptex.patch
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-installer195-bounded-write.patch
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-installer196-stream.patch
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-gpu199-bundle.patch
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-gpu200-bundle.patch
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-gpu205-bundle.patch

@@ -1,0 +1,14 @@
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -8100,5 +8100,11 @@
+ done:
+ 	if (data_root) vnode_put(data_root);
+ 	native_owner_data_status = error;
++	{
++		extern volatile uint32_t native_data_persist_state, native_data_persist_header;
++		extern volatile uint64_t native_data_persist_first_lba;
++		printf("OWNERDATA40 stage=%d status=%d readonly=%d device=%x bytes=%llx persist=%u header=%u first=%llx\n",
++		    native_owner_data_stage, error, native_owner_data_readonly, (unsigned)native_owner_data_device, (unsigned long long)native_owner_data_seed_size, native_data_persist_state, native_data_persist_header, (unsigned long long)native_data_persist_first_lba);
++	}
+ 	return error;
+ }

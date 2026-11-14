@@ -1,0 +1,82 @@
+[
+  {
+    "name": "GopFramebuffer",
+    "source": "/home/zc4777/unixnu-work/UniXNU/drivers/GopFramebuffer",
+    "revision": "b0d812d578efa2acb005b66f73168891719af09a",
+    "target": "/home/zc4777/unixnu-work/tools/gts-upstream200/GopFramebuffer",
+    "remote": "https://github.com/UniXNU/GopFramebuffer.git",
+    "upstream_tree": "b99e09a349bccc9d9c7892f7a6ec318c60b70fef"
+  },
+  {
+    "name": "Adreno740",
+    "source": "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740",
+    "revision": "54b41b8f59e90a167f6f75160739c5f825945fbc",
+    "target": "/home/zc4777/unixnu-work/tools/gts-upstream200/Adreno740",
+    "remote": "https://github.com/UniXNU/Adreno740.git",
+    "upstream_tree": "dc8817c73c87b42942a4f85e8d166cf47088b44c"
+  },
+  {
+    "name": "AdrenoMetal",
+    "source": "/home/zc4777/unixnu-work/UniXNU/drivers/AdrenoMetal",
+    "revision": "73d582fd4d5772b1f5fa83581a25077a16f2b6cd",
+    "target": "/home/zc4777/unixnu-work/tools/gts-upstream200/AdrenoMetal",
+    "remote": "https://github.com/UniXNU/AdrenoMetal.git",
+    "upstream_tree": "5ed30bd9838986ae920b356f9727a0fdc401bb72"
+  },
+  {
+    "name": "ArmCpu",
+    "source": "/home/zc4777/unixnu-work/UniXNU/drivers/ArmCpu",
+    "revision": "d90e457b8392623853ec85c860feef546c767621",
+    "target": "/home/zc4777/unixnu-work/tools/gts-upstream200/ArmCpu",
+    "remote": "https://github.com/UniXNU/ArmCpu.git",
+    "upstream_tree": "f76f30f3b783d83f0b1ec6d67b3bf59202342c16"
+  },
+  {
+    "name": "AdrenoFirmware",
+    "source": "/home/zc4777/unixnu-work/UniXNU/kits/AdrenoFirmware",
+    "revision": "20ad3d7aca14bd46aecab6335c780f5413fa054b",
+    "target": "/home/zc4777/unixnu-work/tools/gts-upstream200/AdrenoFirmware",
+    "remote": "https://github.com/UniXNU/AdrenoFirmware.git",
+    "upstream_tree": "2328160bffab454dbea936cf7b477917f9608da2"
+  },
+  {
+    "name": "DarwinBoot",
+    "source": "/home/zc4777/unixnu-work/UniXNU/drivers/DarwinBoot",
+    "revision": "5243c68ec332a227fe3680cd5da6d5a0e127035c",
+    "target": "/home/zc4777/unixnu-work/tools/gts-upstream200/DarwinBoot",
+    "remote": "https://github.com/UniXNU/DarwinBoot.git",
+    "upstream_tree": "5b49a0cd5624c8124fad78f7785b87075a3e854d"
+  },
+  {
+    "name": "ArmDTPlatform",
+    "source": "/home/zc4777/unixnu-work/UniXNU/drivers/ArmDTPlatform",
+    "revision": "e8bd8d5de395c6cbc00d762c1bef57dbd15a448d",
+    "target": "/home/zc4777/unixnu-work/tools/gts-upstream200/ArmDTPlatform",
+    "remote": "https://github.com/UniXNU/ArmDTPlatform.git",
+    "upstream_tree": "d7a56861ed52990a25db368d6f12f8f60798f057"
+  },
+  {
+    "name": "AdrenoPM4",
+    "source": "/home/zc4777/unixnu-work/UniXNU/kits/AdrenoPM4",
+    "revision": "282606b528b2595bc4274ea7490b62b323f35a5f",
+    "target": "/home/zc4777/unixnu-work/tools/gts-upstream200/AdrenoPM4",
+    "remote": "https://github.com/UniXNU/AdrenoPM4.git",
+    "upstream_tree": "c939cb2964d923ae29de28ee3b53e05e67e519b1"
+  },
+  {
+    "name": "ArmSmmu4K",
+    "source": "/home/zc4777/unixnu-work/UniXNU/kits/ArmSmmu4K",
+    "revision": "83969cd874503e65997ff7639f7dcf3d0a92cd17",
+    "target": "/home/zc4777/unixnu-work/tools/gts-upstream200/ArmSmmu4K",
+    "remote": "https://github.com/UniXNU/ArmSmmu4K.git",
+    "upstream_tree": "a1fae54ecaec48543739c94d70fef8c5f17c6a0a"
+  },
+  {
+    "name": "sm8550",
+    "source": "/home/zc4777/unixnu-work/UniXNU/out/feeds/UniXNU-sm8550-common-650dc0ae",
+    "revision": "2dc650ca76ae38715cd0712e60a44b14fe251745",
+    "target": "/home/zc4777/unixnu-work/tools/gts-upstream200/sm8550",
+    "remote": "https://github.com/UniXNU/UniXNU-sm8550-common",
+    "upstream_tree": "37ea9c4c67fa745477b964e8c861a1b98e612d01"
+  }
+]

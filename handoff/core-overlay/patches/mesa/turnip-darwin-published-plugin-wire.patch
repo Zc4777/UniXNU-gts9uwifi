@@ -1,0 +1,17 @@
+--- a/src/freedreno/vulkan/tu_knl_darwin.cc
++++ b/src/freedreno/vulkan/tu_knl_darwin.cc
+@@ -182,9 +182,12 @@
+       service_name = "IOAcceleratorES";
+    const char *type_text = getenv("TU_DARWIN_OPEN_TYPE");
+    uint32_t open_type = type_text && *type_text ? (uint32_t)strtoul(type_text, NULL, 0) : 0x4147u;
+-   const bool direct = !strcmp(service_name, "NativeAdrenoGpuPublished");
+-   if (direct && !(type_text && *type_text))
++   const bool published = !strcmp(service_name, "NativeAdrenoGpuPublished");
++   if (published && !(type_text && *type_text))
+       open_type = 0;
++   /* The published service also accepts the sandboxed plugin open type. The
++    * explicit type, not the service name alone, decides the wire protocol. */
++   const bool direct = published && open_type == 0;
+    io_service_t service = IOServiceGetMatchingService(
+       kIOMainPortDefault, IOServiceMatching(service_name));
+    if (!service)

@@ -1,0 +1,53 @@
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -8148,7 +8148,7 @@
+     extern volatile int native_legacy_unit_scale_status;
+     extern volatile uint32_t native_legacy_chosen_scale, native_legacy_chosen_rotation;
+     if (!PE_parse_boot_argn("gts-mg-cache-refresh",&enabled,sizeof(enabled)) || enabled!=51) return;
+-    if (native_legacy_unit_scale_status || native_legacy_chosen_scale!=1 || native_legacy_chosen_rotation ||
++    if (native_legacy_unit_scale_status || native_legacy_chosen_scale < 1 || native_legacy_chosen_scale > 3 || native_legacy_chosen_rotation ||
+         !data_mount || (vfs_flags(data_mount)&MNT_RDONLY)) {
+         printf("GTSMGCACHE51 policy-refused status=%d scale=%u rotation=%u\n",
+             native_legacy_unit_scale_status,native_legacy_chosen_scale,native_legacy_chosen_rotation);
+@@ -8165,7 +8165,9 @@
+         vnode_put(file);
+         if(!eligible) {printf("GTSMGCACHE51 index=%u refused-file-or-mount\n",i);continue;}
+         char backup[224];
+-        int length=snprintf(backup,sizeof(backup),"%s.unixnu-scale51-backup",paths[i]);
++        int length=native_legacy_chosen_scale==1
++            ? snprintf(backup,sizeof(backup),"%s.unixnu-scale51-backup",paths[i])
++            : snprintf(backup,sizeof(backup),"%s.unixnu-scale%u-v159-backup",paths[i],native_legacy_chosen_scale);
+         if(length<0 || (unsigned)length>=sizeof(backup))continue;
+         if((error=copyout(paths[i],scratch,strlen(paths[i])+1)) ||
+             (error=copyout(backup,scratch+256,(size_t)length+1))) {
+@@ -8175,7 +8177,7 @@
+             .tofd=AT_FDCWD,.to=scratch+256,.flags=RENAME_EXCL};
+         int32_t result=0;
+         error=renameatx_np(p,&args,&result);
+-        printf("GTSMGCACHE51 index=%u rename=%d old-cache-preserved=1 excl=1\n",i,error);
++        printf("GTSMGCACHE159 index=%u scale=%u rename=%d excl=1\n",i,native_legacy_chosen_scale,error);
+     }
+ }
+ #endif
+--- a/security/mac_vfs.c
++++ b/security/mac_vfs.c
+@@ -1652,7 +1652,18 @@
+ {
+  char name[17]={0},path[192]={0};int length=sizeof(path);
+  proc_selfname(name,sizeof(name));
+- if(!gtsLoaderName151(name) || !vp || vn_getpath(vp,path,&length) || !gtsLoaderPath151(path))return;
++ if(!vp)return;
++ if(!strcmp(phase,"open") && (!strcmp(name,"PosterBoard") || !strcmp(name,"CollectionsPoste") ||
++    !strcmp(name,"AegirPoster") || !strcmp(name,"SpringBoard") || !strcmp(name,"backboardd"))) {
++  char wall[384]={0};int wall_len=sizeof(wall);
++  if(!vn_getpath(vp,wall,&wall_len) && strnstr(wall,"/7570.",sizeof(wall)) &&
++     (strnstr(wall,".caml",sizeof(wall)) || strnstr(wall,".png",sizeof(wall)) || strnstr(wall,".HEIC",sizeof(wall)))) {
++   static unsigned wall_lines;
++   if(__atomic_fetch_add(&wall_lines,1,__ATOMIC_RELAXED)<24)
++    printf("GTSWALL159 pid=%d process=%s open=%d path=%s\n",proc_selfpid(),name,result,wall);
++  }
++ }
++ if(!gtsLoaderName151(name) || vn_getpath(vp,path,&length) || !gtsLoaderPath151(path))return;
+  static unsigned counts[2][2];unsigned actor=!strcmp(name,"backboardd")?0:1;
+  unsigned n=__atomic_fetch_add(&counts[actor][result!=0],1,__ATOMIC_RELAXED);
+  if(n>=(result?32u:64u))return;

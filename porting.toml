@@ -1,0 +1,215 @@
+schema_version = 1
+
+[device]
+name = "gts9uwifi"
+soc = "SM8550"
+os_profile = "ipados-17.7.11-21H461"
+summary = "Samsung Galaxy Tab S9 Ultra (Wi-Fi), SM-X910: SM8550 platform with the gts9uwifiPkg UEFI platform, a v2 boot image carrying the payload, and an XNU kernel that reaches its own panic screen."
+
+[[area]]
+id = "configuration"
+status = "implemented"
+components = ["ArmDTPlatform", "ArmCpu", "SoftwareAES", "XnuPrelink", "DarwinBoot"]
+paths = ["board.toml", "feeds.toml", "configs/**", ".gitmodules", ".github/**", ".gitignore"]
+inputs = ["Identify the configuration hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for configuration."]
+procedure = ["Follow the configuration stage in the porting guide and record the actual commands."]
+findings = [
+    "Repository migrated from schema 1 to schema 2 so the XNU patch series is applied at all.",
+]
+completion = ["All source pins resolve; every selected component has a record; status shows the intended overrides and patch order."]
+limits = ["Hardware inputs and implementation are pending for this example board."]
+next_action = ["Inventory the required configuration inputs before implementation."]
+evidence = []
+
+[[area]]
+id = "firmware"
+status = "implemented"
+components = []
+paths = ["proprietary-files.txt", "scripts/extract-files.py", "scripts/gen-touch-firmware.py"]
+inputs = ["Identify the firmware and boot hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for firmware and boot."]
+procedure = ["Follow the firmware and boot stage in the porting guide and record the actual commands."]
+findings = [
+    "Platforms/Samsung/gts9uwifiPkg builds a 3 MiB FD and boots on the tablet: ABL accepts the image, SimpleFbDxe publishes GOP, BDS starts UniXNU.",
+    "The ABL matches the appended device tree: root compatible must start with qcom,kalama-mtp and qcom,msm-id/qcom,board-id must be the device values; a mismatch lands in Download mode.",
+    "The image has to fill the 100663296-byte boot partition; a short image leaves the previous kernel tail and AVB footer behind and is refused.",
+    "Header v4 is accepted but its ramdisk is ignored (Android takes it from init_boot); header v2 is accepted and its ramdisk is handed to the kernel, which is what delivers the payload. Header v0 is refused.",
+    "Vendor DXE drivers from Binaries/ must stay behind GTS9UWIFI_VENDOR_HW=0: loading them without their clock/PMIC bring-up hangs dispatch at EnvDxe.",
+    "RamManagerDxe asserts without a partition protocol, so it is gated with the vendor set as well.",
+    "The menu needs an input device: ShengKeyInputDxe (SPMI PON + PM8550 GPIO6) supplies ConIn; without it BDS reports \"Connect ConIn failed\".",
+    "DarwinBoot needs more boot-services memory than the ABL map leaves: ShengBootMemoryDxe plus a /memory@80000000 node makes the kernel image load.",
+]
+completion = ["Firmware image builds, enters UniXNU, publishes the framebuffer and preserves the documented memory reservations."]
+limits = ["Hardware inputs and implementation are pending for this example board."]
+next_action = ["Inventory the required firmware and boot inputs before implementation."]
+evidence = []
+
+[[area]]
+id = "cpu"
+status = "implemented"
+components = []
+paths = ["package/CpuFreq*", "scripts/*armcpu*"]
+inputs = ["Identify the cpu and interrupts hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for cpu and interrupts."]
+procedure = ["Follow the cpu and interrupts stage in the porting guide and record the actual commands."]
+findings = [
+    "Eight CPUs enter through ArmCpu; the kernel reaches kalloc_type_view_parse, so the boot CPU and the early platform expert path work.",
+    "SMP, IPI delivery and the architectural timer are not yet observed in XNU.",
+]
+completion = ["Every enabled CPU reaches its entry checkpoint and timer/IPI handling works on each enabled CPU."]
+limits = ["Hardware inputs and implementation are pending for this example board."]
+next_action = ["Inventory the required cpu and interrupts inputs before implementation."]
+evidence = []
+
+[[area]]
+id = "memory"
+status = "implemented"
+components = []
+paths = ["dts/**", "package/*Smmu*", "package/*Memory*", "scripts/*smmu*", "scripts/*memory*"]
+inputs = ["Identify the memory and dma hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for memory and dma."]
+procedure = ["Follow the memory and dma stage in the porting guide and record the actual commands."]
+findings = [
+    "MemoryMapLib is inherited from gts9wifi; the FD sits at 0xA7100000 inside the stock 4 MiB window.",
+    "ShengBootMemoryDxe adds the DRAM the FDT describes, capped at 4 GiB and 1 GiB per boot.",
+    "The largest contiguous free run the firmware exposes is 0x15800000 at 0xBF400000, so [payload.adt] owned_memory_size is 0x14000000 rather than sheng's 0x130000000; DarwinBoot reports \"NO WINDOW ... Out of Resources\" otherwise.",
+    "The reserved Kernel window at 0xA8000000 + 0x10000000 splits the map; releasing it is the next way to grow the contiguous run.",
+]
+completion = ["All handoff regions are accounted for and each enabled DMA engine accesses its allocated range with the documented cache policy."]
+limits = ["Hardware inputs and implementation are pending for this example board."]
+next_action = ["Inventory the required memory and dma inputs before implementation."]
+evidence = []
+
+[[area]]
+id = "storage"
+status = "planned"
+components = []
+paths = ["drivers/ShengUfs", "scripts/*ufs*", "scripts/*storage*", "scripts/*userdata*", "scripts/*root*"]
+inputs = ["Identify the storage and root hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for storage and root."]
+procedure = ["Follow the storage and root stage in the porting guide and record the actual commands."]
+findings = ["Collect the first storage and root observation, its cause when established, and the resulting implementation decision."]
+completion = ["Host: register, clock, link and SMMU facts match the board inventory.", "Reads: SCSI capacity, GPT and known blocks are correct; OS/SystemOS windows stay within userdata.", "Root: the configured volume mounts and launchd starts. Persistence: writes survive reboot within the allocated Data region."]
+limits = ["Hardware inputs and implementation are pending for this example board."]
+next_action = ["Inventory the required storage and root inputs before implementation."]
+evidence = []
+
+[[area]]
+id = "display"
+status = "planned"
+components = []
+paths = ["package/*Display*", "package/*Framebuffer*", "package/*Backlight*", "package/AppleARMBacklight.cpp", "package/GeniI2c*", "scripts/*display*", "scripts/*gop*", "scripts/*framebuffer*"]
+inputs = ["Identify the display hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for display."]
+procedure = ["Follow the display stage in the porting guide and record the actual commands."]
+findings = ["Collect the first display observation, its cause when established, and the resulting implementation decision."]
+completion = ["A known frame appears with correct geometry and colors, then userland presentation and backlight controls work."]
+limits = ["Hardware inputs and implementation are pending for this example board."]
+next_action = ["Inventory the required display inputs before implementation."]
+evidence = []
+
+[[area]]
+id = "input"
+status = "planned"
+components = []
+paths = ["drivers/ShengHidInput", "drivers/ShengNovatekTouch", "package/*Touch*", "package/*Button*", "scripts/*touch*", "scripts/*hid*"]
+inputs = ["Identify the input hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for input."]
+procedure = ["Follow the input stage in the porting guide and record the actual commands."]
+findings = ["Collect the first input observation, its cause when established, and the resulting implementation decision."]
+completion = ["Touches map to the display, simultaneous contacts keep stable IDs, release events arrive, and buttons produce expected HID reports."]
+limits = ["Hardware inputs and implementation are pending for this example board."]
+next_action = ["Inventory the required input inputs before implementation."]
+evidence = []
+
+[[area]]
+id = "gpu"
+status = "planned"
+components = []
+paths = ["package/*Gpu*", "package/*Gmu*", "package/*Adreno*", "scripts/*adreno*", "scripts/*gpu*", "scripts/*metal*", "scripts/*turnip*", "scripts/*air*"]
+inputs = ["Identify the gpu hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for gpu."]
+procedure = ["Follow the gpu stage in the porting guide and record the actual commands."]
+findings = ["Collect the first gpu observation, its cause when established, and the resulting implementation decision."]
+completion = ["GPU submissions complete, mapping/fence handling is correct, a known image renders, and the selected Metal client presents it."]
+limits = ["Hardware inputs and implementation are pending for this example board."]
+next_action = ["Inventory the required gpu inputs before implementation."]
+evidence = []
+
+[[area]]
+id = "network"
+status = "planned"
+components = ["Ath12kWifi"]
+paths = ["package/WifiProbe.cpp", "package/GtsWifiPower176.h", "package/AdspProbe.cpp", "scripts/build-ath12k-wifi.py", "docs/176-wifi-pcie.md"]
+inputs = ["SM-X910 WCN7850 on SM8550 PCIe0, expected endpoint 17cb:1107; Ubuntu board data pinned at ab3240123ce64f9be08f5e225cd27f53835d0589."]
+configuration = ["Ath12kWifi 5f7f5a8a9f02f7ab45ed10a2f226e348c519a838 selected and linked; gts-wifi controls the initial power/PCIe probe, enabled by default."]
+procedure = ["Build with the recorded local component overrides; flash boot only and collect GTSWIFI176 serial rows before enabling endpoint DMA."]
+findings = ["125 production objects compile and link against iPadOS17 ARM64 with 13 satisfied XNU imports and no duplicates.", "WLAN PDC and regulator requests run on the existing ADSP/AOP owner; 28 owner and 5 PCIe flow host cases pass."]
+completion = ["Scanning, association, DHCP and sustained bidirectional traffic pass using device-specific firmware and calibration."]
+limits = ["v176 physically confirmed WCN7850 endpoint 0x110717cb. v177 adds memory-only BHI/MHI inspection and read-only SMMU inventory. Endpoint DMA, firmware download and the OS wireless interface are not enabled."]
+next_action = ["Verify v177 GPU recovery and capture GTSWIFI177 DMA resource/MHI observations before private DMA and firmware startup."]
+evidence = ["docs/176-wifi-pcie.md"]
+
+[[area]]
+id = "audio"
+status = "planned"
+components = []
+paths = ["package/*Adsp*", "package/*Audio*", "package/*Gpr*", "package/QcomGlink*", "package/QcomMdt*", "package/QcomSmem*", "package/QcomSmp2p*", "scripts/*adsp*", "scripts/*audio*", "scripts/*gpr*"]
+inputs = ["Identify the audio hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for audio."]
+procedure = ["Follow the audio stage in the porting guide and record the actual commands."]
+findings = ["Collect the first audio observation, its cause when established, and the resulting implementation decision."]
+completion = ["Each declared route carries the selected audio format through playback or capture and handles start/stop correctly."]
+limits = ["Hardware inputs and implementation are pending for this example board."]
+next_action = ["Inventory the required audio inputs before implementation."]
+evidence = []
+
+[[area]]
+id = "power"
+status = "planned"
+components = []
+paths = ["package/*Battery*", "package/*Battmgr*", "package/*Power*", "package/*PlatformPower*", "package/QcomQmp*", "package/QcomRpmh*", "package/QcomScm.h", "scripts/*power*", "scripts/*battery*", "scripts/*pmgr*"]
+inputs = ["Identify the power hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for power."]
+procedure = ["Follow the power stage in the porting guide and record the actual commands."]
+findings = ["Collect the first power observation, its cause when established, and the resulting implementation decision."]
+completion = ["Declared power controls and battery readings match observations; each claimed sleep/resume transition restores its dependent peripherals."]
+limits = ["Hardware inputs and implementation are pending for this example board."]
+next_action = ["Inventory the required power inputs before implementation."]
+evidence = []
+
+[[area]]
+id = "packaging"
+status = "implemented"
+components = []
+paths = ["scripts/*payload*", "scripts/*image*", "scripts/*flash*", "patches/**", "package/Kit.toml"]
+inputs = ["Identify the image assembly hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for image assembly."]
+procedure = ["Follow the image assembly stage in the porting guide and record the actual commands."]
+findings = [
+    "kernel.macho is 50991104 bytes with the bring-up configuration.",
+    "The payload is 84 MiB: the boot partition is 96 MiB and the image also carries gzip(BootShim + FD) and the device tree.",
+    "The boot image is assembled with Resources/Scripts/mkbootimg.py (header v2), not `unixnu bootimg`, which only produces v0 and does not pass --dtb.",
+    "Out/boot-v2-payload.tar is padded to 100663296 bytes and flashed through Odin.",
+]
+completion = ["Kernel and prelink succeed, payload contains all declared inputs, and the boot image matches the bootloader format and size limit."]
+limits = ["Hardware inputs and implementation are pending for this example board."]
+next_action = ["Inventory the required image assembly inputs before implementation."]
+evidence = []
+
+[[area]]
+id = "diagnostics"
+status = "implemented"
+components = []
+paths = ["scripts/check-*", "scripts/probe-*", "scripts/audit-*", "scripts/read-*", "scripts/prepare-*", "scripts/data/**", "package/tests/**", "package/*Tests*", "package/*Diagnostic*", "package/*Probe*", "package/Boot*", "package/linux-log/**", "unixnu.lock"]
+inputs = ["Identify the diagnostics hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for diagnostics."]
+procedure = ["Follow the diagnostics stage in the porting guide and record the actual commands."]
+findings = [
+    "Kernel panic screen works: the XNU panic output reaches the frame buffer through the firmware GOP.",
+]
+completion = ["Each claimed milestone has a reproducible command, a matching source/image revision and an accessible result."]
+limits = ["Hardware inputs and implementation are pending for this example board."]
+next_action = ["Inventory the required diagnostics inputs before implementation."]
+evidence = []

@@ -1,0 +1,207 @@
+{
+  "status": "validated_v71_PLL_constant_correction_hardware_pending",
+  "kernel_sha256": "8d1dfdf58c4f58781f73a408bc4670de2e5223e19d80efa46fdbdcdbfd173a85",
+  "tar_sha256": "a4865c6f20870a0b61d1a6d8e70f3474f660e34183a305e1f92d5a950cbbfdf3",
+  "efi_changes": [
+    "EFI/UniXNU/Payloads/kernel.macho"
+  ],
+  "source_changes": [
+    "kits/gts9uwifi/GtsGpuClocks71.h",
+    "kits/gts9uwifi/GtsGpuPlatform71.cpp",
+    "kits/gts9uwifi/GtsLegacyDisplay.cpp",
+    "scripts/build-gts-legacy-display.py"
+  ],
+  "source_removed": [
+    "kits/gts9uwifi/GtsGpuClocks70.h",
+    "kits/gts9uwifi/GtsGpuPlatform70.cpp"
+  ],
+  "basis": {
+    "version": 70,
+    "log_sha256": "5784a2eebff866a91d356eadc3043314500d98a3efa53e8ae2b183cb20c684e6",
+    "bytes": 310163,
+    "gpu_lines": [
+      "GTSGPU70 begin stage=3 cpu-present-retained=1",
+      "GTSGPU70 enter-window=0 pa=171000 offset=4",
+      "GTSGPU70 enter-window=1 pa=3d90000 offset=9108",
+      "GTSGPU70 write-window=1 offset=9108 value=22f800",
+      "GTSGPU70 write-window=1 offset=9108 value=f822f800",
+      "GTSGPU70 write-window=1 offset=7000 value=80000001",
+      "GTSGPU70 enter-window=0 pa=171000 offset=10",
+      "GTSGPU70 write-window=0 offset=18 value=1",
+      "GTSGPU70 write-window=1 offset=911c value=1",
+      "GTSGPU70 enter-window=1 pa=3d90000 offset=911c",
+      "GTSGPU70 enter-window=2 pa=3da0000 offset=0",
+      "GTSGPU70 base error=0 complete=3 writes=5 step=8 cx-ready=1 smmu-ready=1",
+      "GTSGPU70 smmu scr0=2f0406 id0=4c017e18 id1=40000016 id2=5511 gfsr=0 streams=0 gmu-clock=80002001",
+      "GTSGPU70 enter-window=3 pa=152000 offset=0",
+      "GTSGPU70 enter-window=1 pa=3d90000 offset=1000",
+      "GTSGPU70 enter-window=4 pa=3d6a000 offset=14000",
+      "GTSGPU70 enter-window=5 pa=3d50000 offset=404",
+      "GTSGPU70 enter-window=6 pa=3d9e000 offset=e4",
+      "GTSGPU70 write-window=3 offset=0 value=e1a57f",
+      "GTSGPU70 enter-window=3 pa=152000 offset=0",
+      "GTSGPU70 write-window=1 offset=1010 value=44440016",
+      "GTSGPU70 write-window=1 offset=1014 value=eaaa",
+      "GTSGPU70 write-window=1 offset=1020 value=20485709",
+      "GTSGPU70 write-window=1 offset=1024 value=182261",
+      "GTSGPU70 write-window=1 offset=1028 value=82aa299c",
+      "GTSGPU70 write-window=1 offset=101c value=5",
+      "GTSGPU70 write-window=1 offset=1030 value=3",
+      "GTSGPU70 write-window=1 offset=1034 value=9000",
+      "GTSGPU70 write-window=1 offset=1038 value=34",
+      "GTSGPU70 write-window=1 offset=1000 value=100",
+      "GTSGPU70 write-window=1 offset=1004 value=0",
+      "GTSGPU70 enter-window=1 pa=3d90000 offset=1000",
+      "GTSGPU70 write-window=1 offset=1000 value=104",
+      "GTSGPU70 write-window=1 offset=1004 value=1",
+      "GTSGPU70 write-window=1 offset=1018 value=7",
+      "GTSGPU70 write-window=1 offset=1000 value=c0000005",
+      "GTSGPU70 write-window=1 offset=93ec value=2",
+      "GTSGPU70 write-window=1 offset=93f0 value=505",
+      "GTSGPU70 write-window=1 offset=93ec value=3",
+      "GTSGPU70 write-window=1 offset=93ec value=0",
+      "GTSGPU70 write-window=1 offset=9318 value=2",
+      "GTSGPU70 write-window=1 offset=931c value=303",
+      "GTSGPU70 write-window=1 offset=9318 value=3",
+      "GTSGPU70 write-window=1 offset=9318 value=0",
+      "GTSGPU70 write-window=1 offset=9004 value=1",
+      "GTSGPU70 write-window=1 offset=911c value=1",
+      "GTSGPU70 enter-window=0 pa=171000 offset=154",
+      "GTSGPU70 enter-window=1 pa=3d90000 offset=9148",
+      "GTSGPU70 enter-window=0 pa=171000 offset=154",
+      "GTSGPU70 clocks error=0 step=8 ready=1 writes=26 lock-polls=110 hub-polls=2 gmu-polls=2",
+      "GTSGPU70 sources vote-before=e0257f after=e1a57f pll-before=100 mode=e0000005 op=1 l=44440016 alpha=eaaa hub-before=0 after=505 gmu-before=0 after=303",
+      "GTSGPU70 branches gmu-before=2001 after=2001 ahb=0 cxo=1 hub=1 demet=1 axi=300003 memnoc=3",
+      "GTSGPU70 preflight observed=1 reset=1 hfi=0 rsc-busy=0 retention=0",
+      "GTSGPU70 enter-window=4 pa=3d6a000 offset=14000",
+      "GTSGPU70 enter-window=6 pa=3d9e000 offset=e4",
+      "GTSGPU70 enter-window=5 pa=3d50000 offset=404",
+      "GTSGPU70 enter-window=4 pa=3d6a000 offset=14600",
+      "GTSGPU70 gmu-state reset=1 retention=0 rsc-busy=0 hfi=0 firmware-started=0 acceleration=0"
+    ],
+    "observed": "CX/SMMU/GMU clock sequence passed, PLL locked, reset/HFI/RSC/retention state idle; audited PLL CONFIG_CTL write was incorrectly 0x20485709 and must be 0x20485699",
+    "unverified": "corrected PLL configuration on hardware, firmware/HFI/GPU commands and Metal acceleration"
+  },
+  "changes": [
+    "correct PLL1 CONFIG_CTL 0x20485709 to upstream 0x20485699; add exact configuration readback check",
+    "version names changed with identifier-only substitution; all hexadecimal literals audited",
+    "independent upstream PLL parameter assertions and a deliberately corrupted-header rejection test"
+  ],
+  "safety": "existing state, ownership, mapping and timeout safeguards retained; base v68 CX/SMMU unchanged; no PLL0/GX/GMU reset/firmware/SMMU translation writes",
+  "numeric_audit": {
+    "method": "rename identifier tokens only; hexadecimal literal stream unchanged except the intended PLL correction",
+    "hardware_literal_changes": [
+      [
+        "0x20485709",
+        "0x20485699"
+      ]
+    ]
+  },
+  "reference_audit": {
+    "ubuntu_commit": "ab3240123ce64f9be08f5e225cd27f53835d0589",
+    "ubuntu_gpu_paths": [
+      "configs/dtbo/gts9uwifi-board00-noop.dts",
+      "configs/dtbo/gts9uwifi-board03-noop.dts",
+      "kernel/dts/sm8550-samsung-gts9uwifi.dts"
+    ],
+    "upstream_pll1_config": {
+      "l": 22,
+      "alpha": 60074,
+      "config_ctl_val": 541611673,
+      "config_ctl_hi_val": 1581665,
+      "config_ctl_hi1_val": 2192189852,
+      "test_ctl_val": 0,
+      "test_ctl_hi_val": 3,
+      "test_ctl_hi1_val": 36864,
+      "test_ctl_hi2_val": 52,
+      "user_ctl_val": 0,
+      "user_ctl_hi_val": 5
+    },
+    "records": [
+      {
+        "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/drivers/clk/qcom/gpucc-sm8550.c",
+        "file": "linux-v6.12-gpucc-sm8550.c",
+        "sha256": "ebcfc7ee43aae01555341f66651c7bdff7f6a13493008ec352dfaa58a927c4d8",
+        "bytes": 15199
+      },
+      {
+        "url": "https://raw.githubusercontent.com/agcarbajo/ubuntu-galaxy-tab-s9-ultra/ab3240123ce64f9be08f5e225cd27f53835d0589/configs/dtbo/gts9uwifi-board00-noop.dts",
+        "file": "ubuntu-0-gts9uwifi-board00-noop.dts",
+        "sha256": "ad39e0e0ecbbf2ca4ef17b13504e54034d5e363d69bb137a0b33e7be09fce351",
+        "bytes": 1074
+      },
+      {
+        "url": "https://raw.githubusercontent.com/agcarbajo/ubuntu-galaxy-tab-s9-ultra/ab3240123ce64f9be08f5e225cd27f53835d0589/configs/dtbo/gts9uwifi-board03-noop.dts",
+        "file": "ubuntu-1-gts9uwifi-board03-noop.dts",
+        "sha256": "f75a4b9c1dba8770e6d6f49f0c7582ad45cfdfa3f7ba0a2966407ab0fe1edec7",
+        "bytes": 869
+      },
+      {
+        "url": "https://raw.githubusercontent.com/agcarbajo/ubuntu-galaxy-tab-s9-ultra/ab3240123ce64f9be08f5e225cd27f53835d0589/kernel/dts/sm8550-samsung-gts9uwifi.dts",
+        "file": "ubuntu-2-sm8550-samsung-gts9uwifi.dts",
+        "sha256": "8de6e6cd103ee9fa144f7badd817420acd7c808080321e170b9711b33e029fa3",
+        "bytes": 54931
+      },
+      {
+        "url": "https://raw.githubusercontent.com/agcarbajo/ubuntu-galaxy-tab-s9-ultra/ab3240123ce64f9be08f5e225cd27f53835d0589/docs/hardware-status.md",
+        "file": "ubuntu-hardware-status.md",
+        "sha256": "1e9416603e6a077dd955121a8d6b06ce293554d1f2e000e80a57262d30b644de",
+        "bytes": 36462
+      }
+    ],
+    "interpretation": {
+      "ubuntu": "same SM-X910 board facts, OPP/bandwidth/reserved memory and Samsung-signed firmware extraction/provenance; Linux DRM cannot be linked into XNU",
+      "unixnu": "use locally pinned iPadOS17-compatible Adreno740/AdrenoFirmware/ArmSmmu4K/Sm8550Platform interfaces, adapting Samsung votes and firmware; preserve tested framebuffer until real GPU work completes"
+    }
+  },
+  "unchanged": [
+    "Setup skip and Data contents",
+    "CPU framebuffer, write-combined mapping, touch and physical keys",
+    "root authentication, 3E CPU/memory configuration",
+    "original Apple code, trust caches, ADT, UEFI, boot args and device tree"
+  ],
+  "tests": {
+    "passed": true,
+    "results": [
+      "PASS 50 GPU clock gate/error/timeout/device-regression cases (software peer only)",
+      "PASS 176 GMU clock order/fault/timeout/ownership cases (software peer only)"
+    ],
+    "wrong_PLL_mutation_rejected": true,
+    "independent_upstream_config": {
+      "l": 22,
+      "alpha": 60074,
+      "config_ctl_val": 541611673,
+      "config_ctl_hi_val": 1581665,
+      "config_ctl_hi1_val": 2192189852,
+      "test_ctl_val": 0,
+      "test_ctl_hi_val": 3,
+      "test_ctl_hi1_val": 36864,
+      "test_ctl_hi2_val": 52,
+      "user_ctl_val": 0,
+      "user_ctl_hi_val": 5
+    },
+    "header_sha256": {
+      "GtsGpuPower68.h": "fc3c0774426fb42433ccae9881f363e5de8db8de475746195fac416f782c153f",
+      "GtsGpuClocks71.h": "07cf1a33e305fb8822e6c7a8caff0f04a128f740dc3461339dfdc82a982165eb"
+    },
+    "hardware_tested": false
+  },
+  "original_Apple_text_and_boot_tar_roundtrip": true,
+  "expected_logs": [
+    "GTSGPU71 pll-config=20485699 expected=20485699",
+    "GTSGPU71 preflight observed=",
+    "GTSGPU71 base error=0 complete=3",
+    "GTSGPU71 clocks error=0 step=8 ready=1",
+    "GTSGPU71 gmu-state reset="
+  ],
+  "instructions_zh": "Odin AP 只刷 boot-gpu-pll-audit-v71-3E.tar。不刷 userdata。保持 USB 连接，启动约2分钟后检查桌面和日志。失败可刷回 boot-skip-setup-v66-3E.tar。",
+  "references": [
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/gpu/drm/msm/adreno/a6xx_gmu.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/clk/qcom/gpucc-sm8550.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/clk/qcom/clk-alpha-pll.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/clk/qcom/clk-rcg2.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/clk/qcom/gcc-sm8550.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/arch/arm64/boot/dts/qcom/sm8550.dtsi"
+  ],
+  "limits": "v71 hardware result pending; v70 clocks and idle GMU state observed, but its PLL constant was incorrect; corrected configuration still needs device readback; firmware/HFI/GPU command submission and Metal remain unimplemented"
+}

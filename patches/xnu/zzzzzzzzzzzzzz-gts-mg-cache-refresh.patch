@@ -1,0 +1,69 @@
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -104,6 +104,8 @@
+ #include <sys/signal.h>
+ #include <sys/aio_kern.h>
+ #include <sys/sysproto.h>
++#include <sys/stdio.h>
++#include <sys/fcntl.h>
+ #include <sys/sysctl.h>
+ #include <sys/persona.h>
+ #include <sys/reason.h>
+@@ -8004,6 +8006,47 @@
+ 	vnode_put(vp);
+ }
+ 
++
++#if 1 /* gts9uwifi device-only: Legacy display required by this recipe */
++static void
++native_mg_cache_refresh51(proc_t p, user_addr_t scratch, mount_t data_mount)
++{
++    unsigned enabled=0;
++    extern volatile int native_legacy_unit_scale_status;
++    extern volatile uint32_t native_legacy_chosen_scale, native_legacy_chosen_rotation;
++    if (!PE_parse_boot_argn("gts-mg-cache-refresh",&enabled,sizeof(enabled)) || enabled!=51) return;
++    if (native_legacy_unit_scale_status || native_legacy_chosen_scale!=1 || native_legacy_chosen_rotation ||
++        !data_mount || (vfs_flags(data_mount)&MNT_RDONLY)) {
++        printf("GTSMGCACHE51 policy-refused status=%d scale=%u rotation=%u\n",
++            native_legacy_unit_scale_status,native_legacy_chosen_scale,native_legacy_chosen_rotation);
++        return;
++    }
++    static const char *const paths[]={
++      "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist",
++      "/private/var/mobile/Library/Caches/com.apple.MobileGestalt.plist"};
++    for(unsigned i=0;i<sizeof(paths)/sizeof(paths[0]);++i) {
++        vnode_t file=NULLVP;
++        int error=vnode_lookup(paths[i],VNODE_LOOKUP_NOFOLLOW,&file,vfs_context_current());
++        if(error) {printf("GTSMGCACHE51 index=%u lookup=%d\n",i,error);continue;}
++        int eligible=vnode_vtype(file)==VREG && vnode_mount(file)==data_mount;
++        vnode_put(file);
++        if(!eligible) {printf("GTSMGCACHE51 index=%u refused-file-or-mount\n",i);continue;}
++        char backup[224];
++        int length=snprintf(backup,sizeof(backup),"%s.unixnu-scale51-backup",paths[i]);
++        if(length<0 || (unsigned)length>=sizeof(backup))continue;
++        if((error=copyout(paths[i],scratch,strlen(paths[i])+1)) ||
++            (error=copyout(backup,scratch+256,(size_t)length+1))) {
++            printf("GTSMGCACHE51 index=%u copy=%d\n",i,error);continue;
++        }
++        struct renameatx_np_args args={.fromfd=AT_FDCWD,.from=scratch,
++            .tofd=AT_FDCWD,.to=scratch+256,.flags=RENAME_EXCL};
++        int32_t result=0;
++        error=renameatx_np(p,&args,&result);
++        printf("GTSMGCACHE51 index=%u rename=%d old-cache-preserved=1 excl=1\n",i,error);
++    }
++}
++#endif
++
+ static int
+ native_owner_data_prepare(proc_t p, user_addr_t scratch)
+ {
+@@ -8064,6 +8107,9 @@
+ 	if (!error) native_owner_data_stage = 4;
+ 	if (!error) native_gpu_addon_prepare(p, scratch);
+ 	if (!error) native_staged_apps_prepare(p, scratch, data_mount);
++#if 1 /* gts9uwifi device-only: Legacy display required by this recipe */
++	if (!error) native_mg_cache_refresh51(p, scratch, data_mount);
++#endif
+ done:
+ 	if (data_root) vnode_put(data_root);
+ 	native_owner_data_status = error;

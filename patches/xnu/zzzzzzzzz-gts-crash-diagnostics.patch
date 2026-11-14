@@ -1,0 +1,21 @@
+--- a/bsd/kern/kern_exit.c
++++ b/bsd/kern/kern_exit.c
+@@ -1945,6 +1945,18 @@
+ 		subcode = ut->uu_subcode;
+ 		etype = ut->uu_exception;
+ 
++		/* Board bring-up: retain one bounded reason line even without crashreportd. */
++		{
++			os_reason_t why = p->p_exit_reason;
++			const char *description = why ? exit_reason_get_string_desc(why) : NULL;
++			printf("GTSCRASH43 pid=%d name=%s status=0x%x signal=%d exception=%u code=0x%llx subcode=0x%llx reason_ns=%u reason_code=0x%llx desc=%.240s\n",
++			    proc_getpid(p), p->p_comm, rv, WTERMSIG(rv), (unsigned)ut->uu_exception,
++			    (unsigned long long)ut->uu_code, (unsigned long long)ut->uu_subcode,
++			    why ? why->osr_namespace : 0, why ? (unsigned long long)why->osr_code : 0ULL,
++			    description ? description : "none");
++		}
++
++
+ 		/* Defualt to EXC_CRASH if the exception is not an EXC_RESOURCE or EXC_GUARD */
+ 		if (etype != EXC_RESOURCE || etype != EXC_GUARD) {
+ 			etype = EXC_CRASH;

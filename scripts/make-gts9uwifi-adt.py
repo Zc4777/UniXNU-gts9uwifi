@@ -125,8 +125,8 @@ def main():
         # libMobileGestalt prefix-matches hw.product against iPhone/iPod/iPad, so the iPad identity needs both here.
         ('model', b'iPad7,1\0' if args.ipad_identity else b'gts9uwifi-first-boot\0'),
         *([('target-type', b'J120\0')] if args.ipad_identity else []),
-        # Root compatible strings of the compiled board DT (xiaomi,gts9uwifi / qcom,sm8550).
-        ('compatible', b'xiaomi,gts9uwifi\0qcom,sm8550\0'),
+        # Root compatible strings of the compiled board DT (samsung,gts9uwifi / qcom,sm8550).
+        ('compatible', b'samsung,gts9uwifi\0qcom,sm8550\0'),
         ('#address-cells', struct.pack('<I', 2)),
         ('#size-cells', struct.pack('<I', 2)),
     ], [
@@ -184,8 +184,8 @@ def main():
                              # No 'menu' entry: gts9uwifi has no Home button. 2 = the non-mechanical answer BSPlatform passes through.
                              ('button-names', b'hold\0voldown\0volup\0'),
                              ('home-button-type', struct.pack('<I', 2))])] if args.ipad_identity else [] ),
-        node('product', [('product-name', b'iPad Pro (12.9-inch) (2nd generation)\0' if args.ipad_identity else b'Xiaomi Pad 6S Pro 12.4\0'),
-                         ('model', b'xiaomi,gts9uwifi\0'),
+        node('product', [('product-name', b'iPad Pro (12.9-inch) (2nd generation)\0' if args.ipad_identity else b'Samsung Galaxy Tab S9 Ultra (Wi-Fi)\0'),
+                         ('model', b'samsung,gts9uwifi\0'),
                          *( [('product-description', b'iPad Pro (12.9-inch) (2nd generation)\0'),
                              ('artwork-device-idiom', b'pad\0'),
                              ('artwork-device-subtype', struct.pack('<I', 2732)),

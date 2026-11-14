@@ -1,0 +1,44 @@
+diff --git a/libkern/c++/OSMetaClass.cpp b/libkern/c++/OSMetaClass.cpp
+index 4ad2fc7..d4b68f6 100644
+--- a/libkern/c++/OSMetaClass.cpp
++++ b/libkern/c++/OSMetaClass.cpp
+@@ -885,13 +885,14 @@ OSMetaClass::postModLoad(void * loadHandle)
+ 					/* Log this error here so we can include the class name.
+ 					 * xxx - we should look up the other kext that defines the class
+ 					 */
+-#if defined(XNU_TARGET_OS_OSX)
+-					OSKextLog(myKext, kOSMetaClassLogSpec,
+-#else
+-					panic(
+-#endif /* defined(XNU_TARGET_OS_OSX) */
+-					    "OSMetaClass: Kext %s class %s is a duplicate;"
+-					    "kext %s already has a class by that name.",
++					/*
++					 * BRINGUP: this kernel compiles the public IOStorageFamily
++					 * sources in, so Apple's prelinked com.apple.iokit.IOStorageFamily
++					 * collides on every class it defines. Keep the kernel copy and
++					 * skip the duplicate instead of panicking.
++					 */
++					printf("OSMetaClass: Kext %s class %s is a duplicate;"
++					    "kext %s already has a class by that name.\n",
+ 					    sStalled->kextIdentifier, (const char *)me->className,
+ 					    ((OSKext *)orig->reserved->kext)->getIdentifierCString());
+ 					result = kOSMetaClassDuplicateClass;
+diff --git a/osfmk/kern/startup.c b/osfmk/kern/startup.c
+--- a/osfmk/kern/startup.c
++++ b/osfmk/kern/startup.c
+@@ -756,6 +756,14 @@ kernel_bootstrap_thread(void)
+ #endif
+ 
+ #if !defined(BCM2837) || (defined(XNU_NATIVE_TRUST_CACHE) && XNU_NATIVE_TRUST_CACHE)
++	/*
++	 * BRINGUP: the prelinker records AMFI's early initializer
++	 * (com.apple.driver.AppleMobileFileIntegrity, profile VA 0xfffffff005ab4ae0
++	 * relocated by the slide -0x1000000) but nothing calls it on this board, so
++	 * amfi_register_calls stays 0 and trust_cache_runtime_init() panics. Call it
++	 * here: this is exactly where the trust cache first needs the interface.
++	 */
++	((void (*)(void))(uintptr_t)0xfffffff004ab4ae0ULL)();
+ 	kernel_bootstrap_log("trust_cache_init");
+ 
+ 	/* Initialize the runtime for the trust cache interface */

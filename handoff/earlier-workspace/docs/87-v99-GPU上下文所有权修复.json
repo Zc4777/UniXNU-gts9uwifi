@@ -1,0 +1,7432 @@
+{
+  "status": "validated_v99_board_context_ownership_fix_hardware_pending",
+  "kernel_sha256": "e0f5aba5b58ea576342fe7d3875fd0c3ce6db2bd23eb6989a9b49c96cf9dadf4",
+  "packed_kernel_sha256": "cd20cdfb6509d9552d0c1687d41eda2183064d97e5f34b5bcb78d371b0124d5d",
+  "tar_sha256": "176baf87e53782911e659d7d9fe35d52fa4eae5c292cd65760787ce6e95ae7b0",
+  "components": {
+    "Adreno740": "a9a2cbb43b89d672e2921e19721a6438b738b17f",
+    "ArmSmmu4K": "83969cd874503e65997ff7639f7dcf3d0a92cd17",
+    "Sm8550Platform": "a9f45dc60c035084b95463781538380f4c3606c9",
+    "AdrenoFirmware": "20ad3d7aca14bd46aecab6335c780f5413fa054b",
+    "AdrenoPM4": "282606b528b2595bc4274ea7490b62b323f35a5f"
+  },
+  "efi_changes": [
+    "EFI/UniXNU/Payloads/kernel.macho"
+  ],
+  "source_changes": [
+    "kits/gts9uwifi/GtsGpuContext85.cpp",
+    "kits/gts9uwifi/GtsGpuJob98.cpp"
+  ],
+  "gmu_build": {
+    "objects": [
+      "build/gts-gmu72/ArmSmmu4K.o",
+      "build/gts-gmu72/ArmSmmu4KAudit.o",
+      "build/gts-gmu72/ArmSmmu4KContext.o",
+      "build/gts-gmu72/ArmSmmu4KLive.o",
+      "build/gts-gmu72/ArmSmmu4KMmio.o",
+      "build/gts-gmu72/ArmSmmu4KProgram.o",
+      "build/gts-gmu72/ArmSmmu4KStreams.o",
+      "build/gts-gmu72/ArmSmmu4KTableMemory.o",
+      "build/gts-gmu72/NativeAdrenoCpu.o",
+      "build/gts-gmu72/NativeAdrenoMemory.compat72.o",
+      "build/gts-gmu72/NativeAdrenoSmmuMemory.o",
+      "build/gts-gmu72/NativeAdrenoSmmuContext.o",
+      "build/gts-gmu72/NativeAdrenoGmuMemory.compat75.o",
+      "build/gts-gmu72/NativeAdrenoGmuContext.compat75.o",
+      "build/gts-gmu72/NativeAdrenoVm.o",
+      "build/gts-gmu72/NativeAdrenoSha256.o",
+      "build/gts-gmu72/NativeAdrenoGpuContext.compat85.o",
+      "build/gts-gmu72/NativeAdrenoRing.o",
+      "build/gts-gmu72/NativeAdrenoPreempt.o",
+      "build/gts-gmu72/NativeAdrenoPwrup.o",
+      "build/gts-gmu72/NativeAdrenoCpInit.o",
+      "build/gts-gmu72/NativeAdrenoSubmit.compat98.o",
+      "build/gts-gmu72/GtsGmuContext72.o",
+      "build/gts-gmu72/GtsGmuResources73.o",
+      "build/gts-gmu72/ShengGmuCommandDb.o",
+      "build/gts-gmu72/AdrenoHfiVotes.o",
+      "build/gts-gmu72/AdrenoFirmware.o",
+      "build/gts-gmu72/AdrenoHfi.o",
+      "build/gts-gmu72/AdrenoHfiStartup.o",
+      "build/gts-gmu72/ShengGmuVotes.o",
+      "build/gts-gmu72/GtsGmuStartup74.o",
+      "build/gts-gmu72/GtsGmuShared78.o",
+      "build/gts-gmu72/GtsRpmhInspect79.o",
+      "build/gts-gmu72/GtsRpmhStage80.o",
+      "build/gts-gmu72/GtsRpmhVote81.o",
+      "build/gts-gmu72/GtsGmuBandwidth83.o",
+      "build/gts-gmu72/GtsGmuCold83.o",
+      "build/gts-gmu72/GtsGmuGx84.o",
+      "build/gts-gmu72/GtsGpuContext85.o",
+      "build/gts-gmu72/GtsGpuInit88.o",
+      "build/gts-gmu72/GtsGpuRing93.o",
+      "build/gts-gmu72/GtsGpuCp94.o",
+      "build/gts-gmu72/GtsGpuCopy95.o",
+      "build/gts-gmu72/GtsGpuCopy96.o",
+      "build/gts-gmu72/GtsGpuIb97.o",
+      "build/gts-gmu72/GtsGpuJob98.o",
+      "build/gts-gmu72/GtsGpuFirmware86.o",
+      "build/gts-gmu72/AdrenoPM4.o",
+      "build/gts-gmu72/ShengGmu.o"
+    ],
+    "source_sha256": {
+      "kits/ArmSmmu4K/ArmSmmu4K.c": "0adb19b483e56e723014ed6cfe2c29f9d9735ae2770f62cf0057b22937dbd157",
+      "kits/ArmSmmu4K/ArmSmmu4KAudit.c": "594739cebc43926b1cb0a0e965867bcf1edfb90fab9c51465b65fa47be3755c1",
+      "kits/ArmSmmu4K/ArmSmmu4KContext.c": "fb993f53ef899b9969a71311b61b5dbe9446c515d7a6e6ad7d4840796eb1b6a3",
+      "kits/ArmSmmu4K/ArmSmmu4KLive.c": "de3d7a55c92f825dfa7fe512f84fc146facabcee26af5eb4fdd85898ea1daafa",
+      "kits/ArmSmmu4K/ArmSmmu4KMmio.c": "439e6b50a3431c607611aa3b9af1f4f548e53b2fa1c452645a458c0606f7df38",
+      "kits/ArmSmmu4K/ArmSmmu4KProgram.c": "93df000cefafd06cc46a24f0079a08dda312a74c7f35f901f255efc74e6919ee",
+      "kits/ArmSmmu4K/ArmSmmu4KStreams.c": "359610de6974c1885b4b7bbf72e6b321a013e1cc44200e1a8f566d09722c009a",
+      "kits/ArmSmmu4K/ArmSmmu4KTableMemory.c": "b39d3d4fc292b921672c089e930986345637aa029b422821867c72e7203feb92",
+      "refer/Adreno740/NativeAdrenoCpu.cpp": "b6bb0dc6643a9e580fb0ab8d45d3239827a86f7b576ebadb1fe5fa65b80ee965",
+      "refer/Adreno740/NativeAdrenoMemory.cpp": "130928e5d862d61660ad54af25c363e5477fc6c4d41f3386daf3c8b2f4d1040b",
+      "refer/Adreno740/NativeAdrenoSmmuMemory.cpp": "0318a5ab2710aa64c5d885d76a18c8eecca00e58a0de7d6cb34264960e275040",
+      "refer/Adreno740/NativeAdrenoSmmuContext.cpp": "183df8450e60c355f90eef689f85bd44061f5a36e42920819420fa5d447a3039",
+      "refer/Adreno740/NativeAdrenoGmuMemory.cpp": "54cc3b8749ea157a3918711a386756385f1594036e67094ac14ff4367b9da17b",
+      "refer/Adreno740/NativeAdrenoGmuContext.cpp": "0ed3348b09a9ecac01651beaa7d53b3e225d14413c10b5dfb5bc36a98912fda1",
+      "refer/Adreno740/NativeAdrenoVm.cpp": "bd37a1bf356d59c7232583f1094f61b41ead988efdef6487e5d7975c7a4dfc0e",
+      "refer/Adreno740/NativeAdrenoSha256.cpp": "ee624a483a075b8ca44f1dff2efd66acee38c5ccd784192c23614cdb6605db1f",
+      "refer/Adreno740/NativeAdrenoGpuContext.cpp": "c438ae89296658b494480128b492395ba4fd785bc669960b5bb552591e28c63b",
+      "refer/Adreno740/NativeAdrenoRing.cpp": "85df538657861424f2f1c598d8126add5ab5e3401e76438d8e1ddfdef7b672c9",
+      "refer/Adreno740/NativeAdrenoPreempt.cpp": "5b6f37902ef2894b10de900ef22d49289a449ab684eda736692ac1b943202a17",
+      "refer/Adreno740/NativeAdrenoPwrup.cpp": "625935493062e63f18d87a691436b4f53cce22969509501e77cbd58d27e398c4",
+      "refer/Adreno740/NativeAdrenoCpInit.cpp": "58a7a2d1aa83ffa7eb7131351a694d45272586a0abbb5f24916ea2105538a2d6",
+      "refer/Adreno740/NativeAdrenoSubmit.cpp": "95fa4cd04ac884f097e7e448bb3dd24fcbf16b63d5a184c97b3f98f03f1431d9",
+      "kits/gts9uwifi/GtsGmuContext72.cpp": "2de1bf57659d24183903b05eae544e325fc72926bbd4b4b4e0577696604c6d49",
+      "kits/gts9uwifi/GtsGmuResources73.cpp": "baff3d02c55a9d94badac6df1232a03aa796413104f5c519f0d96196fcc8475b",
+      "kits/Sm8550Platform/ShengGmuCommandDb.c": "4defdbd000cd0cbe6c05836ab994c4903638c12878a845d9afde29b074b39e71",
+      "kits/AdrenoFirmware/AdrenoHfiVotes.c": "20f021f8eeb9d32def09c3d5d58c6fd97e96b77932113f373d634ab6d184abda",
+      "kits/AdrenoFirmware/AdrenoFirmware.c": "c3cc714a65ce90216a0fc5c6f0e102ae1769c45e559c08f94a0b5f6fa3e97070",
+      "kits/AdrenoFirmware/AdrenoHfi.c": "5d7da3145157fd945d626d4567c95626fdbbc8fb6a65d8f67701ffb1e64f7d2e",
+      "kits/AdrenoFirmware/AdrenoHfiStartup.c": "0bdc60bb35aae37e01a2466e6ecf95ed7c444389526ec8471e2a2422624a6c81",
+      "kits/gts9uwifi/ShengGmuVotes.c": "6d622e688a9aa85fbf7da356432b636925c1701d581ccc2040baa054dfe9df3e",
+      "kits/gts9uwifi/GtsGmuStartup74.cpp": "4d8d339b0ff1162f63df0cc7c51e00954f7fa62376af134fc690b7423b1ad233",
+      "kits/gts9uwifi/GtsGmuShared78.cpp": "3afc3fa46f86d7ae706660525fae1d5462b235c8beec416f812afbf49e886269",
+      "kits/gts9uwifi/GtsRpmhInspect79.cpp": "01bc13b8c56f812c5f5696de05ef7e24762366f3c678bacfdf9632f63e73fe62",
+      "kits/gts9uwifi/GtsRpmhStage80.cpp": "e8ddd263949c75c15db2a8f1d957d4151b113a595386de882b61d0c92909b06f",
+      "kits/gts9uwifi/GtsRpmhVote81.cpp": "c7b297f4a9f50c45d2dbe291b74db8f8a336c2713ff6fe39343722cc596a0f7a",
+      "kits/gts9uwifi/GtsGmuBandwidth83.cpp": "5e36d3800718d7c1c2b247f10b30f855a8a02e42f851bb9496aabda7f3deee3f",
+      "kits/gts9uwifi/GtsGmuCold83.cpp": "b0e639acb8f2d528207a54a5ef6691b01c81dc2db865fe0915004c78000116fc",
+      "kits/gts9uwifi/GtsGmuGx84.cpp": "6f11cd076e6242a65d343ed77cd4322994dbeab729435e37ae5dd9fbefae4b69",
+      "kits/gts9uwifi/GtsGpuContext85.cpp": "99b5ce11bd16533f6646ea9a42d49c688555b9109e6678ccafd183b314d9b4d9",
+      "kits/gts9uwifi/GtsGpuInit88.cpp": "a68669a38b61c6a3c0065e3a8888bc5a706ee2d5d2b22cd6379bd24cd74239d9",
+      "kits/gts9uwifi/GtsGpuRing93.cpp": "f88ccf8a7f3349c93930832d1cd1f951e8902a8d4295d0cc8ec0ebd635c97782",
+      "kits/gts9uwifi/GtsGpuCp94.cpp": "99c7f9df60a53a3dd0d05b398ed35a7127d757e5935f42a14d581c119c6dd4f2",
+      "kits/gts9uwifi/GtsGpuCopy95.cpp": "5ecf7c82c518062499b62c7f68a550c6df9c4e4f0e9e40dc7077197e3e6a7dc1",
+      "kits/gts9uwifi/GtsGpuCopy96.cpp": "1595ac37bc5cb24608b9ca15e2cfd9ec0a8ce2a21edde340f1b4523691fef224",
+      "kits/gts9uwifi/GtsGpuIb97.cpp": "d2078d7c4c11e30a591f15651d04dc97cae83582f624b389eafe62930c5f1ede",
+      "kits/gts9uwifi/GtsGpuJob98.cpp": "a95a27c4440e550c0ff7be1e7ca450ce23900440e318b4f9edc77dc3be3b5c32",
+      "kits/gts9uwifi/GtsGpuFirmware86.cpp": "1126e58faac459f0b13cf9bdf1b0d11c84a9237b365d2d2b5575d9d00d2d06ec",
+      "kits/AdrenoPM4/AdrenoPM4.c": "c4b0227859a1e771c5f349524b718b08444f518ef960bfa4b50f6fd4ab30ad2f",
+      "kits/Sm8550Platform/ShengGmu.c": "d61daa0b10038314922400daf6288a957e973043e171f986f5f226f2dff2de09"
+    },
+    "generated_sha256": {
+      "build/gts-gmu72/ShengGmuSource.h": "36dbbb279e5958d7e4eb4e748b113318378377d5dce808821327a3d6854f2dd4",
+      "build/gts-gmu72/NativeAdrenoMemory.compat72.cpp": "7b28e57fee5edb126207cf2b05d98dc0b00d01e2a5568ec272da936649efceb5",
+      "build/gts-gmu72/NativeAdrenoGmuMemory.compat75.cpp": "8f5ea4d7af7fbe790837acf93c53d15fc641040098546573c58ac2c49c47bc69",
+      "build/gts-gmu72/NativeAdrenoGmuContext.compat75.cpp": "9d24d480d590e93d5f2ba6d1791f6f8832e13c753f23ef5ded91836b1f86517e",
+      "build/gts-gmu72/NativeAdrenoGpuContext.compat85.cpp": "d8608fb6a8b285da2960615bf36973949a4d745777a4a460098d7b439f95050b",
+      "build/gts-gmu72/NativeAdrenoSubmit.compat98.cpp": "accdacf87cd1d9d8a11cea15f6320138069f30b71ff72f86fae44b1bd5f6e35f"
+    },
+    "command_db": {
+      "base": 2177236992,
+      "bytes": 131072,
+      "dtb_sha256": "1078611d8d553f13455992fa48b38ae27ee118666813ddcf5c71f8d84a6f88b8",
+      "header_sha256": "b50798091a347f7bcdab5a22b382dfaca42f15fa3a04a77785514ed92ca5a720"
+    },
+    "optional_imports_absent": [
+      "native_pmap_user_mappings"
+    ],
+    "service_linked": false,
+    "firmware_started": false,
+    "hardware": false
+  },
+  "tests": {
+    "passed": true,
+    "hardware": false,
+    "results": [
+      {
+        "test": "test-job98",
+        "output": "PASS two46-word framed IB jobs, independent BR/BV packet parse and markers, fences9/10, lifetime backend held/retired,6144 data words4094 guards2048 commands; 71 failure controls\n"
+      },
+      {
+        "test": "test-ib97",
+        "output": "PASS two independently parsed CP_INDIRECT_BUFFER11-dword commands, actual emitted IB marker/copy/wait bodies, fences7/8,6144 data words4094 guards2048 immutable command words; 59 I/O/cache/health/timeout/partial-copy/marker/IB/preflight controls\n"
+      },
+      {
+        "test": "test-copy96",
+        "output": "PASS two independently parsed CP_MEMCPY3072-dword+WAIT_MEM_WRITES packets, fresh native fences5/6,6144 verified data pairs and4096 guards across multiple4KiB pages; 48 I/O/cache/health/timeout/partial-copy/guard/preflight controls\n"
+      },
+      {
+        "test": "test-copy95",
+        "output": "PASS two independently parsed CP_MEMCPY480-dword+WAIT_MEM_WRITES packets, fresh native fences3/4,960 verified data pairs and128 guards; 44 I/O/cache/health/timeout/partial-copy/guard/preflight controls\n"
+      },
+      {
+        "test": "test-cp-upstream",
+        "output": "PASS: 1 exact CP_ME_INIT sequence with SQE base, 8 pre-MMIO refusals, 1 SQE write failure and 1 ring commit failure over a software CP register peer\n"
+      }
+    ],
+    "source_sha256": {
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoRing.cpp": "85df538657861424f2f1c598d8126add5ab5e3401e76438d8e1ddfdef7b672c9",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoPreempt.cpp": "5b6f37902ef2894b10de900ef22d49289a449ab684eda736692ac1b943202a17",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoPwrup.cpp": "625935493062e63f18d87a691436b4f53cce22969509501e77cbd58d27e398c4",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoCpInit.cpp": "58a7a2d1aa83ffa7eb7131351a694d45272586a0abbb5f24916ea2105538a2d6",
+      "/home/zc4777/unixnu-work/UniXNU/kits/AdrenoPM4/AdrenoPM4.c": "c4b0227859a1e771c5f349524b718b08444f518ef960bfa4b50f6fd4ab30ad2f",
+      "/mnt/c/Users/Zc4777/Documents/Codex/2026-11-11/f-tab-s9-ultra-wifi/work/gpu-owner-v99/tests/test-job98.cpp": "d78167aafac4b91059cd43e7bfe63623172869647dbb64e21e1b393ceccb050e",
+      "/mnt/c/Users/Zc4777/Documents/Codex/2026-11-11/f-tab-s9-ultra-wifi/work/gpu-owner-v99/tests/test-ib97.cpp": "b209d968c7ca47a4fb3c914bd8600d636747d9a23060b7aede952b03d60e3e92",
+      "/mnt/c/Users/Zc4777/Documents/Codex/2026-11-11/f-tab-s9-ultra-wifi/work/gpu-owner-v99/tests/test-copy96.cpp": "f1acc86d23d9a340009318dd37946842795abd1bd76308943f15add74b1fdb9a",
+      "/mnt/c/Users/Zc4777/Documents/Codex/2026-11-11/f-tab-s9-ultra-wifi/work/gpu-owner-v99/tests/test-copy95.cpp": "c358538d8f616e6c75197c7a6d83fe0b006fc26830acad64c551f1488358033c",
+      "/mnt/c/Users/Zc4777/Documents/Codex/2026-11-11/f-tab-s9-ultra-wifi/work/gpu-owner-v99/tests/test-cp-upstream.cpp": "f6b5e838b88d7773c941f3b3630c30178401596386070d073799f7705bcef8f8",
+      "/home/zc4777/unixnu-work/UniXNU-gts9uwifi/package/GtsGpuJob98.h": "96a216399976711cf6a3351a7848e5a6ad973cdd4a41ddca242d9b85b69ee7ac",
+      "/home/zc4777/unixnu-work/UniXNU-gts9uwifi/package/GtsGpuJob98.cpp": "a95a27c4440e550c0ff7be1e7ca450ce23900440e318b4f9edc77dc3be3b5c32",
+      "/home/zc4777/unixnu-work/UniXNU-gts9uwifi/package/GtsGpuIb97.h": "b5ada1194a1ac8cad1a10393ce1907c5ef27940845dc0b6105cfb2e6ba50beac",
+      "/home/zc4777/unixnu-work/UniXNU-gts9uwifi/package/GtsGpuIb97.cpp": "d2078d7c4c11e30a591f15651d04dc97cae83582f624b389eafe62930c5f1ede",
+      "/home/zc4777/unixnu-work/UniXNU-gts9uwifi/package/GtsGpuCopy96.h": "19b8e1127fc772d1156f2c34fb722b6eb00e9611936cfbf81b98210ec7456fe8",
+      "/home/zc4777/unixnu-work/UniXNU-gts9uwifi/package/GtsGpuCopy96.cpp": "1595ac37bc5cb24608b9ca15e2cfd9ec0a8ce2a21edde340f1b4523691fef224",
+      "/home/zc4777/unixnu-work/UniXNU-gts9uwifi/package/GtsGpuCopy95.h": "353c029fdd068802c737b5986f302469bd793768bef800045712ad7b358e7255",
+      "/home/zc4777/unixnu-work/UniXNU-gts9uwifi/package/GtsGpuCopy95.cpp": "5ecf7c82c518062499b62c7f68a550c6df9c4e4f0e9e40dc7077197e3e6a7dc1",
+      "/home/zc4777/unixnu-work/UniXNU-gts9uwifi/package/GtsGpuCp94.cpp": "99c7f9df60a53a3dd0d05b398ed35a7127d757e5935f42a14d581c119c6dd4f2",
+      "/home/zc4777/unixnu-work/UniXNU-gts9uwifi/package/GtsGpuRing93.cpp": "f88ccf8a7f3349c93930832d1cd1f951e8902a8d4295d0cc8ec0ebd635c97782"
+    },
+    "limits": "Actual upstream CP init/ring/preempt/pwrup source plus CP stage and independent PM4 packet peer on ASan/UBSan software register/cache peers; no real CP execution or GPU hardware proof"
+  },
+  "native_job_tests": {
+    "passed": true,
+    "hardware": false,
+    "kernel_sha256": "cd20cdfb6509d9552d0c1687d41eda2183064d97e5f34b5bcb78d371b0124d5d",
+    "result": [
+      4,
+      2,
+      6144,
+      4094,
+      2,
+      10,
+      10,
+      0,
+      4294967295,
+      0,
+      2048,
+      2561504258,
+      30
+    ],
+    "streams": [
+      [
+        1888944129,
+        2147483649,
+        1883635713,
+        50,
+        1883635713,
+        51,
+        1881571328,
+        1888944129,
+        3,
+        1894055937,
+        257,
+        1891598339,
+        805339200,
+        0,
+        11,
+        1208517889,
+        9,
+        1888944129,
+        1,
+        1883635713,
+        24,
+        1883635713,
+        25,
+        1888944129,
+        2,
+        1883635716,
+        134217777,
+        3145740,
+        0,
+        9,
+        1888944129,
+        1,
+        1888747524,
+        0,
+        3145740,
+        0,
+        9,
+        1883635716,
+        2281701425,
+        3145732,
+        0,
+        9,
+        1888944129,
+        3,
+        1894055937,
+        256
+      ],
+      [
+        1888944129,
+        2147483649,
+        1883635713,
+        50,
+        1883635713,
+        51,
+        1881571328,
+        1888944129,
+        3,
+        1894055937,
+        257,
+        1891598339,
+        805339456,
+        0,
+        11,
+        1208517889,
+        10,
+        1888944129,
+        1,
+        1883635713,
+        24,
+        1883635713,
+        25,
+        1888944129,
+        2,
+        1883635716,
+        134217777,
+        3145740,
+        0,
+        10,
+        1888944129,
+        1,
+        1888747524,
+        0,
+        3145740,
+        0,
+        10,
+        1883635716,
+        2281701425,
+        3145732,
+        0,
+        10,
+        1888944129,
+        3,
+        1894055937,
+        256
+      ]
+    ],
+    "ib_streams": [
+      [
+        1883078659,
+        805306368,
+        0,
+        2561504257,
+        1886748677,
+        3072,
+        805306432,
+        0,
+        805322752,
+        0,
+        1888649216
+      ],
+      [
+        1883078659,
+        805306368,
+        0,
+        2561504258,
+        1886748677,
+        3072,
+        805306432,
+        0,
+        805322752,
+        0,
+        1888649216
+      ]
+    ],
+    "controls": 65,
+    "vm_calls": {
+      "hold": 4,
+      "describe": 2,
+      "publish": 2,
+      "retire": 4,
+      "acquire": 2
+    },
+    "refs": {
+      "10": 0,
+      "11": 0
+    },
+    "owner_getter_controls": 6,
+    "limits": "Final AP ARM64 board orchestration, original NativeAdrenoSubmit and ring execute. Independently parsed framed BR/BV/IB packets with software GPU/fence and VM mapping/cache/reference peers. VM table operations tested separately on host actual source. No GPU ISA or real v98 hardware proof."
+  },
+  "upstream_submit_tests": {
+    "passed": true,
+    "hardware": false,
+    "output": "PASS: 1 execbuf submission with exact IB packet and fence, 8 pre-reference refusals, 1 duplicate-buffer reference case and 1 poisoned-commit retention case over software SMMU/CP peers; 2 write-combine audit cases (trusted, dirty and failed); 1 hangcheck and 1 recovery with replay, current noteHang preserves VM submission and 1 failed restart\n",
+    "source_sha256": {
+      "/home/zc4777/unixnu-work/UniXNU/kits/ArmSmmu4K/ArmSmmu4K.c": "0adb19b483e56e723014ed6cfe2c29f9d9735ae2770f62cf0057b22937dbd157",
+      "/home/zc4777/unixnu-work/UniXNU/kits/ArmSmmu4K/ArmSmmu4KAudit.c": "594739cebc43926b1cb0a0e965867bcf1edfb90fab9c51465b65fa47be3755c1",
+      "/home/zc4777/unixnu-work/UniXNU/kits/ArmSmmu4K/ArmSmmu4KContext.c": "fb993f53ef899b9969a71311b61b5dbe9446c515d7a6e6ad7d4840796eb1b6a3",
+      "/home/zc4777/unixnu-work/UniXNU/kits/ArmSmmu4K/ArmSmmu4KLive.c": "de3d7a55c92f825dfa7fe512f84fc146facabcee26af5eb4fdd85898ea1daafa",
+      "/home/zc4777/unixnu-work/UniXNU/kits/ArmSmmu4K/ArmSmmu4KMmio.c": "439e6b50a3431c607611aa3b9af1f4f548e53b2fa1c452645a458c0606f7df38",
+      "/home/zc4777/unixnu-work/UniXNU/kits/ArmSmmu4K/ArmSmmu4KProgram.c": "93df000cefafd06cc46a24f0079a08dda312a74c7f35f901f255efc74e6919ee",
+      "/home/zc4777/unixnu-work/UniXNU/kits/ArmSmmu4K/ArmSmmu4KStreams.c": "359610de6974c1885b4b7bbf72e6b321a013e1cc44200e1a8f566d09722c009a",
+      "/home/zc4777/unixnu-work/UniXNU/kits/ArmSmmu4K/ArmSmmu4KTableMemory.c": "b39d3d4fc292b921672c089e930986345637aa029b422821867c72e7203feb92",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoMemory.cpp": "130928e5d862d61660ad54af25c363e5477fc6c4d41f3386daf3c8b2f4d1040b",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoSmmuMemory.cpp": "0318a5ab2710aa64c5d885d76a18c8eecca00e58a0de7d6cb34264960e275040",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoSmmuContext.cpp": "183df8450e60c355f90eef689f85bd44061f5a36e42920819420fa5d447a3039",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoVm.cpp": "bd37a1bf356d59c7232583f1094f61b41ead988efdef6487e5d7975c7a4dfc0e",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoRing.cpp": "85df538657861424f2f1c598d8126add5ab5e3401e76438d8e1ddfdef7b672c9",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoPreempt.cpp": "5b6f37902ef2894b10de900ef22d49289a449ab684eda736692ac1b943202a17",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoSubmit.cpp": "95fa4cd04ac884f097e7e448bb3dd24fcbf16b63d5a184c97b3f98f03f1431d9",
+      "/home/zc4777/unixnu-work/UniXNU/kits/AdrenoPM4/AdrenoPM4.c": "c4b0227859a1e771c5f349524b718b08444f518ef960bfa4b50f6fd4ab30ad2f",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoSha256.cpp": "ee624a483a075b8ca44f1dff2efd66acee38c5ccd784192c23614cdb6605db1f",
+      "/mnt/c/Users/Zc4777/Documents/Codex/2026-11-11/f-tab-s9-ultra-wifi/work/gpu-owner-v99/tests-upstream/test_submit.cpp": "42ed481f8f674513234b06ddda0d8e7f77f08cb13f64d5a0540ab52736ca8c3c"
+    }
+  },
+  "native_indirect_tests": {
+    "passed": true,
+    "hardware": false,
+    "kernel_sha256": "cd20cdfb6509d9552d0c1687d41eda2183064d97e5f34b5bcb78d371b0124d5d",
+    "result": [
+      4,
+      2,
+      6144,
+      4094,
+      2,
+      8,
+      8,
+      0,
+      4294967295,
+      0,
+      2048,
+      2544727042,
+      30
+    ],
+    "streams": [
+      [
+        1891598339,
+        805339200,
+        0,
+        11,
+        1208517889,
+        7,
+        1883635716,
+        2281701425,
+        3145732,
+        0,
+        7
+      ],
+      [
+        1891598339,
+        805339456,
+        0,
+        11,
+        1208517889,
+        8,
+        1883635716,
+        2281701425,
+        3145732,
+        0,
+        8
+      ]
+    ],
+    "ib_streams": [
+      [
+        1883078659,
+        805306368,
+        0,
+        2544727041,
+        1886748677,
+        3072,
+        805306432,
+        0,
+        805322752,
+        0,
+        1888649216
+      ],
+      [
+        1883078659,
+        805306368,
+        0,
+        2544727042,
+        1886748677,
+        3072,
+        805306432,
+        0,
+        805322752,
+        0,
+        1888649216
+      ]
+    ],
+    "controls": 58,
+    "limits": "Actual final AP ARM64 indirect-buffer stage and original ring. Peer independently parses ring CP_INDIRECT_BUFFER, fetches separate11-word IB and decodes MEM_WRITE/MEMCPY/WAIT_MEM_WRITES, models multi-page GPU copy/fences and guard damage. No GPU ISA execution or physical hardware proof; normal-NC visibility only, no cached coherence claim."
+  },
+  "native_crosspage_tests": {
+    "passed": true,
+    "hardware": false,
+    "kernel_sha256": "cd20cdfb6509d9552d0c1687d41eda2183064d97e5f34b5bcb78d371b0124d5d",
+    "result": [
+      4,
+      2,
+      6144,
+      4096,
+      2,
+      6,
+      6,
+      0,
+      4294967295,
+      0,
+      30
+    ],
+    "streams": [
+      [
+        1886748677,
+        3072,
+        805306432,
+        0,
+        805322752,
+        0,
+        1888649216,
+        1208517889,
+        5,
+        1883635716,
+        2281701425,
+        3145732,
+        0,
+        5
+      ],
+      [
+        1886748677,
+        3072,
+        805306432,
+        0,
+        805322752,
+        0,
+        1888649216,
+        1208517889,
+        6,
+        1883635716,
+        2281701425,
+        3145732,
+        0,
+        6
+      ]
+    ],
+    "controls": 47,
+    "limits": "Actual final AP ARM64 cross-page12KiB copy stage and original ring. Peer independently parses CP_MEMCPY and WAIT_MEM_WRITES, models multi-page GPU copy/fences and guard damage. No GPU ISA execution or physical hardware proof; normal-NC visibility only, no cached coherence claim."
+  },
+  "native_copy_tests": {
+    "passed": true,
+    "hardware": false,
+    "kernel_sha256": "cd20cdfb6509d9552d0c1687d41eda2183064d97e5f34b5bcb78d371b0124d5d",
+    "result": [
+      4,
+      2,
+      960,
+      128,
+      2,
+      4,
+      4,
+      0,
+      4294967295,
+      0,
+      30
+    ],
+    "streams": [
+      [
+        1886748677,
+        480,
+        3153984,
+        0,
+        3155968,
+        0,
+        1888649216,
+        1208517889,
+        3,
+        1883635716,
+        2281701425,
+        3145732,
+        0,
+        3
+      ],
+      [
+        1886748677,
+        480,
+        3153984,
+        0,
+        3155968,
+        0,
+        1888649216,
+        1208517889,
+        4,
+        1883635716,
+        2281701425,
+        3145732,
+        0,
+        4
+      ]
+    ],
+    "controls": 38,
+    "limits": "Actual final AP ARM64 copy stage and original ring. Peer independently parses CP_MEMCPY and WAIT_MEM_WRITES, models GPU copy/fences and guard damage. No GPU ISA execution or physical hardware proof; normal-NC visibility only, no cached coherence claim."
+  },
+  "native_cp_tests": {
+    "passed": true,
+    "hardware": false,
+    "kernel_sha256": "cd20cdfb6509d9552d0c1687d41eda2183064d97e5f34b5bcb78d371b0124d5d",
+    "result": [
+      9,
+      0,
+      1,
+      1,
+      2,
+      2,
+      99198784,
+      2,
+      1,
+      30
+    ],
+    "streams": [
+      [
+        1888944129,
+        134217728,
+        1892155399,
+        331,
+        3,
+        536870912,
+        2,
+        3149824,
+        0,
+        2147483648,
+        1208517889,
+        1,
+        1883635716,
+        2281701425,
+        3145732,
+        0,
+        1
+      ],
+      [
+        1883078659,
+        3153920,
+        0,
+        99198784,
+        1208517889,
+        2,
+        1883635716,
+        2281701425,
+        3145732,
+        0,
+        2
+      ]
+    ],
+    "controls": 86,
+    "limits": "Actual final AP ARM64 CP stage plus upstream ring/CP init and pwrup. Software peer independently decodes emitted PM4, models scratch writes and fence completion. No real SQE firmware/GPU ISA execution or physical hardware proof."
+  },
+  "native_ring_tests": {
+    "passed": true,
+    "hardware": false,
+    "kernel_sha256": "cd20cdfb6509d9552d0c1687d41eda2183064d97e5f34b5bcb78d371b0124d5d",
+    "result": [
+      5,
+      0,
+      144,
+      16,
+      22,
+      9216
+    ],
+    "writes": 19,
+    "controls": 195,
+    "limits": "Actual final AP ARM64 board generic stage plus upstream NativeAdrenoRing and Pwrup, actual zero-buffer checks and pair packing/readback. MMIO, health/cache callbacks and aperture pipes modelled. No CP/SQE execution or physical hardware proof."
+  },
+  "native_init_tests": {
+    "passed": true,
+    "hardware": false,
+    "kernel_sha256": "cd20cdfb6509d9552d0c1687d41eda2183064d97e5f34b5bcb78d371b0124d5d",
+    "operations": 130,
+    "controls": 856,
+    "result": [
+      4,
+      130,
+      130,
+      129,
+      8388,
+      0,
+      0
+    ],
+    "storage": {
+      "segment": "__DATA",
+      "section": "__gts_init88",
+      "va": 18446744005119041536,
+      "alignment": 4096,
+      "executable": false
+    },
+    "limits": "Actual final AP ARM64 generic initialization code and exact compiled plan. MMIO and health are software peers; CP gate, busy-mask and GMEM-address granularity are modelled from actual observations through v91, not proof that any writes reached hardware. No CP command execution."
+  },
+  "native_sqe_tests": {
+    "passed": true,
+    "hardware": false,
+    "kernel_sha256": "cd20cdfb6509d9552d0c1687d41eda2183064d97e5f34b5bcb78d371b0124d5d",
+    "firmware_sha256": "96fee336424b139100fc60b5b45a907360e4b3936d7e1d00406b9bd80ca48473",
+    "encoded_sha256": "33977865e058d194ce575b1bb06ccf138ede81bfc7061faf690471dd6e07f76d",
+    "decoded_bytes": 76724,
+    "copied_bytes": 76720,
+    "checked_bytes": 77824,
+    "controls": 98,
+    "native_decode_status": 0,
+    "native_stage_status": 0,
+    "storage": {
+      "segment": "__DATA",
+      "section": "__gts_sqe87",
+      "va": 18446744005118885888,
+      "alignment": 4096,
+      "executable": false
+    },
+    "limits": "Actual final AP Mach-O ARM64 decoder, SHA, digest checks, copy, readback and barriers executed. CPU buffers and health callback are modelled. GPU/SMMU hardware and firmware execution are not simulated or proved."
+  },
+  "inputs": {
+    "firmware": {
+      "path": "/mnt/c/Users/Zc4777/Documents/Codex/2026-11-11/f-tab-s9-ultra-wifi/work/gmu-startup-config-v74/firmware/vendor-files/firmware/a740_sqe.fw",
+      "bytes": 76724,
+      "sha256": "96fee336424b139100fc60b5b45a907360e4b3936d7e1d00406b9bd80ca48473",
+      "first_dword": 0,
+      "load_offset": 4
+    },
+    "dtb_sha256": "1078611d8d553f13455992fa48b38ae27ee118666813ddcf5c71f8d84a6f88b8",
+    "nodes": {
+      "gfx3d_user": [
+        224,
+        0,
+        0
+      ],
+      "gfx3d_lpac": [
+        224,
+        1,
+        0
+      ]
+    },
+    "context": {
+      "bank": 0,
+      "asid": 2,
+      "slots": [
+        0,
+        1
+      ],
+      "sids": [
+        0,
+        1
+      ]
+    },
+    "scope": "Relocate encoded Samsung firmware out of ordinary __TEXT constants into a dedicated file-backed __DATA section; retain all canonical SHA checks and add exact bad-character/address diagnostics. Device-only source corruption mechanism still unconfirmed.",
+    "encoding": {
+      "format": "lowercase hexadecimal, two ASCII characters per firmware byte",
+      "characters": 153448,
+      "sha256": "33977865e058d194ce575b1bb06ccf138ede81bfc7061faf690471dd6e07f76d",
+      "source_header_sha256": "20d1aefc1d4a447e1fd6cb949bce60debe515a33a4c40aeea3f5b9187282ec9c"
+    },
+    "storage": {
+      "segment": "__DATA",
+      "section": "__gts_sqe87",
+      "alignment": 4096,
+      "executable": false,
+      "old_bad_va": "0xfffffff007059400",
+      "old_first_bad_decoded_byte": 6000,
+      "old_first_bad_encoded_character": 12000
+    }
+  },
+  "init_inputs": {
+    "ops": [
+      [
+        1,
+        224,
+        0,
+        "RBBM_INT_0_MASK"
+      ],
+      [
+        1,
+        61716,
+        0,
+        "GBIF_HALT"
+      ],
+      [
+        1,
+        88,
+        0,
+        "RBBM_GBIF_HALT"
+      ],
+      [
+        0,
+        150564,
+        0,
+        "GPU_GMU_AO_GMU_CGC_MODE_CNTL"
+      ],
+      [
+        0,
+        150568,
+        0,
+        "GPU_GMU_AO_GMU_CGC_DELAY_CNTL"
+      ],
+      [
+        0,
+        150572,
+        0,
+        "GPU_GMU_AO_GMU_CGC_HYST_CNTL"
+      ],
+      [
+        1,
+        704,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        720,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        752,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        736,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        768,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        784,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        800,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        816,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        896,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        912,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        928,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        944,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        832,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        848,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        864,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        880,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1068,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1072,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1088,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1084,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        960,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        976,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        992,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1024,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1040,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1044,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1048,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1052,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1056,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        2584,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        2580,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1104,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1092,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        2592,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        2588,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1064,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1112,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1100,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1060,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1108,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1096,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1132,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1136,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1140,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        2576,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1212,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        2432,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        696,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        5324,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        272,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        264,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1120,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1124,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        1128,
+        0,
+        "a740_hwcg"
+      ],
+      [
+        1,
+        696,
+        0,
+        "RBBM_CLOCK_CNTL_final_commit"
+      ],
+      [
+        1,
+        68,
+        34734610,
+        "RBBM_GBIF_CLIENT_QOS_CNTL"
+      ],
+      [
+        1,
+        14568,
+        16924896,
+        "UCHE_GBIF_GX_CONFIG"
+      ],
+      [
+        1,
+        5164,
+        3112959,
+        "RBBM_PERFCTR_GPU_BUSY_MASKED"
+      ],
+      [
+        1,
+        14372,
+        4294963200,
+        "UCHE_TRAP_BASE"
+      ],
+      [
+        1,
+        14376,
+        131071,
+        "UCHE_TRAP_BASE_HI"
+      ],
+      [
+        1,
+        14364,
+        4294963200,
+        "UCHE_WRITE_THRU_BASE"
+      ],
+      [
+        1,
+        14368,
+        131071,
+        "UCHE_WRITE_THRU_BASE_HI"
+      ],
+      [
+        1,
+        14380,
+        16777216,
+        "UCHE_GMEM_RANGE_MIN"
+      ],
+      [
+        1,
+        14384,
+        0,
+        "UCHE_GMEM_RANGE_MIN_HI"
+      ],
+      [
+        1,
+        14388,
+        19918848,
+        "UCHE_GMEM_RANGE_MAX"
+      ],
+      [
+        1,
+        14392,
+        0,
+        "UCHE_GMEM_RANGE_MAX_HI"
+      ],
+      [
+        1,
+        14428,
+        8388608,
+        "UCHE_CACHE_WAYS"
+      ],
+      [
+        1,
+        9780,
+        1,
+        "CP_AHB_CNTL"
+      ],
+      [
+        1,
+        5120,
+        1,
+        "RBBM_PERFCTR_CNTL"
+      ],
+      [
+        1,
+        124,
+        1087373311,
+        "RBBM_INTERFACE_HANG_INT_CNTL"
+      ],
+      [
+        1,
+        14436,
+        129,
+        "UCHE_CLIENT_PF"
+      ],
+      [
+        1,
+        8508,
+        11,
+        "CP_PROTECT_CNTL"
+      ],
+      [
+        1,
+        8512,
+        335282176,
+        "a730_protect"
+      ],
+      [
+        1,
+        8516,
+        23069963,
+        "a730_protect"
+      ],
+      [
+        1,
+        8520,
+        2147484942,
+        "a730_protect"
+      ],
+      [
+        1,
+        8524,
+        2147484944,
+        "a730_protect"
+      ],
+      [
+        1,
+        8528,
+        2147484980,
+        "a730_protect"
+      ],
+      [
+        1,
+        8532,
+        41158139,
+        "a730_protect"
+      ],
+      [
+        1,
+        8536,
+        2275673753,
+        "a730_protect"
+      ],
+      [
+        1,
+        8540,
+        2149583008,
+        "a730_protect"
+      ],
+      [
+        1,
+        8544,
+        2156923051,
+        "a730_protect"
+      ],
+      [
+        1,
+        8548,
+        2147748062,
+        "a730_protect"
+      ],
+      [
+        1,
+        8552,
+        86771943,
+        "a730_protect"
+      ],
+      [
+        1,
+        8556,
+        2167671040,
+        "a730_protect"
+      ],
+      [
+        1,
+        8560,
+        2194147725,
+        "a730_protect"
+      ],
+      [
+        1,
+        8564,
+        2264402497,
+        "a730_protect"
+      ],
+      [
+        1,
+        8568,
+        2147749360,
+        "a730_protect"
+      ],
+      [
+        1,
+        8572,
+        2147487233,
+        "a730_protect"
+      ],
+      [
+        1,
+        8576,
+        2149584391,
+        "a730_protect"
+      ],
+      [
+        1,
+        8580,
+        2198617088,
+        "a730_protect"
+      ],
+      [
+        1,
+        8584,
+        2147237060,
+        "a730_protect"
+      ],
+      [
+        1,
+        8588,
+        2268890672,
+        "a730_protect"
+      ],
+      [
+        1,
+        8592,
+        2147520000,
+        "a730_protect"
+      ],
+      [
+        1,
+        8596,
+        2147520008,
+        "a730_protect"
+      ],
+      [
+        1,
+        8600,
+        2155646544,
+        "a730_protect"
+      ],
+      [
+        1,
+        8604,
+        2315292288,
+        "a730_protect"
+      ],
+      [
+        1,
+        8608,
+        2272040484,
+        "a730_protect"
+      ],
+      [
+        1,
+        8612,
+        2147524160,
+        "a730_protect"
+      ],
+      [
+        1,
+        8616,
+        2150932068,
+        "a730_protect"
+      ],
+      [
+        1,
+        8620,
+        2250022520,
+        "a730_protect"
+      ],
+      [
+        1,
+        8624,
+        2268898864,
+        "a730_protect"
+      ],
+      [
+        1,
+        8628,
+        2147528194,
+        "a730_protect"
+      ],
+      [
+        1,
+        8632,
+        2151460432,
+        "a730_protect"
+      ],
+      [
+        1,
+        8636,
+        2148314726,
+        "a730_protect"
+      ],
+      [
+        1,
+        8640,
+        2148314735,
+        "a730_protect"
+      ],
+      [
+        1,
+        8644,
+        2148316676,
+        "a730_protect"
+      ],
+      [
+        1,
+        8648,
+        3221023744,
+        "a730_protect"
+      ],
+      [
+        1,
+        8652,
+        2147286016,
+        "a730_protect"
+      ],
+      [
+        1,
+        8656,
+        2169340928,
+        "a730_protect"
+      ],
+      [
+        1,
+        8660,
+        1147988,
+        "a730_protect"
+      ],
+      [
+        1,
+        8664,
+        4294804569,
+        "a730_protect"
+      ],
+      [
+        1,
+        8668,
+        4294812761,
+        "a730_protect"
+      ],
+      [
+        1,
+        8672,
+        4294820953,
+        "a730_protect"
+      ],
+      [
+        1,
+        8676,
+        2433610752,
+        "a730_protect"
+      ],
+      [
+        1,
+        8680,
+        32372804,
+        "a730_protect"
+      ],
+      [
+        1,
+        8684,
+        2147612768,
+        "a730_protect"
+      ],
+      [
+        1,
+        8688,
+        2158622840,
+        "a730_protect"
+      ],
+      [
+        1,
+        8700,
+        2147612864,
+        "a730_protect"
+      ],
+      [
+        1,
+        14576,
+        420126,
+        "UCHE_CMDQ_CONFIG"
+      ],
+      [
+        1,
+        8464,
+        111,
+        "CP_APRIV_CNTL"
+      ],
+      [
+        1,
+        11072,
+        15,
+        "CP_BV_APRIV_CNTL"
+      ],
+      [
+        1,
+        11460,
+        15,
+        "CP_LPAC_APRIV_CNTL"
+      ],
+      [
+        1,
+        8384,
+        1048576,
+        "CP_SQE_INSTR_BASE"
+      ],
+      [
+        1,
+        8388,
+        0,
+        "CP_SQE_INSTR_BASE_HI"
+      ]
+    ],
+    "source": "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoA740HwInit.h",
+    "source_sha256": "4b6a7f357b9bb8b99a2b5f4f503696c1f7f2e8ce1c55cd0b6d0d74c6f126ba19",
+    "header_sha256": "a571a9501b8c683c6ae0a15dc8208d7262b8d014535def4406c79770ac1c47c7",
+    "scope": "Only GMEM upper-address value changes from last byte012fffff to effective last page012ff000; lower bound and effective3MiB aperture unchanged. All130 writes retain exact full32-bit comparison. No CP/ZAP/jobs.",
+    "clock_group": {
+      "begin": 6,
+      "end_exclusive": 61,
+      "table_entries": 54,
+      "final_commit_index": 60,
+      "register": 696,
+      "value": 0
+    },
+    "hwcg_policy": "disabled during bring-up, using exact pinned mainline state=false for all GMU CGC and A740 HWCG table/master entries; not a masked comparison",
+    "qualcomm_reference": {
+      "commit": "27bd0899d9bd3d97592143f0ed8318d55ddbb830",
+      "files": {
+        "adreno-gpulist.h": "129ce8d05d7b3bde768b86796137105e19c457220cb82b2224982e0513de55e3",
+        "adreno_gen7.c": "6faf316c1848a9b2455583022ed82436b670428783b714edc7ac30b1e71fc7e6",
+        "adreno_gen7.h": "0494129e74bf5c3e6f4d7c35f9b51049b8c695604546da9db5273eae7563c372",
+        "adreno_gen7_snapshot.h": "5dc37923d6c9460abc5629ed2fbc02610fd01d5add666a6827124a144c43070f",
+        "gen7_reg.h": "9d55703208c4d5d3964f6373b6a1770a25b0901b71169f393a36cab6a4c724eb",
+        "pinned-mainline-hwcg.c": "d5a658e28b3df37d1a3a72cca87bd9ef67450ca098f1097d70fc2539d7935be1",
+        "qualcomm-tree.json": "bc8fd4887b7d7ee184572ee19198bfc456f7ab8de1bedf4915fb21174e022b8a"
+      },
+      "clock_table_entries": 54,
+      "cp_clock": {
+        "offset": 2432,
+        "value": 546
+      },
+      "on_mode_differences": [
+        {
+          "index": 6,
+          "offset": 800,
+          "mainline": 572662306,
+          "qualcomm": 572654114
+        }
+      ],
+      "url": "https://github.com/qualcomm-linux/kgsl/tree/27bd0899d9bd3d97592143f0ed8318d55ddbb830"
+    },
+    "mainline_policy_sha256": "d5a658e28b3df37d1a3a72cca87bd9ef67450ca098f1097d70fc2539d7935be1",
+    "busy_mask": {
+      "index": 63,
+      "window": 1,
+      "offset": 5164,
+      "original_write": 4294967295,
+      "observed": 3112959,
+      "board_write": 3112959,
+      "comparison": "exact full32-bit equality, no masked-out readback bits",
+      "basis": "v90 real SM-X910 observed effective value after write-all-ones; implementation-mask interpretation is an inference, not documented field proof"
+    },
+    "gmem_range": {
+      "index": 70,
+      "offset": 14388,
+      "first": 16777216,
+      "bytes": 3145728,
+      "logical_last_byte": 19922943,
+      "last_page": 19918848,
+      "page_bytes": 4096,
+      "effective_exclusive_end": 19922944,
+      "comparison": "full32-bit equality; no ignored readback differences",
+      "basis": "v91 real-device readback zeros low12 bits; page-boundary interpretation inferred from observed address granularity and 3MiB A740 GMEM geometry"
+    }
+  },
+  "ring_inputs": {
+    "ops": [
+      [
+        36360,
+        2070,
+        "RB_NC_MODE_CNTL"
+      ],
+      [
+        46596,
+        6,
+        "TPL1_NC_MODE_CNTL"
+      ],
+      [
+        44546,
+        38,
+        "SP_NC_MODE_CNTL"
+      ],
+      [
+        2560,
+        4096,
+        "CP_APERTURE_CNTL_HOST"
+      ],
+      [
+        34306,
+        96,
+        "GRAS_NC_MODE_CNTL"
+      ],
+      [
+        2560,
+        8192,
+        "CP_APERTURE_CNTL_HOST"
+      ],
+      [
+        34306,
+        96,
+        "GRAS_NC_MODE_CNTL"
+      ],
+      [
+        2560,
+        0,
+        "CP_APERTURE_CNTL_HOST"
+      ],
+      [
+        3585,
+        6291456,
+        "UCHE_MODE_CNTL"
+      ],
+      [
+        1332,
+        1,
+        "RBBM_NC_MODE_CNTL"
+      ]
+    ],
+    "source_sha256": {
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoA740HwInit.h": "4b6a7f357b9bb8b99a2b5f4f503696c1f7f2e8ce1c55cd0b6d0d74c6f126ba19",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoPwrupRegs.h": "8067d9625e922173912eea09e6a504d9c1b31234d4656f8dd4148855882918e1",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoRing.cpp": "85df538657861424f2f1c598d8126add5ab5e3401e76438d8e1ddfdef7b672c9",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoPreempt.cpp": "5b6f37902ef2894b10de900ef22d49289a449ab684eda736692ac1b943202a17",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoPwrup.cpp": "625935493062e63f18d87a691436b4f53cce22969509501e77cbd58d27e398c4",
+      "/mnt/c/Users/Zc4777/Documents/Codex/2026-11-11/f-tab-s9-ultra-wifi/work/gmu-startup-config-v74/.cache/adreno-source/drivers/gpu/drm/msm/adreno/a6xx_gpu.c": "833ec17decd679d0ae7738fa71843e009cb33012e138071cb7bb2c1a42ffe6d1"
+    },
+    "header_sha256": "b5cbb9342845c034f829011fa31a78bb4d66c587eef54dad8eb07e404d938b18",
+    "layout": {
+      "highest_bank_bit": 16,
+      "ubwc_enc_version": 4,
+      "hbb_lo": 3,
+      "hbb_hi": 0,
+      "amsbc": true,
+      "rgb565_predicator": true,
+      "macrotile": true,
+      "min_acc_len_64b": false,
+      "ubwc_mode": false,
+      "level2_swizzling_dis": false
+    },
+    "ring": {
+      "bytes": 32768,
+      "iova": 2097152,
+      "control": 524,
+      "memptrs_iova": 3145728,
+      "bv_rptr_iova": 3145736,
+      "pwrup_iova": 3149824,
+      "pwrup_bytes": 144,
+      "pairs": 16
+    },
+    "scope": "Official ring attach and144-byte A740 preemption restore list, SM8550 UBWC layout, empty CPU ring/fence readback. SQE_CTRL and IRQ0; WPTR only0; no submit/start/ZAP."
+  },
+  "cp_inputs": {
+    "source_sha256": {
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoCpInit.cpp": "58a7a2d1aa83ffa7eb7131351a694d45272586a0abbb5f24916ea2105538a2d6",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoRing.cpp": "85df538657861424f2f1c598d8126add5ab5e3401e76438d8e1ddfdef7b672c9",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoPwrup.cpp": "625935493062e63f18d87a691436b4f53cce22969509501e77cbd58d27e398c4",
+      "/mnt/c/Users/Zc4777/Documents/Codex/2026-11-11/f-tab-s9-ultra-wifi/work/gmu-startup-config-v74/.cache/adreno-source/drivers/gpu/drm/msm/adreno/a6xx_gpu.c": "833ec17decd679d0ae7738fa71843e009cb33012e138071cb7bb2c1a42ffe6d1"
+    },
+    "sqe_iova": 1048576,
+    "pwrup_iova": 3149824,
+    "scratch_iova": 3153920,
+    "scratch_pattern": 99198784,
+    "wptras": [
+      17,
+      28
+    ],
+    "fences": [
+      1,
+      2
+    ],
+    "timeout_us_per_fence": 200000,
+    "poll_budget_per_fence": 2000,
+    "scope": "One original A7XX CP init+actual timestamp fence then one owned scratch CP_MEM_WRITE+fence; no ZAP/secure exit or rendering. Native halted-ring preparation required; exact WPTR17/28 only. Failure attempts SQE halt3 and GMU reset, retains all allocations."
+  },
+  "copy_inputs": {
+    "source_sha256": {
+      "/mnt/c/Users/Zc4777/Documents/Codex/2026-11-11/f-tab-s9-ultra-wifi/work/gpu-copy-v95/references/adreno_pm4.xml": "f8137e5d31a3cfce27cba0a8bc269e460067dca9ccb95e620404b7fc752913fb"
+    },
+    "revision": "42f3b40c702abbc37c3a04c95af008cd283aeaf3",
+    "opcodes": {
+      "CP_WAIT_MEM_WRITES": 18,
+      "CP_MEMCPY": 117
+    },
+    "memcpy_fields": {
+      "0": "DWORDS",
+      "1": "SRC_LO",
+      "2": "SRC_HI",
+      "3": "DST_LO",
+      "4": "DST_HI"
+    },
+    "source_iova": 3153984,
+    "destination_iova": 3155968,
+    "bytes": 1920,
+    "dwords": 480,
+    "scratch_iova": 3153920,
+    "scratch_bytes": 4096,
+    "source_word_range": [
+      16,
+      496
+    ],
+    "destination_word_range": [
+      512,
+      992
+    ],
+    "guard_words_per_round": 64,
+    "rounds": 2,
+    "seeds": [
+      2805997606,
+      89826108
+    ],
+    "fences": [
+      3,
+      4
+    ],
+    "wptrs": [
+      42,
+      56
+    ],
+    "scope": "Two CP_MEMCPY+WAIT_MEM_WRITES submissions inside one owned NC scratch page, verify all source/destination/guard words. Exact native timestamp fences3/4; no graphics or cache-coherence enablement."
+  },
+  "crosspage_inputs": {
+    "source_sha256": {
+      "/mnt/c/Users/Zc4777/Documents/Codex/2026-11-11/f-tab-s9-ultra-wifi/work/gpu-crosspage-v96/references/adreno_pm4.xml": "f8137e5d31a3cfce27cba0a8bc269e460067dca9ccb95e620404b7fc752913fb"
+    },
+    "revision": "42f3b40c702abbc37c3a04c95af008cd283aeaf3",
+    "opcodes": {
+      "CP_WAIT_MEM_WRITES": 18,
+      "CP_MEMCPY": 117
+    },
+    "memcpy_fields": {
+      "0": "DWORDS",
+      "1": "SRC_LO",
+      "2": "SRC_HI",
+      "3": "DST_LO",
+      "4": "DST_HI"
+    },
+    "source_iova": 805306432,
+    "destination_iova": 805322752,
+    "bytes": 12288,
+    "dwords": 3072,
+    "scratch_iova": 805306368,
+    "scratch_bytes": 32768,
+    "source_word_range": [
+      16,
+      3088
+    ],
+    "destination_word_range": [
+      4096,
+      7168
+    ],
+    "guard_words_per_round": 2048,
+    "rounds": 2,
+    "seeds": [
+      2805997606,
+      89826108
+    ],
+    "fences": [
+      5,
+      6
+    ],
+    "wptrs": [
+      70,
+      84
+    ],
+    "scope": "Reuse owned inactive ring1 backing allocation solely as scratch; no ring1 attach or registers. Two12KiB copies across4 source pages/3 destination pages, verify all8192words per round. Normal NC, no graphics.",
+    "buffer_index": 9
+  },
+  "indirect_inputs": {
+    "source_sha256": {
+      "/mnt/c/Users/Zc4777/Documents/Codex/2026-11-11/f-tab-s9-ultra-wifi/work/gpu-indirect-v97/references/adreno_pm4.xml": "f8137e5d31a3cfce27cba0a8bc269e460067dca9ccb95e620404b7fc752913fb",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoSubmit.cpp": "95fa4cd04ac884f097e7e448bb3dd24fcbf16b63d5a184c97b3f98f03f1431d9",
+      "/home/zc4777/unixnu-work/UniXNU/kits/AdrenoPM4/AdrenoPM4.c": "c4b0227859a1e771c5f349524b718b08444f518ef960bfa4b50f6fd4ab30ad2f"
+    },
+    "revision": "42f3b40c702abbc37c3a04c95af008cd283aeaf3",
+    "opcodes": {
+      "CP_INDIRECT_BUFFER": 63,
+      "CP_MEM_WRITE": 61,
+      "CP_MEMCPY": 117,
+      "CP_WAIT_MEM_WRITES": 18
+    },
+    "ib_iovas": [
+      805339200,
+      805339456
+    ],
+    "ib_words": 11,
+    "command_buffer_index": 10,
+    "command_iova": 805339136,
+    "command_bytes": 4096,
+    "data_buffer_index": 9,
+    "data_iova": 805306368,
+    "data_bytes": 32768,
+    "source_iova": 805306432,
+    "destination_iova": 805322752,
+    "bytes": 12288,
+    "dwords": 3072,
+    "source_word_range": [
+      16,
+      3088
+    ],
+    "destination_word_range": [
+      4096,
+      7168
+    ],
+    "guard_words_per_round": 2047,
+    "command_words_checked": 2048,
+    "markers": [
+      2544727041,
+      2544727042
+    ],
+    "fences": [
+      7,
+      8
+    ],
+    "wptrs": [
+      95,
+      106
+    ],
+    "rounds": 2,
+    "scope": "Two indirect buffers in owned inactive memptrs1 page execute CP_MEM_WRITE marker and12KiB copy+wait; no ring1 attach/preempt or client publication; all data/command allocations retained."
+  },
+  "job_inputs": {
+    "source_sha256": {
+      "/mnt/c/Users/Zc4777/Documents/Codex/2026-11-11/f-tab-s9-ultra-wifi/work/gpu-submit-v98/references/adreno_pm4.xml": "f8137e5d31a3cfce27cba0a8bc269e460067dca9ccb95e620404b7fc752913fb",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoSubmit.cpp": "95fa4cd04ac884f097e7e448bb3dd24fcbf16b63d5a184c97b3f98f03f1431d9",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoRing.cpp": "85df538657861424f2f1c598d8126add5ab5e3401e76438d8e1ddfdef7b672c9",
+      "/home/zc4777/unixnu-work/UniXNU/drivers/Adreno740/NativeAdrenoVm.cpp": "bd37a1bf356d59c7232583f1094f61b41ead988efdef6487e5d7975c7a4dfc0e"
+    },
+    "revision": "42f3b40c702abbc37c3a04c95af008cd283aeaf3",
+    "opcodes": {
+      "CP_INDIRECT_BUFFER": 63,
+      "CP_MEM_WRITE": 61,
+      "CP_MEMCPY": 117,
+      "CP_WAIT_MEM_WRITES": 18
+    },
+    "ib_iovas": [
+      805339200,
+      805339456
+    ],
+    "ib_words": 11,
+    "command_buffer_index": 10,
+    "command_iova": 805339136,
+    "command_bytes": 4096,
+    "data_buffer_index": 9,
+    "data_iova": 805306368,
+    "data_bytes": 32768,
+    "source_iova": 805306432,
+    "destination_iova": 805322752,
+    "bytes": 12288,
+    "dwords": 3072,
+    "source_word_range": [
+      16,
+      3088
+    ],
+    "destination_word_range": [
+      4096,
+      7168
+    ],
+    "guard_words_per_round": 2047,
+    "command_words_checked": 2048,
+    "markers": [
+      2561504257,
+      2561504258
+    ],
+    "fences": [
+      9,
+      10
+    ],
+    "wptrs": [
+      152,
+      198
+    ],
+    "rounds": 2,
+    "scope": "Actual upstream submit over existing kernel VM/handles and one live ring, two framed IB jobs. Data mapping held separately until actual completion. No userspace publication, map/unmap, recovery or second ring.",
+    "framed_words": 46,
+    "backend": "NativeAdrenoSubmit",
+    "native_held_retired": [
+      2,
+      2
+    ]
+  },
+  "owner_inputs": {
+    "cause": "v98 used upstream convenience global board_gpu_context, but the board constructs and retains its own local NativeAdrenoGpuContext. Thus global getter returns null; no98job submitted.",
+    "fix": "After actual context/owned-buffer/SQE checks all pass, record context.vm() in board-private owner slot. Export only while existing GPU health guard succeeds. Backend uses this board getter; no second context or SMMU init.",
+    "source_sha256": {
+      "/home/zc4777/unixnu-work/UniXNU-gts9uwifi/package/GtsGpuContext85.cpp": "99b5ce11bd16533f6646ea9a42d49c688555b9109e6678ccafd183b314d9b4d9",
+      "/home/zc4777/unixnu-work/UniXNU-gts9uwifi/package/GtsGpuJob98.cpp": "a95a27c4440e550c0ff7be1e7ca450ce23900440e318b4f9edc77dc3be3b5c32"
+    },
+    "unchanged": "All original components, power, allocations, mapping, PM4/frame packets and job lifetimes unchanged. Only board ownership wiring corrected."
+  },
+  "prior_runtime_sha256": "eba0341eaf0fd3b9884b04b0e0b8b2e1a3b32e2c2381e6f11c24729b41801472",
+  "emulations": [
+    {
+      "kernel_sha256": "cd20cdfb6509d9552d0c1687d41eda2183064d97e5f34b5bcb78d371b0124d5d",
+      "logs": [
+        {
+          "format": "GTSSTART74 preflight-status=%u firmware-bytes=%llu blocks=%llu source=SM-X910-XXS5CYG1 reset-release=0\n",
+          "args": [
+            0,
+            66844,
+            15,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 tables gpu=%u gmu=%u bandwidth=%u cnoc=%u ddr=%u acd=%u ifpc=%u expected-profile=43050a01\n",
+          "args": [
+            10,
+            3,
+            6,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            1,
+            220000000,
+            3408385,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            2,
+            295000000,
+            3670530,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            3,
+            348000000,
+            3932675,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            4,
+            401000000,
+            4194820,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            5,
+            475000000,
+            5243653,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            6,
+            550000000,
+            8389382,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            7,
+            615000000,
+            9438215,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            8,
+            680000000,
+            12583944,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            9,
+            719000000,
+            14681353,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gmu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gmu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            1,
+            200000000,
+            4194818,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gmu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            2,
+            500000000,
+            8389379,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            1,
+            4,
+            58,
+            65,
+            220,
+            189,
+            204,
+            58,
+            17179869184,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            2,
+            3,
+            159,
+            170,
+            138,
+            33,
+            241,
+            159,
+            12884901888,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            6,
+            14,
+            1,
+            223,
+            63,
+            97,
+            152,
+            1,
+            60129542144,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            7,
+            10,
+            0,
+            227,
+            176,
+            196,
+            66,
+            0,
+            42949672960,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 prepared=1 power-votes-issued=0 firmware-started=0 acceleration=0 pending=rpmh-fault-handling-coherency\n",
+          "args": [
+            7,
+            10,
+            0,
+            227,
+            176,
+            196,
+            66,
+            0,
+            42949672960,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSHARED77 source=canonical-validated firmware-bytes=%llu blocks=%llu\n",
+          "args": [
+            66844,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 views-status=%x required-policy=normal-nc verified-wc=%u\n",
+          "args": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            18446744005118312180,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311372,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            10,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311404,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            11,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311464,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            12,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311536,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            13,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311608,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            14,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311680,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            18446744005118312180,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311848,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            20,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            21,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            22,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            23,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            24,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            18446744005118312180,
+            18446743957746478832,
+            18446743957746479088,
+            18446744005118312144,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSSHARED77 status=%u phase=%u memory-changed=%u copied=%llu checked=%llu verified=%u cache-status=%x coherent-ready=%u reset-release=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            3,
+            1,
+            66064,
+            16838656,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            2,
+            0,
+            18446743957746479088,
+            18446744005118310468,
+            0,
+            3
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            2,
+            18446743962057224192,
+            18446743957746479088,
+            18446744005118310640,
+            0,
+            3
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            1610645504,
+            18446743962057224192,
+            18446743957746479088,
+            18446744005118311272,
+            0,
+            3
+          ]
+        },
+        {
+          "format": "GTSHFI78 status=%u phase=%u changed=%u verified=%u cache=%x queues=3 bytes=16384 iova=%x mismatch-word=%u observed=%x expected=%x notified=0 commands=0 reset-release=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            4,
+            1,
+            1,
+            0,
+            1610645504,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSRPMH79 pass=%u status=%u drv=2 physical=%llx id=%x version=%u.%u config=%x solver=%x max-tcs=%u ncpt=%u irq-enable=%x irq-status=%x writes=0\n",
+          "args": [
+            0,
+            0,
+            396492800,
+            196608,
+            3,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 pass=%u status=%u drv=2 physical=%llx id=%x version=%u.%u config=%x solver=%x max-tcs=%u ncpt=%u irq-enable=%x irq-status=%x writes=0\n",
+          "args": [
+            1,
+            0,
+            396492800,
+            196608,
+            3,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            0,
+            18446744005108451142,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            1,
+            18446744005108451142,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            2,
+            18446744005108451142,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            3,
+            18446744005108916340,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            4,
+            18446744005108916340,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            5,
+            18446744005108116031,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            6,
+            18446744005108116031,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 inspected=1 changed-words=%u snapshot-sha-prefix=%02x%02x%02x%02x power-votes-issued=0 ownership-qualified=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            247,
+            154,
+            221,
+            153,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSVOTE80 status=%u phase=%u writes=%u mutated=%u restored=%u verified=%u ownership-lost=%u tcs=2 mx=%x/%u cx=%x/%u triggered=0 power-votes-issued=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            4,
+            12,
+            1,
+            1,
+            1,
+            0,
+            196624,
+            2,
+            196628
+          ]
+        },
+        {
+          "format": "GTSPOWER82 begin stock-levels=%u/%u mx=%x/%u cx=%x/%u tcs=2 irq2=masked completion=fresh-command-status firmware-started=0\n",
+          "args": [
+            384,
+            384,
+            196624,
+            7,
+            196628,
+            7,
+            7349900980149167365,
+            1450815526407382400,
+            14494870588658940252,
+            2903879919562981524
+          ]
+        },
+        {
+          "format": "GTSPOWER82 status=%u phase=%u writes=%u triggered=%u completed=%u cleaned=%u poisoned=%u polls=%u irq=%x cmd=%x/%x response=%x/%x elapsed-us=%llu firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            5,
+            20,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            65792
+          ]
+        },
+        {
+          "format": "GTSBW83 begin tcs=1 levels=%u commands=4 cn0=%x/%x sh0=%x/%x mc0=%x/%x acv=%x/%x\n",
+          "args": [
+            1,
+            327736,
+            1610612737,
+            327684,
+            1643939826,
+            327680,
+            1643939826,
+            327784,
+            1610612736,
+            0
+          ]
+        },
+        {
+          "format": "GTSBW83 status=%u phase=%u triggered=%u completed=%u cleaned=%u poisoned=%u polls=%u cmd=%x/%x/%x/%x elapsed-us=%llu\n",
+          "args": [
+            0,
+            5,
+            1,
+            1,
+            1,
+            0,
+            1,
+            65793,
+            65793,
+            65793
+          ]
+        },
+        {
+          "format": "GTSCOLD83 begin source=Samsung-original windows=5 native4k=1 cpu-wc=1 acd=0 ifpc=0 irq-delivery=masked attempt=1\n",
+          "args": [
+            18446744005141292032,
+            1407615401787656,
+            282610458689537,
+            7060667789262258180,
+            1407374883619080,
+            282610492016626,
+            6917529027641409640,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSCOLD83 cm3-reset-write=%u\n",
+          "args": [
+            1,
+            0,
+            18446744005107872168,
+            18446744005141292368,
+            18446744073709117440,
+            18446744005141292576,
+            18446744073709117440,
+            511,
+            256,
+            18446744005141292552
+          ]
+        },
+        {
+          "format": "GTSCOLD83 cm3-reset-write=%u\n",
+          "args": [
+            0,
+            0,
+            18446744005107872168,
+            18446744005141292368,
+            18446744073709117440,
+            18446744005141292576,
+            18446744073709117440,
+            511,
+            256,
+            18446744005141292552
+          ]
+        },
+        {
+          "format": "GTSCOLD83 status=%u phase=%u hash=%u fw-init=%x hfi=%x ready=%u/%u reset-verified=%u retained=%u poisoned=%u ao=%x cm3=%x writes=%u reads=%u\n",
+          "args": [
+            0,
+            7,
+            1,
+            256,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "format": "GTSCOLD83 protocol=%u stage=%u commands=%u ack-mask=%x fw-error=%x transport=%u health=%u elapsed-us=%llu acceleration=0\n",
+          "args": [
+            0,
+            8,
+            4,
+            198,
+            0,
+            0,
+            0,
+            1200,
+            1,
+            0
+          ]
+        },
+        {
+          "format": "GTSGX84 begin hz=220000000 perf=%u bandwidth=%u irq-delivery=masked attempt=1\n",
+          "args": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1200,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSGX84 status=%u phase=%u transport=%u fw-error=%x published=%u oob=%u ack=%u gx-ready=%u gx=%x/%x info=%x/%x polls=%u poisoned=%u reset-verified=%u rbbm=%x gbif=%x acceleration=0\n",
+          "args": [
+            0,
+            6,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            3,
+            0
+          ]
+        }
+      ],
+      "seconds": 3.4273844749986893,
+      "pc": "0x100000",
+      "stage": [
+        3,
+        1,
+        1,
+        66064,
+        16838656
+      ],
+      "hardware": false,
+      "fsr": 1024,
+      "native_fsr_guard": true,
+      "limits": "actual linked ARM64 SHA/firmware plan/encoding/staging and optional full FSR guard code; resource/CPU views replayed, map/MMIO registers modelled, upstream power/reset callback mocked; no real GPU/GMU execution; GPU86 entry is intercepted at its boundary, context/cache/SQE are verified separately by host tests, not executed by this peer",
+      "hfi": [
+        4,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "rpmh_inspected": true,
+      "tcs_stage": [
+        4,
+        12,
+        1,
+        1,
+        1,
+        0
+      ],
+      "vote": [
+        5,
+        20,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        65792,
+        65792,
+        0,
+        0,
+        100
+      ],
+      "cold_reset_writes": [
+        1,
+        0
+      ],
+      "cold_commands": [
+        1063684,
+        2138115,
+        3146254,
+        4194570,
+        5243934
+      ],
+      "cold_status": [
+        0,
+        7,
+        1,
+        256,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "cold_protocol": [
+        0,
+        8,
+        4,
+        198,
+        0,
+        0,
+        0,
+        1200
+      ],
+      "gx": [
+        6,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        3,
+        0,
+        1,
+        2147483649,
+        0,
+        0,
+        100
+      ],
+      "gx_gpu_reads": [
+        1074530368,
+        1074589972
+      ],
+      "gx_oob_writes": [
+        1073741824
+      ],
+      "gpu87_entry_calls": 1
+    },
+    {
+      "kernel_sha256": "cd20cdfb6509d9552d0c1687d41eda2183064d97e5f34b5bcb78d371b0124d5d",
+      "logs": [
+        {
+          "format": "GTSSTART74 preflight-status=%u firmware-bytes=%llu blocks=%llu source=SM-X910-XXS5CYG1 reset-release=0\n",
+          "args": [
+            0,
+            66844,
+            15,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 tables gpu=%u gmu=%u bandwidth=%u cnoc=%u ddr=%u acd=%u ifpc=%u expected-profile=43050a01\n",
+          "args": [
+            10,
+            3,
+            6,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            1,
+            220000000,
+            3408385,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            2,
+            295000000,
+            3670530,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            3,
+            348000000,
+            3932675,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            4,
+            401000000,
+            4194820,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            5,
+            475000000,
+            5243653,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            6,
+            550000000,
+            8389382,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            7,
+            615000000,
+            9438215,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            8,
+            680000000,
+            12583944,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            9,
+            719000000,
+            14681353,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gmu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gmu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            1,
+            200000000,
+            4194818,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gmu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            2,
+            500000000,
+            8389379,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            1,
+            4,
+            58,
+            65,
+            220,
+            189,
+            204,
+            58,
+            17179869184,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            2,
+            3,
+            159,
+            170,
+            138,
+            33,
+            241,
+            159,
+            12884901888,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            6,
+            14,
+            1,
+            223,
+            63,
+            97,
+            152,
+            1,
+            60129542144,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            7,
+            10,
+            0,
+            227,
+            176,
+            196,
+            66,
+            0,
+            42949672960,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 prepared=1 power-votes-issued=0 firmware-started=0 acceleration=0 pending=rpmh-fault-handling-coherency\n",
+          "args": [
+            7,
+            10,
+            0,
+            227,
+            176,
+            196,
+            66,
+            0,
+            42949672960,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSHARED77 source=canonical-validated firmware-bytes=%llu blocks=%llu\n",
+          "args": [
+            66844,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 views-status=%x required-policy=normal-nc verified-wc=%u\n",
+          "args": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            18446744005118312180,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311372,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            10,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311404,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            11,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311464,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            12,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311536,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            13,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311608,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            14,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311680,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            18446744005118312180,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311848,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            20,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            21,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            22,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            23,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            24,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            18446744005118312180,
+            18446743957746478832,
+            18446743957746479088,
+            18446744005118312144,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSSHARED77 status=%u phase=%u memory-changed=%u copied=%llu checked=%llu verified=%u cache-status=%x coherent-ready=%u reset-release=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            3,
+            1,
+            66064,
+            16838656,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            2,
+            0,
+            18446743957746479088,
+            18446744005118310468,
+            0,
+            3
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            2,
+            18446743962057224192,
+            18446743957746479088,
+            18446744005118310640,
+            0,
+            3
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            1610645504,
+            18446743962057224192,
+            18446743957746479088,
+            18446744005118311272,
+            0,
+            3
+          ]
+        },
+        {
+          "format": "GTSHFI78 status=%u phase=%u changed=%u verified=%u cache=%x queues=3 bytes=16384 iova=%x mismatch-word=%u observed=%x expected=%x notified=0 commands=0 reset-release=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            4,
+            1,
+            1,
+            0,
+            1610645504,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSRPMH79 pass=%u status=%u drv=2 physical=%llx id=%x version=%u.%u config=%x solver=%x max-tcs=%u ncpt=%u irq-enable=%x irq-status=%x writes=0\n",
+          "args": [
+            0,
+            0,
+            396492800,
+            196608,
+            3,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 pass=%u status=%u drv=2 physical=%llx id=%x version=%u.%u config=%x solver=%x max-tcs=%u ncpt=%u irq-enable=%x irq-status=%x writes=0\n",
+          "args": [
+            1,
+            0,
+            396492800,
+            196608,
+            3,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            0,
+            18446744005108451142,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            1,
+            18446744005108451142,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            2,
+            18446744005108451142,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            3,
+            18446744005108916340,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            4,
+            18446744005108916340,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            5,
+            18446744005108116031,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            6,
+            18446744005108116031,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 inspected=1 changed-words=%u snapshot-sha-prefix=%02x%02x%02x%02x power-votes-issued=0 ownership-qualified=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            247,
+            154,
+            221,
+            153,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSVOTE80 status=%u phase=%u writes=%u mutated=%u restored=%u verified=%u ownership-lost=%u tcs=2 mx=%x/%u cx=%x/%u triggered=0 power-votes-issued=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            4,
+            12,
+            1,
+            1,
+            1,
+            0,
+            196624,
+            2,
+            196628
+          ]
+        },
+        {
+          "format": "GTSPOWER82 begin stock-levels=%u/%u mx=%x/%u cx=%x/%u tcs=2 irq2=masked completion=fresh-command-status firmware-started=0\n",
+          "args": [
+            384,
+            384,
+            196624,
+            7,
+            196628,
+            7,
+            7349900980149167365,
+            1450815526407382400,
+            14494870588658940252,
+            2903879919562981524
+          ]
+        },
+        {
+          "format": "GTSPOWER82 status=%u phase=%u writes=%u triggered=%u completed=%u cleaned=%u poisoned=%u polls=%u irq=%x cmd=%x/%x response=%x/%x elapsed-us=%llu firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            5,
+            20,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            65792
+          ]
+        },
+        {
+          "format": "GTSBW83 begin tcs=1 levels=%u commands=4 cn0=%x/%x sh0=%x/%x mc0=%x/%x acv=%x/%x\n",
+          "args": [
+            1,
+            327736,
+            1610612737,
+            327684,
+            1643939826,
+            327680,
+            1643939826,
+            327784,
+            1610612736,
+            0
+          ]
+        },
+        {
+          "format": "GTSBW83 status=%u phase=%u triggered=%u completed=%u cleaned=%u poisoned=%u polls=%u cmd=%x/%x/%x/%x elapsed-us=%llu\n",
+          "args": [
+            0,
+            5,
+            1,
+            1,
+            1,
+            0,
+            1,
+            65793,
+            65793,
+            65793
+          ]
+        },
+        {
+          "format": "GTSCOLD83 begin source=Samsung-original windows=5 native4k=1 cpu-wc=1 acd=0 ifpc=0 irq-delivery=masked attempt=1\n",
+          "args": [
+            18446744005141292032,
+            1407615401787656,
+            282610458689537,
+            7060667789262258180,
+            1407374883619080,
+            282610492016626,
+            6917529027641409640,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSCOLD83 cm3-reset-write=%u\n",
+          "args": [
+            1,
+            0,
+            18446744005107872168,
+            18446744005141292368,
+            18446744073709117440,
+            18446744005141292576,
+            18446744073709117440,
+            511,
+            256,
+            18446744005141292552
+          ]
+        },
+        {
+          "format": "GTSCOLD83 cm3-reset-write=%u\n",
+          "args": [
+            0,
+            0,
+            18446744005107872168,
+            18446744005141292368,
+            18446744073709117440,
+            18446744005141292576,
+            18446744073709117440,
+            511,
+            256,
+            18446744005141292552
+          ]
+        },
+        {
+          "format": "GTSCOLD83 status=%u phase=%u hash=%u fw-init=%x hfi=%x ready=%u/%u reset-verified=%u retained=%u poisoned=%u ao=%x cm3=%x writes=%u reads=%u\n",
+          "args": [
+            0,
+            7,
+            1,
+            256,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "format": "GTSCOLD83 protocol=%u stage=%u commands=%u ack-mask=%x fw-error=%x transport=%u health=%u elapsed-us=%llu acceleration=0\n",
+          "args": [
+            0,
+            8,
+            4,
+            198,
+            0,
+            0,
+            0,
+            1200,
+            1,
+            0
+          ]
+        },
+        {
+          "format": "GTSGX84 begin hz=220000000 perf=%u bandwidth=%u irq-delivery=masked attempt=1\n",
+          "args": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1200,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSCOLD83 cm3-reset-write=%u\n",
+          "args": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            82752,
+            18446744005141292900,
+            81920,
+            18446744005141292368
+          ]
+        },
+        {
+          "format": "GTSGX84 status=%u phase=%u transport=%u fw-error=%x published=%u oob=%u ack=%u gx-ready=%u gx=%x/%x info=%x/%x polls=%u poisoned=%u reset-verified=%u rbbm=%x gbif=%x acceleration=0\n",
+          "args": [
+            7,
+            4,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            3,
+            3
+          ]
+        }
+      ],
+      "seconds": 3.4086212900001556,
+      "pc": "0x100000",
+      "stage": [
+        3,
+        1,
+        1,
+        66064,
+        16838656
+      ],
+      "hardware": false,
+      "fsr": 1024,
+      "native_fsr_guard": true,
+      "limits": "actual linked ARM64 SHA/firmware plan/encoding/staging and optional full FSR guard code; resource/CPU views replayed, map/MMIO registers modelled, upstream power/reset callback mocked; no real GPU/GMU execution; GPU86 entry is intercepted at its boundary, context/cache/SQE are verified separately by host tests, not executed by this peer",
+      "hfi": [
+        4,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "rpmh_inspected": true,
+      "tcs_stage": [
+        4,
+        12,
+        1,
+        1,
+        1,
+        0
+      ],
+      "vote": [
+        5,
+        20,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        65792,
+        65792,
+        0,
+        0,
+        100
+      ],
+      "cold_reset_writes": [
+        1,
+        0,
+        1
+      ],
+      "cold_commands": [
+        1063684,
+        2138115,
+        3146254,
+        4194570,
+        5243934
+      ],
+      "cold_status": [
+        0,
+        7,
+        1,
+        256,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "cold_protocol": [
+        0,
+        8,
+        4,
+        198,
+        0,
+        0,
+        0,
+        1200
+      ],
+      "gx": [
+        4,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        101,
+        0,
+        0,
+        3,
+        3,
+        1,
+        2147483649,
+        0,
+        0,
+        100
+      ],
+      "gx_gpu_reads": [],
+      "gx_oob_writes": [
+        1073741824
+      ],
+      "gpu87_entry_calls": 0
+    },
+    {
+      "kernel_sha256": "cd20cdfb6509d9552d0c1687d41eda2183064d97e5f34b5bcb78d371b0124d5d",
+      "logs": [
+        {
+          "format": "GTSSTART74 preflight-status=%u firmware-bytes=%llu blocks=%llu source=SM-X910-XXS5CYG1 reset-release=0\n",
+          "args": [
+            0,
+            66844,
+            15,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 tables gpu=%u gmu=%u bandwidth=%u cnoc=%u ddr=%u acd=%u ifpc=%u expected-profile=43050a01\n",
+          "args": [
+            10,
+            3,
+            6,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            1,
+            220000000,
+            3408385,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            2,
+            295000000,
+            3670530,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            3,
+            348000000,
+            3932675,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            4,
+            401000000,
+            4194820,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            5,
+            475000000,
+            5243653,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            6,
+            550000000,
+            8389382,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            7,
+            615000000,
+            9438215,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            8,
+            680000000,
+            12583944,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            9,
+            719000000,
+            14681353,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gmu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gmu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            1,
+            200000000,
+            4194818,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gmu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            2,
+            500000000,
+            8389379,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            1,
+            4,
+            58,
+            65,
+            220,
+            189,
+            204,
+            58,
+            17179869184,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            2,
+            3,
+            159,
+            170,
+            138,
+            33,
+            241,
+            159,
+            12884901888,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            6,
+            14,
+            1,
+            223,
+            63,
+            97,
+            152,
+            1,
+            60129542144,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            7,
+            10,
+            0,
+            227,
+            176,
+            196,
+            66,
+            0,
+            42949672960,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 prepared=1 power-votes-issued=0 firmware-started=0 acceleration=0 pending=rpmh-fault-handling-coherency\n",
+          "args": [
+            7,
+            10,
+            0,
+            227,
+            176,
+            196,
+            66,
+            0,
+            42949672960,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSHARED77 source=canonical-validated firmware-bytes=%llu blocks=%llu\n",
+          "args": [
+            66844,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 views-status=%x required-policy=normal-nc verified-wc=%u\n",
+          "args": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            18446744005118312180,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311372,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            10,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311404,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            11,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311464,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            12,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311536,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            13,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311608,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            14,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311680,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            18446744005118312180,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311848,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            20,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            21,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            22,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            23,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            24,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            18446744005118312180,
+            18446743957746478832,
+            18446743957746479088,
+            18446744005118312144,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSSHARED77 status=%u phase=%u memory-changed=%u copied=%llu checked=%llu verified=%u cache-status=%x coherent-ready=%u reset-release=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            3,
+            1,
+            66064,
+            16838656,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            2,
+            0,
+            18446743957746479088,
+            18446744005118310468,
+            0,
+            3
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            2,
+            18446743962057224192,
+            18446743957746479088,
+            18446744005118310640,
+            0,
+            3
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            1610645504,
+            18446743962057224192,
+            18446743957746479088,
+            18446744005118311272,
+            0,
+            3
+          ]
+        },
+        {
+          "format": "GTSHFI78 status=%u phase=%u changed=%u verified=%u cache=%x queues=3 bytes=16384 iova=%x mismatch-word=%u observed=%x expected=%x notified=0 commands=0 reset-release=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            4,
+            1,
+            1,
+            0,
+            1610645504,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSRPMH79 pass=%u status=%u drv=2 physical=%llx id=%x version=%u.%u config=%x solver=%x max-tcs=%u ncpt=%u irq-enable=%x irq-status=%x writes=0\n",
+          "args": [
+            0,
+            0,
+            396492800,
+            196608,
+            3,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 pass=%u status=%u drv=2 physical=%llx id=%x version=%u.%u config=%x solver=%x max-tcs=%u ncpt=%u irq-enable=%x irq-status=%x writes=0\n",
+          "args": [
+            1,
+            0,
+            396492800,
+            196608,
+            3,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            0,
+            18446744005108451142,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            1,
+            18446744005108451142,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            2,
+            18446744005108451142,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            3,
+            18446744005108916340,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            4,
+            18446744005108916340,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            5,
+            18446744005108116031,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            6,
+            18446744005108116031,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 inspected=1 changed-words=%u snapshot-sha-prefix=%02x%02x%02x%02x power-votes-issued=0 ownership-qualified=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            247,
+            154,
+            221,
+            153,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSVOTE80 status=%u phase=%u writes=%u mutated=%u restored=%u verified=%u ownership-lost=%u tcs=2 mx=%x/%u cx=%x/%u triggered=0 power-votes-issued=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            4,
+            12,
+            1,
+            1,
+            1,
+            0,
+            196624,
+            2,
+            196628
+          ]
+        },
+        {
+          "format": "GTSPOWER82 begin stock-levels=%u/%u mx=%x/%u cx=%x/%u tcs=2 irq2=masked completion=fresh-command-status firmware-started=0\n",
+          "args": [
+            384,
+            384,
+            196624,
+            7,
+            196628,
+            7,
+            7349900980149167365,
+            1450815526407382400,
+            14494870588658940252,
+            2903879919562981524
+          ]
+        },
+        {
+          "format": "GTSPOWER82 status=%u phase=%u writes=%u triggered=%u completed=%u cleaned=%u poisoned=%u polls=%u irq=%x cmd=%x/%x response=%x/%x elapsed-us=%llu firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            5,
+            20,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            65792
+          ]
+        },
+        {
+          "format": "GTSBW83 begin tcs=1 levels=%u commands=4 cn0=%x/%x sh0=%x/%x mc0=%x/%x acv=%x/%x\n",
+          "args": [
+            1,
+            327736,
+            1610612737,
+            327684,
+            1643939826,
+            327680,
+            1643939826,
+            327784,
+            1610612736,
+            0
+          ]
+        },
+        {
+          "format": "GTSBW83 status=%u phase=%u triggered=%u completed=%u cleaned=%u poisoned=%u polls=%u cmd=%x/%x/%x/%x elapsed-us=%llu\n",
+          "args": [
+            0,
+            5,
+            1,
+            1,
+            1,
+            0,
+            1,
+            65793,
+            65793,
+            65793
+          ]
+        },
+        {
+          "format": "GTSCOLD83 begin source=Samsung-original windows=5 native4k=1 cpu-wc=1 acd=0 ifpc=0 irq-delivery=masked attempt=1\n",
+          "args": [
+            18446744005141292032,
+            1407615401787656,
+            282610458689537,
+            7060667789262258180,
+            1407374883619080,
+            282610492016626,
+            6917529027641409640,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSCOLD83 cm3-reset-write=%u\n",
+          "args": [
+            1,
+            0,
+            18446744005107872168,
+            18446744005141292368,
+            18446744073709117440,
+            18446744005141292576,
+            18446744073709117440,
+            511,
+            256,
+            18446744005141292552
+          ]
+        },
+        {
+          "format": "GTSCOLD83 cm3-reset-write=%u\n",
+          "args": [
+            0,
+            0,
+            18446744005107872168,
+            18446744005141292368,
+            18446744073709117440,
+            18446744005141292576,
+            18446744073709117440,
+            511,
+            256,
+            18446744005141292552
+          ]
+        },
+        {
+          "format": "GTSCOLD83 status=%u phase=%u hash=%u fw-init=%x hfi=%x ready=%u/%u reset-verified=%u retained=%u poisoned=%u ao=%x cm3=%x writes=%u reads=%u\n",
+          "args": [
+            0,
+            7,
+            1,
+            256,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "format": "GTSCOLD83 protocol=%u stage=%u commands=%u ack-mask=%x fw-error=%x transport=%u health=%u elapsed-us=%llu acceleration=0\n",
+          "args": [
+            0,
+            8,
+            4,
+            198,
+            0,
+            0,
+            0,
+            1200,
+            1,
+            0
+          ]
+        },
+        {
+          "format": "GTSGX84 begin hz=220000000 perf=%u bandwidth=%u irq-delivery=masked attempt=1\n",
+          "args": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1200,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSCOLD83 cm3-reset-write=%u\n",
+          "args": [
+            1,
+            979252543716,
+            18446743962057228288,
+            18446743962057224216,
+            327680,
+            0,
+            82752,
+            18446744005141292856,
+            81920,
+            18446744005141292368
+          ]
+        },
+        {
+          "format": "GTSGX84 status=%u phase=%u transport=%u fw-error=%x published=%u oob=%u ack=%u gx-ready=%u gx=%x/%x info=%x/%x polls=%u poisoned=%u reset-verified=%u rbbm=%x gbif=%x acceleration=0\n",
+          "args": [
+            7,
+            2,
+            4,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "seconds": 2.7571227510052267,
+      "pc": "0x100000",
+      "stage": [
+        3,
+        1,
+        1,
+        66064,
+        16838656
+      ],
+      "hardware": false,
+      "fsr": 1024,
+      "native_fsr_guard": true,
+      "limits": "actual linked ARM64 SHA/firmware plan/encoding/staging and optional full FSR guard code; resource/CPU views replayed, map/MMIO registers modelled, upstream power/reset callback mocked; no real GPU/GMU execution; GPU86 entry is intercepted at its boundary, context/cache/SQE are verified separately by host tests, not executed by this peer",
+      "hfi": [
+        4,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "rpmh_inspected": true,
+      "tcs_stage": [
+        4,
+        12,
+        1,
+        1,
+        1,
+        0
+      ],
+      "vote": [
+        5,
+        20,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        65792,
+        65792,
+        0,
+        0,
+        100
+      ],
+      "cold_reset_writes": [
+        1,
+        0,
+        1
+      ],
+      "cold_commands": [
+        1063684,
+        2138115,
+        3146254,
+        4194570,
+        5243934
+      ],
+      "cold_status": [
+        0,
+        7,
+        1,
+        256,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "cold_protocol": [
+        0,
+        8,
+        4,
+        198,
+        0,
+        0,
+        0,
+        1200
+      ],
+      "gx": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        500,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        50000
+      ],
+      "gx_gpu_reads": [],
+      "gx_oob_writes": [],
+      "gpu87_entry_calls": 0
+    },
+    {
+      "kernel_sha256": "cd20cdfb6509d9552d0c1687d41eda2183064d97e5f34b5bcb78d371b0124d5d",
+      "logs": [
+        {
+          "format": "GTSSTART74 preflight-status=%u firmware-bytes=%llu blocks=%llu source=SM-X910-XXS5CYG1 reset-release=0\n",
+          "args": [
+            0,
+            66844,
+            15,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 tables gpu=%u gmu=%u bandwidth=%u cnoc=%u ddr=%u acd=%u ifpc=%u expected-profile=43050a01\n",
+          "args": [
+            10,
+            3,
+            6,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            1,
+            220000000,
+            3408385,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            2,
+            295000000,
+            3670530,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            3,
+            348000000,
+            3932675,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            4,
+            401000000,
+            4194820,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            5,
+            475000000,
+            5243653,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            6,
+            550000000,
+            8389382,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            7,
+            615000000,
+            9438215,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            8,
+            680000000,
+            12583944,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            9,
+            719000000,
+            14681353,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gmu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gmu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            1,
+            200000000,
+            4194818,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gmu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            2,
+            500000000,
+            8389379,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            1,
+            4,
+            58,
+            65,
+            220,
+            189,
+            204,
+            58,
+            17179869184,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            2,
+            3,
+            159,
+            170,
+            138,
+            33,
+            241,
+            159,
+            12884901888,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            6,
+            14,
+            1,
+            223,
+            63,
+            97,
+            152,
+            1,
+            60129542144,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            7,
+            10,
+            0,
+            227,
+            176,
+            196,
+            66,
+            0,
+            42949672960,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 prepared=1 power-votes-issued=0 firmware-started=0 acceleration=0 pending=rpmh-fault-handling-coherency\n",
+          "args": [
+            7,
+            10,
+            0,
+            227,
+            176,
+            196,
+            66,
+            0,
+            42949672960,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSHARED77 source=canonical-validated firmware-bytes=%llu blocks=%llu\n",
+          "args": [
+            66844,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 views-status=%x required-policy=normal-nc verified-wc=%u\n",
+          "args": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            18446744005118312180,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311372,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            10,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311404,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            11,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311464,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            12,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311536,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            13,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311608,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            14,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311680,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            18446744005118312180,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311848,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            20,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            21,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            22,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            23,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            24,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            18446744005118312180,
+            18446743957746478832,
+            18446743957746479088,
+            18446744005118312144,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSSHARED77 status=%u phase=%u memory-changed=%u copied=%llu checked=%llu verified=%u cache-status=%x coherent-ready=%u reset-release=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            3,
+            1,
+            66064,
+            16838656,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            2,
+            0,
+            18446743957746479088,
+            18446744005118310468,
+            0,
+            3
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            2,
+            18446743962057224192,
+            18446743957746479088,
+            18446744005118310640,
+            0,
+            3
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            1610645504,
+            18446743962057224192,
+            18446743957746479088,
+            18446744005118311272,
+            0,
+            3
+          ]
+        },
+        {
+          "format": "GTSHFI78 status=%u phase=%u changed=%u verified=%u cache=%x queues=3 bytes=16384 iova=%x mismatch-word=%u observed=%x expected=%x notified=0 commands=0 reset-release=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            4,
+            1,
+            1,
+            0,
+            1610645504,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSRPMH79 pass=%u status=%u drv=2 physical=%llx id=%x version=%u.%u config=%x solver=%x max-tcs=%u ncpt=%u irq-enable=%x irq-status=%x writes=0\n",
+          "args": [
+            0,
+            0,
+            396492800,
+            196608,
+            3,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 pass=%u status=%u drv=2 physical=%llx id=%x version=%u.%u config=%x solver=%x max-tcs=%u ncpt=%u irq-enable=%x irq-status=%x writes=0\n",
+          "args": [
+            1,
+            0,
+            396492800,
+            196608,
+            3,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            0,
+            18446744005108451142,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            1,
+            18446744005108451142,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            2,
+            18446744005108451142,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            3,
+            18446744005108916340,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            4,
+            18446744005108916340,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            5,
+            18446744005108116031,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            6,
+            18446744005108116031,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 inspected=1 changed-words=%u snapshot-sha-prefix=%02x%02x%02x%02x power-votes-issued=0 ownership-qualified=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            247,
+            154,
+            221,
+            153,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSVOTE80 status=%u phase=%u writes=%u mutated=%u restored=%u verified=%u ownership-lost=%u tcs=2 mx=%x/%u cx=%x/%u triggered=0 power-votes-issued=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            4,
+            12,
+            1,
+            1,
+            1,
+            0,
+            196624,
+            2,
+            196628
+          ]
+        },
+        {
+          "format": "GTSPOWER82 begin stock-levels=%u/%u mx=%x/%u cx=%x/%u tcs=2 irq2=masked completion=fresh-command-status firmware-started=0\n",
+          "args": [
+            384,
+            384,
+            196624,
+            7,
+            196628,
+            7,
+            7349900980149167365,
+            1450815526407382400,
+            14494870588658940252,
+            2903879919562981524
+          ]
+        },
+        {
+          "format": "GTSPOWER82 status=%u phase=%u writes=%u triggered=%u completed=%u cleaned=%u poisoned=%u polls=%u irq=%x cmd=%x/%x response=%x/%x elapsed-us=%llu firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            5,
+            20,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            65792
+          ]
+        },
+        {
+          "format": "GTSBW83 begin tcs=1 levels=%u commands=4 cn0=%x/%x sh0=%x/%x mc0=%x/%x acv=%x/%x\n",
+          "args": [
+            1,
+            327736,
+            1610612737,
+            327684,
+            1643939826,
+            327680,
+            1643939826,
+            327784,
+            1610612736,
+            0
+          ]
+        },
+        {
+          "format": "GTSBW83 status=%u phase=%u triggered=%u completed=%u cleaned=%u poisoned=%u polls=%u cmd=%x/%x/%x/%x elapsed-us=%llu\n",
+          "args": [
+            0,
+            5,
+            1,
+            1,
+            1,
+            0,
+            1,
+            65793,
+            65793,
+            65793
+          ]
+        },
+        {
+          "format": "GTSCOLD83 begin source=Samsung-original windows=5 native4k=1 cpu-wc=1 acd=0 ifpc=0 irq-delivery=masked attempt=1\n",
+          "args": [
+            18446744005141292032,
+            1407615401787656,
+            282610458689537,
+            7060667789262258180,
+            1407374883619080,
+            282610492016626,
+            6917529027641409640,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSCOLD83 cm3-reset-write=%u\n",
+          "args": [
+            1,
+            0,
+            18446744005107872168,
+            18446744005141292368,
+            18446744073709117440,
+            18446744005141292576,
+            18446744073709117440,
+            511,
+            256,
+            18446744005141292552
+          ]
+        },
+        {
+          "format": "GTSCOLD83 cm3-reset-write=%u\n",
+          "args": [
+            0,
+            0,
+            18446744005107872168,
+            18446744005141292368,
+            18446744073709117440,
+            18446744005141292576,
+            18446744073709117440,
+            511,
+            256,
+            18446744005141292552
+          ]
+        },
+        {
+          "format": "GTSCOLD83 cm3-reset-write=%u\n",
+          "args": [
+            1,
+            18446744005118361988,
+            16152168859657306112,
+            82032,
+            10500,
+            500,
+            129052,
+            511,
+            18446744005141292368,
+            18446744005141292704
+          ]
+        },
+        {
+          "format": "GTSCOLD83 status=%u phase=%u hash=%u fw-init=%x hfi=%x ready=%u/%u reset-verified=%u retained=%u poisoned=%u ao=%x cm3=%x writes=%u reads=%u\n",
+          "args": [
+            6,
+            5,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "format": "GTSCOLD83 protocol=%u stage=%u commands=%u ack-mask=%x fw-error=%x transport=%u health=%u elapsed-us=%llu acceleration=0\n",
+          "args": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "seconds": 2.8363590209992253,
+      "pc": "0x100000",
+      "stage": [
+        3,
+        1,
+        1,
+        66064,
+        16838656
+      ],
+      "hardware": false,
+      "fsr": 1024,
+      "native_fsr_guard": true,
+      "limits": "actual linked ARM64 SHA/firmware plan/encoding/staging and optional full FSR guard code; resource/CPU views replayed, map/MMIO registers modelled, upstream power/reset callback mocked; no real GPU/GMU execution; GPU86 entry is intercepted at its boundary, context/cache/SQE are verified separately by host tests, not executed by this peer",
+      "hfi": [
+        4,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "rpmh_inspected": true,
+      "tcs_stage": [
+        4,
+        12,
+        1,
+        1,
+        1,
+        0
+      ],
+      "vote": [
+        5,
+        20,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        65792,
+        65792,
+        0,
+        0,
+        100
+      ],
+      "cold_reset_writes": [
+        1,
+        0,
+        1
+      ],
+      "cold_commands": [],
+      "cold_status": [
+        6,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "cold_protocol": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gx": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gx_gpu_reads": [],
+      "gx_oob_writes": [],
+      "gpu87_entry_calls": 0
+    },
+    {
+      "kernel_sha256": "cd20cdfb6509d9552d0c1687d41eda2183064d97e5f34b5bcb78d371b0124d5d",
+      "logs": [
+        {
+          "format": "GTSSTART74 preflight-status=%u firmware-bytes=%llu blocks=%llu source=SM-X910-XXS5CYG1 reset-release=0\n",
+          "args": [
+            0,
+            66844,
+            15,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 tables gpu=%u gmu=%u bandwidth=%u cnoc=%u ddr=%u acd=%u ifpc=%u expected-profile=43050a01\n",
+          "args": [
+            10,
+            3,
+            6,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            1,
+            220000000,
+            3408385,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            2,
+            295000000,
+            3670530,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            3,
+            348000000,
+            3932675,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            4,
+            401000000,
+            4194820,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            5,
+            475000000,
+            5243653,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            6,
+            550000000,
+            8389382,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            7,
+            615000000,
+            9438215,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            8,
+            680000000,
+            12583944,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            9,
+            719000000,
+            14681353,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gmu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gmu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            1,
+            200000000,
+            4194818,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gmu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            2,
+            500000000,
+            8389379,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            1,
+            4,
+            58,
+            65,
+            220,
+            189,
+            204,
+            58,
+            17179869184,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            2,
+            3,
+            159,
+            170,
+            138,
+            33,
+            241,
+            159,
+            12884901888,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            6,
+            14,
+            1,
+            223,
+            63,
+            97,
+            152,
+            1,
+            60129542144,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            7,
+            10,
+            0,
+            227,
+            176,
+            196,
+            66,
+            0,
+            42949672960,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 prepared=1 power-votes-issued=0 firmware-started=0 acceleration=0 pending=rpmh-fault-handling-coherency\n",
+          "args": [
+            7,
+            10,
+            0,
+            227,
+            176,
+            196,
+            66,
+            0,
+            42949672960,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSHARED77 source=canonical-validated firmware-bytes=%llu blocks=%llu\n",
+          "args": [
+            66844,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 views-status=%x required-policy=normal-nc verified-wc=%u\n",
+          "args": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            18446744005118312180,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311372,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            10,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311404,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            11,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311464,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            12,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311536,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            13,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311608,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            14,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311680,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            18446744005118312180,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311848,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            20,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            21,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            22,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            23,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 phase=%u\n",
+          "args": [
+            24,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311904,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            18446744005118312180,
+            18446743957746478832,
+            18446743957746479088,
+            18446744005118312144,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSSHARED77 status=%u phase=%u memory-changed=%u copied=%llu checked=%llu verified=%u cache-status=%x coherent-ready=%u reset-release=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            3,
+            1,
+            66064,
+            16838656,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            2,
+            0,
+            18446743957746479088,
+            18446744005118310468,
+            0,
+            3
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            2,
+            18446743962057224192,
+            18446743957746479088,
+            18446744005118310640,
+            0,
+            3
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1024,
+            2,
+            0,
+            3221225982,
+            1610645504,
+            18446743962057224192,
+            18446743957746479088,
+            18446744005118311272,
+            0,
+            3
+          ]
+        },
+        {
+          "format": "GTSHFI78 status=%u phase=%u changed=%u verified=%u cache=%x queues=3 bytes=16384 iova=%x mismatch-word=%u observed=%x expected=%x notified=0 commands=0 reset-release=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            4,
+            1,
+            1,
+            0,
+            1610645504,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSRPMH79 pass=%u status=%u drv=2 physical=%llx id=%x version=%u.%u config=%x solver=%x max-tcs=%u ncpt=%u irq-enable=%x irq-status=%x writes=0\n",
+          "args": [
+            0,
+            0,
+            396492800,
+            196608,
+            3,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 pass=%u status=%u drv=2 physical=%llx id=%x version=%u.%u config=%x solver=%x max-tcs=%u ncpt=%u irq-enable=%x irq-status=%x writes=0\n",
+          "args": [
+            1,
+            0,
+            396492800,
+            196608,
+            3,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            0,
+            18446744005108451142,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            1,
+            18446744005108451142,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            2,
+            18446744005108451142,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            3,
+            18446744005108916340,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            4,
+            18446744005108916340,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            5,
+            18446744005108116031,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 tcs=%u type=%s control=%x status=%x enable=%x wait=%x\n",
+          "args": [
+            6,
+            18446744005108116031,
+            0,
+            1,
+            0,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSRPMH79 inspected=1 changed-words=%u snapshot-sha-prefix=%02x%02x%02x%02x power-votes-issued=0 ownership-qualified=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            247,
+            154,
+            221,
+            153,
+            0,
+            2148303108,
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "format": "GTSVOTE80 status=%u phase=%u writes=%u mutated=%u restored=%u verified=%u ownership-lost=%u tcs=2 mx=%x/%u cx=%x/%u triggered=0 power-votes-issued=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            4,
+            12,
+            1,
+            1,
+            1,
+            0,
+            196624,
+            2,
+            196628
+          ]
+        },
+        {
+          "format": "GTSPOWER82 begin stock-levels=%u/%u mx=%x/%u cx=%x/%u tcs=2 irq2=masked completion=fresh-command-status firmware-started=0\n",
+          "args": [
+            384,
+            384,
+            196624,
+            7,
+            196628,
+            7,
+            7349900980149167365,
+            1450815526407382400,
+            14494870588658940252,
+            2903879919562981524
+          ]
+        },
+        {
+          "format": "GTSPOWER82 status=%u phase=%u writes=%u triggered=%u completed=%u cleaned=%u poisoned=%u polls=%u irq=%x cmd=%x/%x response=%x/%x elapsed-us=%llu firmware-started=0 acceleration=0\n",
+          "args": [
+            0,
+            5,
+            20,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            65792
+          ]
+        },
+        {
+          "format": "GTSBW83 begin tcs=1 levels=%u commands=4 cn0=%x/%x sh0=%x/%x mc0=%x/%x acv=%x/%x\n",
+          "args": [
+            1,
+            327736,
+            1610612737,
+            327684,
+            1643939826,
+            327680,
+            1643939826,
+            327784,
+            1610612736,
+            0
+          ]
+        },
+        {
+          "format": "GTSBW83 status=%u phase=%u triggered=%u completed=%u cleaned=%u poisoned=%u polls=%u cmd=%x/%x/%x/%x elapsed-us=%llu\n",
+          "args": [
+            7,
+            3,
+            1,
+            0,
+            0,
+            1,
+            500,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "seconds": 2.0145080750007764,
+      "pc": "0x100000",
+      "stage": [
+        3,
+        1,
+        1,
+        66064,
+        16838656
+      ],
+      "hardware": false,
+      "fsr": 1024,
+      "native_fsr_guard": true,
+      "limits": "actual linked ARM64 SHA/firmware plan/encoding/staging and optional full FSR guard code; resource/CPU views replayed, map/MMIO registers modelled, upstream power/reset callback mocked; no real GPU/GMU execution; GPU86 entry is intercepted at its boundary, context/cache/SQE are verified separately by host tests, not executed by this peer",
+      "hfi": [
+        4,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "rpmh_inspected": true,
+      "tcs_stage": [
+        4,
+        12,
+        1,
+        1,
+        1,
+        0
+      ],
+      "vote": [
+        5,
+        20,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        65792,
+        65792,
+        0,
+        0,
+        100
+      ],
+      "cold_reset_writes": [],
+      "cold_commands": [],
+      "cold_status": null,
+      "cold_protocol": null,
+      "gx": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gx_gpu_reads": [],
+      "gx_oob_writes": [],
+      "gpu87_entry_calls": 0
+    },
+    {
+      "kernel_sha256": "cd20cdfb6509d9552d0c1687d41eda2183064d97e5f34b5bcb78d371b0124d5d",
+      "logs": [
+        {
+          "format": "GTSSTART74 preflight-status=%u firmware-bytes=%llu blocks=%llu source=SM-X910-XXS5CYG1 reset-release=0\n",
+          "args": [
+            0,
+            66844,
+            15,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 tables gpu=%u gmu=%u bandwidth=%u cnoc=%u ddr=%u acd=%u ifpc=%u expected-profile=43050a01\n",
+          "args": [
+            10,
+            3,
+            6,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            1,
+            220000000,
+            3408385,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            2,
+            295000000,
+            3670530,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            3,
+            348000000,
+            3932675,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            4,
+            401000000,
+            4194820,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            5,
+            475000000,
+            5243653,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            6,
+            550000000,
+            8389382,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            7,
+            615000000,
+            9438215,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            8,
+            680000000,
+            12583944,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gpu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            9,
+            719000000,
+            14681353,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gmu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gmu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            1,
+            200000000,
+            4194818,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 gmu-level=%u hz=%llu arc=%x\n",
+          "args": [
+            2,
+            500000000,
+            8389379,
+            1,
+            3,
+            0,
+            0,
+            10,
+            0,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            1,
+            4,
+            58,
+            65,
+            220,
+            189,
+            204,
+            58,
+            17179869184,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            2,
+            3,
+            159,
+            170,
+            138,
+            33,
+            241,
+            159,
+            12884901888,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            6,
+            14,
+            1,
+            223,
+            63,
+            97,
+            152,
+            1,
+            60129542144,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 encoded-stage=%u command=%u payload-words=%llu sha-prefix=%02x%02x%02x%02x published=0\n",
+          "args": [
+            7,
+            10,
+            0,
+            227,
+            176,
+            196,
+            66,
+            0,
+            42949672960,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSTART74 prepared=1 power-votes-issued=0 firmware-started=0 acceleration=0 pending=rpmh-fault-handling-coherency\n",
+          "args": [
+            7,
+            10,
+            0,
+            227,
+            176,
+            196,
+            66,
+            0,
+            42949672960,
+            1124403713
+          ]
+        },
+        {
+          "format": "GTSSHARED77 source=canonical-validated firmware-bytes=%llu blocks=%llu\n",
+          "args": [
+            66844,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 views-status=%x required-policy=normal-nc verified-wc=%u\n",
+          "args": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "format": "GTSSHARED77 context-fsr raw=%x format=%u faults=%x mask=%x\n",
+          "args": [
+            1026,
+            2,
+            2,
+            3221225982,
+            18446744005118312180,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311372,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSSHARED77 stopped=context-fault fsr=%x faults=%x\n",
+          "args": [
+            1026,
+            2,
+            2,
+            3221225982,
+            18446744005118312180,
+            18446744005141286752,
+            18446743957746479088,
+            18446744005118311372,
+            0,
+            1
+          ]
+        },
+        {
+          "format": "GTSSHARED77 status=%u phase=%u memory-changed=%u copied=%llu checked=%llu verified=%u cache-status=%x coherent-ready=%u reset-release=0 firmware-started=0 acceleration=0\n",
+          "args": [
+            4,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "seconds": 0.0654076439968776,
+      "pc": "0x100000",
+      "stage": [
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hardware": false,
+      "fsr": 1026,
+      "native_fsr_guard": true,
+      "limits": "actual linked ARM64 SHA/firmware plan/encoding/staging and optional full FSR guard code; resource/CPU views replayed, map/MMIO registers modelled, upstream power/reset callback mocked; no real GPU/GMU execution; GPU86 entry is intercepted at its boundary, context/cache/SQE are verified separately by host tests, not executed by this peer",
+      "hfi": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rpmh_inspected": false,
+      "tcs_stage": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "vote": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cold_reset_writes": [],
+      "cold_commands": [],
+      "cold_status": null,
+      "cold_protocol": null,
+      "gx": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gx_gpu_reads": [],
+      "gx_oob_writes": [],
+      "gpu87_entry_calls": 0
+    }
+  ],
+  "hardware_observation": "v98 passes original CP/copy/IB but full jobs refuse before submission: mapped-objects0 handles0 status1 phase0 submissions8. Board-owned context was separate from upstream convenience global. v99 corrects owner wiring; hardware pending.",
+  "changes": [
+    "publish the existing board context.vm() only after all mapped-buffer and SQE checks pass",
+    "backend now uses board-private healthy-owner getter instead of uninitialized upstream convenience global",
+    "actual final-AP getter tested for null before publication, correct live pointer and refusal on unhealthy GPU; no new context or reinitialization",
+    "all original submit/framed PM4/resource lifetime code retained"
+  ],
+  "unchanged": [
+    "persistent Data/root auth, Setup skip, CPU framebuffer/touch/keys/cpus3/memory/storage",
+    "original Apple executable code, boot arguments, UEFI, DTB, trust caches",
+    "original Samsung firmware and all prior power/mapping/initialization/CP/copy/IB flows"
+  ],
+  "expected_logs": [
+    "GTSIB97 status=0 phase=4",
+    "GTSJOB99 status=0 phase=4 rounds=2 words=6144 guards=4094 command-words=2048 marker=98ad7402 fence=10/10",
+    "driver=2/2 refs=2/2 outstanding=0 data-held=0",
+    "submissions=10 rendering=0"
+  ],
+  "instructions_zh": "Odin AP 只选 boot-gpu-owner-v99-3E.tar，不刷 userdata。画面出现约2分钟后检查 GTSJOB99。回退使用已通过间接命令测试的 boot-gpu-indirect-v97-3E.tar。",
+  "limits": "v99 owner fix awaits device verification. Host upstream tests execute real VM/SMMU/submit over peers; ARM64 executes final AP original submit/ring and board callbacks with software GPU and VM/cache peers. Not GPU ISA or device proof. Upstream host test adaptation follows current noteHang API (hang count, VM remains usable), not production edits. No user client/Metal/rendering publication, reset recovery or second ring. CPU framebuffer retained. NormalNC only, no cached coherence claim. ZAP/secure exit off. Possible live allocations remain retained on failure, no automatic retry."
+}

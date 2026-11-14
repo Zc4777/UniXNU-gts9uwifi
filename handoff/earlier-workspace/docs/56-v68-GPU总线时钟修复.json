@@ -1,0 +1,71 @@
+{
+  "status": "validated_v68_clock_fix_hardware_pending",
+  "kernel_sha256": "44db84be1b1c60d15005191ce8f63494d6f7978438f5413d5da2fff45257f064",
+  "tar_sha256": "81bf4b8061065cadf47e7a53d1841f5044413c6e74e2029ae993465f96f408db",
+  "efi_changes": [
+    "EFI/UniXNU/Payloads/kernel.macho"
+  ],
+  "source_changes": [
+    "kits/gts9uwifi/GtsGpuPlatform68.cpp",
+    "kits/gts9uwifi/GtsGpuPower68.h",
+    "kits/gts9uwifi/GtsLegacyDisplay.cpp",
+    "scripts/build-gts-legacy-display.py"
+  ],
+  "source_removed": [
+    "kits/gts9uwifi/GtsGpuPlatform67.cpp",
+    "kits/gts9uwifi/GtsGpuPower67.h"
+  ],
+  "basis": {
+    "version": 67,
+    "log_sha256": "e4913369557dbf27f13f2f57335bccec4549bdad3a902bb5d938d214cfbdb307",
+    "bytes": 942441,
+    "gpu_lines": [
+      "GTSGPU67 thread=0 stage=3",
+      "GTSGPU67 begin stage=3 cpu-present-retained=1",
+      "GTSGPU67 enter-window=0 pa=171000 offset=4",
+      "GTSGPU67 enter-window=1 pa=3d90000 offset=9108",
+      "GTSGPU67 write-window=1 offset=9108 value=22f800",
+      "GTSGPU67 write-window=1 offset=9108 value=f822f800",
+      "GTSGPU67 write-window=1 offset=911c value=1",
+      "GTSGPU67 write-window=1 offset=7000 value=80000001",
+      "GTSGPU67 status error=0 complete=2 writes=4 cx-ready=1 smmu-ready=0",
+      "GTSGPU67 gcc ahb-before=80000003 after=80000003 cx-before=22f801 after=f822f800 hw=b8809fe0 gx=22f801 cc-ahb=0 smmu-clock=1 gmu-clock=80002001",
+      "GTSGPU67 smmu scr0=0 id0=0 id1=0 id2=0 gfsr=0 streams=0 first-smr=0 first-s2cr=0 acceleration=0"
+    ],
+    "observed": "CX power-on succeeded, HLOS SMMU clock on, AHB readback zero; old enable-bit guard skipped SMMU reads",
+    "unverified": "SMMU identity, GMU, GPU command processing and graphics acceleration"
+  },
+  "changes": [
+    "AHB and DVM: BRANCH_HALT_DELAY 10us, do not require enable-bit readback; conservatively stop if CLK_OFF remains set",
+    "enable missing GCC_GPU_MEMNOC_GFX_CLK at 0x171010; HWCG-aware bounded poll",
+    "enable missing GCC_GPU_SNOC_DVM_GFX_CLK at 0x171018",
+    "report nonzero failure and step when any prerequisite is absent"
+  ],
+  "safety": "one delayed thread; six write offsets allowlisted; bounded loops; first access failure stops subsequent access; no GX/PLL/reset/SMMU translation/GMU firmware or GPU command programming",
+  "unchanged": [
+    "Setup skip and Data contents",
+    "CPU framebuffer, write-combined mapping, touch and physical keys",
+    "root authentication, 3E CPU/memory configuration",
+    "original Apple code, trust caches, ADT, UEFI, boot args and device tree"
+  ],
+  "tests": {
+    "passed": true,
+    "result": "PASS 50 GPU clock gate/error/timeout/device-regression cases (software peer only)",
+    "header_sha256": "fc3c0774426fb42433ccae9881f363e5de8db8de475746195fac416f782c153f",
+    "hardware_tested": false
+  },
+  "original_Apple_text_and_boot_tar_roundtrip": true,
+  "expected_logs": [
+    "GTSGPU68 status error=0 complete=3",
+    "GTSGPU68 bus memnoc-before=",
+    "GTSGPU68 smmu scr0="
+  ],
+  "instructions_zh": "Odin AP 只刷 boot-gpu-bus-v68-3E.tar。不刷 userdata。保持 USB 连接，启动约2分钟后检查桌面与日志。失败可刷回 boot-skip-setup-v66-3E.tar。",
+  "references": [
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/clk/qcom/gcc-sm8550.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/clk/qcom/clk-branch.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/clk/qcom/gpucc-sm8550.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/arch/arm64/boot/dts/qcom/sm8550.dtsi"
+  ],
+  "limits": "v68 not hardware-tested yet; this fixes observed prerequisite sequencing/guard bug, not complete GPU or Metal acceleration; SMMU identity and GMU next stages need runtime evidence"
+}

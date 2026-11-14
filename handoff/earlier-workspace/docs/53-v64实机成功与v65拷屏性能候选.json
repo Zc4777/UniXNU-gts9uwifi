@@ -1,0 +1,42 @@
+{
+  "status": "validated_performance_candidate_hardware_pending",
+  "kernel_sha256": "b8f3791ddffd2bd2baa13048cfe025b87e7a04b672da73f35ceea626dfa5aba9",
+  "tar_sha256": "87af93d25333cc51336c65ee5a6faafc8b639d2cf72aa598b650f8cc951ed6e2",
+  "efi_changes": [
+    "EFI/UniXNU/Payloads/kernel.macho",
+    "EFI/UniXNU/unixnu.toml"
+  ],
+  "changes": [
+    "native IOKit write-combined GOP mapping; fallback to old mapping if allocation fails",
+    "gts-ui-wait=0 stops periodic cross-task stack sampling",
+    "actual copy/submit-to-transfer timing reported every 30 seconds"
+  ],
+  "retained": [
+    "working v64 physical sidekeys and touch code hashes",
+    "original Apple executable hashes",
+    "root/authentication and Data persistence configuration",
+    "3E CPU/memory configuration",
+    "v62 migration bypass",
+    "CPU rendering; GPU not enabled"
+  ],
+  "validation": [
+    "production mapping policy ASan/UBSan and refusal/fallback checks",
+    "358/207/220 display/HID ABI audits",
+    "kernel/prelink and original Apple text hashes",
+    "boot/payload/tar roundtrip and exact metadata delta"
+  ],
+  "baseline_hardware": {
+    "user_confirmed": [
+      "Setup UI reached",
+      "power key lights screen",
+      "UI is very laggy"
+    ],
+    "key_PON_apid": 560,
+    "all_observed_frames_accepted": true,
+    "latest_swaps": 680,
+    "latest_copy_successes": 669,
+    "note": "30-second interval counts include user idle time and are not a benchmark; v64 copy latency was not logged"
+  },
+  "instructions_zh": "Odin AP 只刷 boot-gop-perf-v65-3E.tar，保留 userdata。USB 保持连接，约2分钟后短按电源键唤醒；在设置页面连续滚动或操作20–30秒，再读取 GTSPERF65。",
+  "limits": "Performance improvement not hardware verified. Mapping options are reported, not a direct page-table audit. No promise of GPU-level smoothness. Roll back with v64 boot if regression."
+}

@@ -1,0 +1,39 @@
+{
+  "plugin_cdhash": "091dbbad24a6b8f9ce1f4b378114fbd4211643a0",
+  "metal_commit": "73d582fd4d5772b1f5fa83581a25077a16f2b6cd",
+  "turnip": {
+    "passed": true,
+    "platform": "iOS",
+    "minimum": "17.0",
+    "load_dylibs": [
+      "/usr/lib/libSystem.B.dylib",
+      "/usr/lib/libz.1.dylib",
+      "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+      "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics",
+      "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+      "/usr/lib/libobjc.A.dylib",
+      "/System/Library/Frameworks/QuartzCore.framework/QuartzCore",
+      "/System/Library/Frameworks/Metal.framework/Metal",
+      "/usr/lib/libc++.1.dylib"
+    ],
+    "cdhash": "4bb7ae31d4cf78f74f749fac14b30cea6d9bc07a",
+    "code_directories": [
+      {
+        "hash_type": 2,
+        "cdhash": "4bb7ae31d4cf78f74f749fac14b30cea6d9bc07a",
+        "pages": 4147,
+        "code_limit": 16985968,
+        "flags": 2
+      }
+    ],
+    "entitlements": null,
+    "signature_offset": 16985968,
+    "sha256": "29928da163e3548c5b10e17c5e3ce6ef9f264685ce6ed3f5338fc32917b64529",
+    "bytes": 17119024
+  },
+  "flow": 7,
+  "render_mode": "auto",
+  "concurrent_binning": "upstream",
+  "addon_bytes": 13779672,
+  "hardware_tested": false
+}

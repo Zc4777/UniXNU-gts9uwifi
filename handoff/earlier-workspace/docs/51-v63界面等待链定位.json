@@ -1,0 +1,19 @@
+{
+  "status": "validated_diagnostic_candidate_hardware_pending",
+  "kernel_sha256": "da02b3f806120c647c23a5fe53bad8adef020d29f6d988e6cff2b6bf8faef122",
+  "tar_sha256": "d2409473b942da9953e44f12a5091c52820a2b0996047b1ebc6da3b9dce6106f",
+  "efi_changes": [
+    "EFI/UniXNU/Payloads/kernel.macho",
+    "EFI/UniXNU/unixnu.toml"
+  ],
+  "original_Apple_executable_hashes_unchanged": true,
+  "source_root_auth_function_unchanged": true,
+  "kernel_configuration_unchanged": true,
+  "display_and_input_source_hashes_unchanged": true,
+  "reused_v62_ADT_unchanged": true,
+  "Data_mount_and_persistence_configuration_unchanged": true,
+  "worker": "independent kernel thread, 20 passes at 20-second intervals after initial 60-second delay; a blocked read affects sampler only",
+  "scope": "diagnostic only: locate Setup/SpringBoard/backboardd/securityd waits; no daemon termination or key-operation changes",
+  "tests": "actual process and UI trace source bodies passed host ASan/UBSan using substituted kernel APIs; Linux target-type and missing API adapters only; assertions preserved",
+  "limitations": "bounded non-atomic snapshots, at most 64 threads per trace; VM fault may block diagnostic thread; not a complete task dump; no desktop or black-screen repair claim"
+}

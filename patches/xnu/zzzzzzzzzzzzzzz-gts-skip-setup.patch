@@ -1,0 +1,14 @@
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -8109,6 +8109,11 @@
+ 	if (!error) native_staged_apps_prepare(p, scratch, data_mount);
+ #if 1 /* gts9uwifi device-only: Legacy display required by this recipe */
+ 	if (!error) native_mg_cache_refresh51(p, scratch, data_mount);
++	if (!error) {
++		extern int gts_setup_policy66(void *, uint64_t, void *);
++		int setup_error66 = gts_setup_policy66(p, (uint64_t)scratch, data_mount);
++		printf("GTSSETUP66 policy-status=%d before-launchd=1\n", setup_error66);
++	}
+ #endif
+ done:
+ 	if (data_root) vnode_put(data_root);

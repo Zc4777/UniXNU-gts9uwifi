@@ -1,0 +1,102 @@
+{
+  "passed": true,
+  "hardware": false,
+  "kernel_sha256": "e25176f2148c6a9d2d8c0fdd25f4c3b1c74311a074cef2c61471d080754f677e",
+  "source_section": "__gts_gmu177",
+  "source_page_aligned": true,
+  "source_file_backed": true,
+  "canonical_SHA256": "1a2a419c39046d3141fc5fed5aa7f971de2db40cc7a1d89693c3e26fad64dd98",
+  "GMU_bytes": 66844,
+  "cases": [
+    {
+      "test": "canonical",
+      "result": 0,
+      "verified": 1,
+      "decoded": 66844
+    },
+    {
+      "test": "invalid-hex-0",
+      "result": 2,
+      "verified": 0,
+      "decoded": 0
+    },
+    {
+      "test": "mutated-hex-0",
+      "result": 3,
+      "verified": 0,
+      "decoded": 66844
+    },
+    {
+      "test": "invalid-hex-12000",
+      "result": 2,
+      "verified": 0,
+      "decoded": 6000
+    },
+    {
+      "test": "mutated-hex-12000",
+      "result": 3,
+      "verified": 0,
+      "decoded": 66844
+    },
+    {
+      "test": "invalid-hex-133687",
+      "result": 2,
+      "verified": 0,
+      "decoded": 66843
+    },
+    {
+      "test": "mutated-hex-133687",
+      "result": 3,
+      "verified": 0,
+      "decoded": 66844
+    },
+    {
+      "test": "truncated-source",
+      "result": 1,
+      "verified": 0,
+      "decoded": 0
+    },
+    {
+      "test": "short-allocation",
+      "result": 1,
+      "verified": 0,
+      "decoded": 0
+    },
+    {
+      "test": "startup-canonical",
+      "published": true,
+      "replay_allocates": false
+    },
+    {
+      "test": "startup-bad-hex",
+      "published": false,
+      "replay_allocates": false
+    },
+    {
+      "test": "startup-hash-mismatch",
+      "published": false,
+      "replay_allocates": false
+    },
+    {
+      "test": "startup-allocation-failure",
+      "published": false,
+      "replay_allocates": false
+    },
+    {
+      "test": "startup-missing-resources",
+      "published": false,
+      "replay_allocates": false
+    },
+    {
+      "test": "startup-missing-context",
+      "published": false,
+      "replay_allocates": false
+    },
+    {
+      "test": "startup-invalid-votes",
+      "published": false,
+      "replay_allocates": false
+    }
+  ],
+  "limits": "ARM64 CPU emulation with recorded command DB inputs; does not prove live GMU/GPU acceleration"
+}

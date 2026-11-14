@@ -1,0 +1,44 @@
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -2241,8 +2241,8 @@
+ 		goto bad_notrans;
+ 	}
+ 
+-	gts_probe114 = !strcmp(excpath, "/private/var/ngpu/bin/gtsgpuprobe113");
+-	if (gts_probe114) printf("GTSLAUNCH114 exec-enter pid=%d path=gtsgpuprobe113\n", proc_getpid(p));
++	gts_probe114 = !strcmp(excpath, "/private/var/ngpu/bin/gtsgpuprobe113") || !strcmp(excpath, "/private/var/ngpu/bin/gtsgpulaunch115");
++	if (gts_probe114) printf("GTSBOOT115 exec-enter pid=%d path=%s\n", proc_getpid(p), excpath);
+ 
+ 	/* Use excpath, which contains the copyin-ed exec path */
+ 	DTRACE_PROC1(exec, uintptr_t, excpath);
+@@ -2398,7 +2398,7 @@
+ 	}
+ 	kfree_type(struct nameidata, ndp);
+ 
+-	if (gts_probe114) printf("GTSLAUNCH114 exec-result pid=%d error=%d name=%s\n", proc_getpid(p), error, p->p_name);
++	if (gts_probe114) printf("GTSBOOT115 exec-result pid=%d error=%d name=%s\n", proc_getpid(p), error, p->p_name);
+ 	return error;
+ }
+ 
+@@ -7675,6 +7675,21 @@
+ static void
+ native_gpu_addon_prepare(proc_t p, user_addr_t scratch)
+ {
++	uint32_t probe115 = 0;
++	if (PE_parse_boot_argn("gts-gpu-probe", &probe115, sizeof(probe115)) && probe115 == 115) {
++		native_gpu_addon_install(p, scratch);
++		if (native_gpu_addon_files != 4 || native_gpu_addon_failed || native_gpu_addon_error) {
++			printf("GTSBOOT115 refused files=%d failed=%d error=%d stock-cache=1\n", native_gpu_addon_files, native_gpu_addon_failed, native_gpu_addon_error);
++			return;
++		}
++		static const char source115[] = "/private/var/ngpu/launch-cache115", point115[] = "/System/Library/xpc";
++		native_gpu_addon_mount(p, scratch, 0x600, source115, sizeof(source115), point115, sizeof(point115),
++		    "/System/Library/xpc/extensions.plist", "/System/Library/xpc/launchd.plist.sig", &native_gpu_addon_stage, &native_gpu_addon_status);
++		printf("GTSBOOT115 files=%d written=%d same=%d failed=%d error=%d cache=%d/%d jobs=561 carrier=DumpPanic original-continuation=required signature-check=required\n",
++		    native_gpu_addon_files, native_gpu_addon_written, native_gpu_addon_same, native_gpu_addon_failed, native_gpu_addon_error,
++		    native_gpu_addon_stage, native_gpu_addon_status);
++		return;
++	}
+ 	uint32_t probe114 = 0;
+ 	if (PE_parse_boot_argn("gts-gpu-probe", &probe114, sizeof(probe114)) && probe114 == 114) {
+ 		native_gpu_addon_install(p, scratch);

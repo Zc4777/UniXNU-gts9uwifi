@@ -1,0 +1,2 @@
+v178 在 SM-X910 选中 Boot 后花屏重启，COM4 未枚举。此包已撤回。
+可以先用同目录已通过本机真机启动的 boot-gpu-wifi-preflight-v177.tar 恢复。Odin 只刷 AP，保留 userdata。

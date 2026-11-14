@@ -1,0 +1,37 @@
+version = 1
+[boot]
+timeout = 3
+default = "xnu"
+[kits]
+autoload = false
+[[entry]]
+id = "xnu"
+title = "Boot"
+type = "xnu"
+path = "Payloads/kernel.macho"
+initrd = "Payloads/scratch-data.img"
+args = "gts-wifi=1 gts-gpu-stage=3 gts-skip-setup=1 gts-fb-wc=1 gts-ui-wait=0 boot-ui-focus=Setup boot-ui-focus2=SpringBoard boot-ui-focus3=backboardd boot-ui-focus4=securityd -v -enable_kprintf_spam cpus=8 debug=0x14e kt_fixed_zones=120 armcpu-diagnostics=1 armcpu-spi-ipi=1 -no_slto_panic ml-timeout-lock-panic-scale=40 native-ufs-root=1 native-ufs-diagnostics=1 qcom-usb-debug=1 qcom-usb-ctl=1 sheng-data-persist=2 sheng-smp=1 sheng-smp-gic=1 armcpu-self-ipi=1 armcpu-edge=1 offline-legacy-phase=4 offline-legacy-gop=1 offline-legacy-register=1 offline-legacy-unit-scale=2 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 sheng-vsync=120 gts-mg-cache-refresh=51 gts-gpu-probe=122"
+[[entry]]
+id = "xnu-safe"
+title = "Boot (Wi-Fi off)"
+type = "xnu"
+path = "Payloads/kernel.macho"
+initrd = "Payloads/scratch-data.img"
+args = "gts-gpu-stage=3 gts-skip-setup=1 gts-fb-wc=1 gts-ui-wait=0 boot-ui-focus=Setup boot-ui-focus2=SpringBoard boot-ui-focus3=backboardd boot-ui-focus4=securityd -v -enable_kprintf_spam cpus=8 debug=0x14e kt_fixed_zones=120 armcpu-diagnostics=1 armcpu-spi-ipi=1 -no_slto_panic ml-timeout-lock-panic-scale=40 native-ufs-root=1 native-ufs-diagnostics=1 qcom-usb-debug=1 qcom-usb-ctl=1 sheng-data-persist=2 sheng-smp=1 sheng-smp-gic=1 armcpu-self-ipi=1 armcpu-edge=1 offline-legacy-phase=4 offline-legacy-gop=1 offline-legacy-register=1 offline-legacy-unit-scale=2 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 sheng-vsync=120 gts-mg-cache-refresh=51 gts-gpu-probe=122"
+[[entry]]
+id = "xnu-wifi-pcie"
+title = "Boot (Wi-Fi PCIe only)"
+type = "xnu"
+path = "Payloads/kernel.macho"
+initrd = "Payloads/scratch-data.img"
+args = "gts-wifi=3 gts-gpu-stage=3 gts-skip-setup=1 gts-fb-wc=1 gts-ui-wait=0 boot-ui-focus=Setup boot-ui-focus2=SpringBoard boot-ui-focus3=backboardd boot-ui-focus4=securityd -v -enable_kprintf_spam cpus=8 debug=0x14e kt_fixed_zones=120 armcpu-diagnostics=1 armcpu-spi-ipi=1 -no_slto_panic ml-timeout-lock-panic-scale=40 native-ufs-root=1 native-ufs-diagnostics=1 qcom-usb-debug=1 qcom-usb-ctl=1 sheng-data-persist=2 sheng-smp=1 sheng-smp-gic=1 armcpu-self-ipi=1 armcpu-edge=1 offline-legacy-phase=4 offline-legacy-gop=1 offline-legacy-register=1 offline-legacy-unit-scale=2 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 sheng-vsync=120 gts-mg-cache-refresh=51 gts-gpu-probe=122"
+[[entry]]
+id = "reset"
+title = "Restart"
+type = "action"
+action = "reset"
+[[entry]]
+id = "shutdown"
+title = "Power off"
+type = "action"
+action = "shutdown"

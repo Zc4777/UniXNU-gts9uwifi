@@ -1,0 +1,11 @@
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -8176,7 +8176,7 @@
+         unsigned wifi190=0;
+         PE_parse_boot_argn("gts-wifi",&wifi190,sizeof(wifi190));
+         int length=wifi190==1
+-            ? snprintf(backup,sizeof(backup),"%s.unixnu-wifi190-backup",paths[i])
++            ? snprintf(backup,sizeof(backup),"%s.unixnu-wifi191-backup",paths[i])
+             : native_legacy_chosen_scale==1
+                 ? snprintf(backup,sizeof(backup),"%s.unixnu-scale51-backup",paths[i])
+                 : snprintf(backup,sizeof(backup),"%s.unixnu-scale%u-v159-backup",paths[i],native_legacy_chosen_scale);

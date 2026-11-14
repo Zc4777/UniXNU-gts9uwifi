@@ -1,0 +1,57 @@
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -2220,6 +2220,7 @@
+ 	int once = 1;   /* save SGUID-ness for interpreted files */
+ 	int i;
+ 	int itercount = 0;
++	boolean_t gts_probe114 = FALSE;
+ 	proc_t p = vfs_context_proc(imgp->ip_vfs_context);
+ 
+ 	/*
+@@ -2239,6 +2240,9 @@
+ 	if (error) {
+ 		goto bad_notrans;
+ 	}
++
++	gts_probe114 = !strcmp(excpath, "/private/var/ngpu/bin/gtsgpuprobe113");
++	if (gts_probe114) printf("GTSLAUNCH114 exec-enter pid=%d path=gtsgpuprobe113\n", proc_getpid(p));
+ 
+ 	/* Use excpath, which contains the copyin-ed exec path */
+ 	DTRACE_PROC1(exec, uintptr_t, excpath);
+@@ -2394,6 +2398,7 @@
+ 	}
+ 	kfree_type(struct nameidata, ndp);
+ 
++	if (gts_probe114) printf("GTSLAUNCH114 exec-result pid=%d error=%d name=%s\n", proc_getpid(p), error, p->p_name);
+ 	return error;
+ }
+ 
+@@ -7670,6 +7675,28 @@
+ static void
+ native_gpu_addon_prepare(proc_t p, user_addr_t scratch)
+ {
++	uint32_t probe114 = 0;
++	if (PE_parse_boot_argn("gts-gpu-probe", &probe114, sizeof(probe114)) && probe114 == 114) {
++		native_gpu_addon_install(p, scratch);
++		if (native_gpu_addon_files != 4 || native_gpu_addon_failed || native_gpu_addon_error) {
++			printf("GTSLAUNCH114 refused files=%d failed=%d error=%d stock-cache=1\n", native_gpu_addon_files, native_gpu_addon_failed, native_gpu_addon_error);
++			return;
++		}
++		static const char jobs114[] = "/private/var/ngpu/daemons114", jobpoint114[] = "/System/Library/LaunchDaemons";
++		native_gpu_addon_mount(p, scratch, 0x400, jobs114, sizeof(jobs114), jobpoint114, sizeof(jobpoint114),
++		    "/System/Library/LaunchDaemons/com.apple.backboardd.plist", "/System/Library/LaunchDaemons/org.blu-sharky.adrenoprobed.plist", &native_gpu_addon2_stage, &native_gpu_addon2_status);
++		if (native_gpu_addon2_stage != 5 || native_gpu_addon2_status) {
++			printf("GTSLAUNCH114 refused jobs=%d/%d stock-cache=1\n", native_gpu_addon2_stage, native_gpu_addon2_status);
++			return;
++		}
++		static const char cache114[] = "/private/var/ngpu/launch-cache114", cachepoint114[] = "/System/Library/xpc";
++		native_gpu_addon_mount(p, scratch, 0x600, cache114, sizeof(cache114), cachepoint114, sizeof(cachepoint114),
++		    "/System/Library/xpc/extensions.plist", "/System/Library/xpc/launchd.plist.sig", &native_gpu_addon_stage, &native_gpu_addon_status);
++		printf("GTSLAUNCH114 files=%d written=%d same=%d failed=%d error=%d jobs=%d/%d cache=%d/%d original-jobs=561 added=1 owner-signed=1 signature-check=required\n",
++		    native_gpu_addon_files, native_gpu_addon_written, native_gpu_addon_same, native_gpu_addon_failed, native_gpu_addon_error,
++		    native_gpu_addon2_stage, native_gpu_addon2_status, native_gpu_addon_stage, native_gpu_addon_status);
++		return;
++	}
+ 	uint32_t probe113 = 0;
+ 	if (PE_parse_boot_argn("gts-gpu-probe", &probe113, sizeof(probe113)) && probe113 == 113) {
+ 		native_gpu_addon_install(p, scratch);

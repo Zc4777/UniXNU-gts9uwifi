@@ -1,0 +1,15 @@
+﻿v174：仅充电，基于172。
+
+Odin AP：F:\Tab S9 Ultra WIFI\out\boot-charge-only-v174.tar
+仅含boot.img，保留刚刷好的userdata，不需要再刷userdata或清Data。
+
+改动仅限GtsBattery167.cpp及其充电策略头文件。USB沿用172实际带三星冷启动/repeater补丁的组件，整个USB源码清单哈希逐项一致；喇叭、音频HAL、GPU、显示、按键、系统可执行文件、设备树、信任缓存与Data资源不变。最终payload只有内核变化。
+
+SM5714基础充电恢复：开机60秒后开始尝试；先检查SM5440充电泵未运行且实际输入4.5–5.5V，再按电源分类恢复充电开关与电流限制。SDP/未知500mA，CDP/DCP最多1500mA。没有MUIC寄存器写入，没有USB路由/PD/PPS/喇叭修改。
+保留硬件保护；燃料计芯片温度回退用于保守暂停/限流，不等于真实电池包温。高压、未知电压、泵运行、温度异常或通信失败不强制开启。本版不配置PD/PPS快充。
+
+检查通过：38项充电策略、10项实际ADC传输、最终包ARM64电量/功放/信任/安装路径四组，以及172非充电源码、USB初始化、metadata资源与原OS代码哈希核对。实际充电待刷后验证。
+
+刷好进入桌面后，接普通5V充电器等待至少60秒，再保持息屏2–3分钟。我看GTSCHG174和GTSBAT167，确认正向电流及电量趋势。电脑USB口500mA可能只能抵消部分运行耗电。
+AP SHA256：c4fbb6e7a49760ad582b3351098200543521972d6db90e43bb475732f1ebcf2e
+来源：https://github.com/agcarbajo/ubuntu-galaxy-tab-s9-ultra/blob/main/kernel/drivers/sm5714_battery.c

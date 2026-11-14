@@ -1,0 +1,67 @@
+#
+# Boot parameters of the Samsung Galaxy Tab S9 Ultra (Wi-Fi), SM-X910.
+# Read by `unixnu bootimg` (through board.toml [firmware] config) and by
+# Mu-Silicium's build_uefi.py.
+#
+# Values come from the tablet's own boot partition, not from the Tab S9:
+# TWRP's gts9u BoardConfig.mk describes boot and recovery as 109,576,192-byte
+# Android boot images, header version 2, KERNEL_BASE 0x0, RAMDISK_OFFSET
+# 0x02000000, TAGS_OFFSET 0x01E00000, pagesize 4096, with the device tree
+# appended to the kernel (BOARD_INCLUDE_DTB_IN_BOOTIMG). ABL is known to check
+# that appended DTB, so the image has to look like the stock one.
+#
+# The Tab S9 (gts9wifi) package uses header version 4 instead and boots on the
+# same firmware family. If ABL rejects this image, that is the first alternative
+# to try; see uefi-gts9uwifi/README.md for the ordered fallbacks.
+#
+
+#
+# Boot Shim Configs
+#
+# The shim gets an ARM64 image header (magic at offset 56, text_offset/size),
+# which is what a v2 kernel field is expected to look like.
+#
+[boot_shim]
+requires_kernel_header = true
+
+#
+# UEFI FD Configs
+#
+# The FD window ABL leaves free. Mu-Silicium's gts9wifi package puts the 3 MiB
+# image at 0xA7100000, inside the stock 4 MiB window at 0xA7000000, and the
+# UniXNU FD (boot manager + DarwinBoot + RAM disk driver) still fits in 3 MiB.
+# `unixnu build firmware` refuses an FD of another size.
+#
+[uefi_fd]
+base = 0xA7100000
+size = 0x300000
+
+#
+# Android Boot Image Kernel Configs
+#
+# kernel = gzip(BootShim + FD), then the device tree appended, then the payload
+# FAT volume as the ramdisk.
+#
+[boot_image_kernel]
+kernel_compression = "gzip"
+append_dtb         = true
+
+#
+# Android Boot Image Configs
+#
+# Header version 0. `unixnu bootimg` builds kernel = gzip(BootShim + FD) with the
+# device tree appended and hands mkbootimg only the flags below: v1/v2 require a
+# separate --dtb section, which that path never fills, so v0 is the only layout
+# its assembly matches. The tablet's stock boot image is v4 (kernel only, ramdisk
+# in init_boot); if ABL refuses a v0 kernel, the image has to be assembled by
+# other means, not by changing this value.
+#
+[boot_image]
+header_version  = 0
+base            = 0x00000000
+kernel_offset   = 0x00008000
+ramdisk_offset  = 0x02000000
+tags_offset     = 0x01e00000
+pagesize        = 4096
+os_version      = "13.0.0"
+os_patch_level  = "2025-07"

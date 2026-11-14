@@ -1,0 +1,6 @@
+
+
+Local gts9uwifi v142: v141 hardware passed actual Metal private rendering, direct IOSurface rendering, and sampled two-IOSurface composition (4096 destination pixels,8192 padding bytes and unchanged source allocation),with fence123/123 and no live BO/childVM after close. Registry reported no NativeGOPPresenter and no MetalPluginName. The board recipe now compiles and late-initializes the official presenter beside the existing display, sourcing its actual GOP resource and using the same board mapping policy. This bring-up adapter exposes immutable40-byte mode only through the existing qualified owner AGX connection after96 jobs; it disables new presenter clients,scanout user mappings,wait/complete operations and CPU present. Original GPU budgets and permissions remain unchanged. Current CPU display fallback remains active. v142 local validation/build are separate from pending hardware service/mode confirmation; desktop Metal is not enabled.
+
+
+本地gts9uwifi v142：v141实机已通过系统Metal私有绘图、IOSurface直接绘图及双IOSurface采样合成，目标4096像素、8192字节填充和源分配区完整性正确；最终123/123，关闭后BO和子VM均为0。注册表确认无NativeGOPPresenter服务、无MetalPluginName。本板构建现编译并延迟初始化官方呈现服务，将其放在现有显示节点旁，使用真实GOP资源及相同板级缓存映射策略。本阶段仅通过完成96任务的现有owner AGX连接读取40字节模式，不开放新呈现客户端、用户扫描缓冲映射或等待/完成接口，GPU预算及权限不变，原CPU显示复制继续工作。v142的服务注册和模式仍待实机验证，尚未启用桌面Metal。

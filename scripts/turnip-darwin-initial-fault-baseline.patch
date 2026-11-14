@@ -1,0 +1,24 @@
+--- a/src/freedreno/vulkan/tu_knl_darwin.cc
++++ b/src/freedreno/vulkan/tu_knl_darwin.cc
+@@ -1523,6 +1523,21 @@
+       if (result != VK_SUCCESS)
+          return result;
+    }
++   /* The native fault counter is monotonic across clients. Snapshot it before
++    * allocating this new device's resources; only a subsequent change loses
++    * this device. Never reset the kernel counter or ignore later errors. */
++   NativeAdrenoAbiStatus initial_status = {};
++   dev->fault_count = 0;
++   kern_return_t status_error = dw_call(NativeAdrenoMethodGetStatus, NULL, 0,
++                                      &initial_status, sizeof(initial_status));
++   if (status_error == KERN_SUCCESS) {
++      dev->fault_count = initial_status.faults;
++   } else if (status_error != kIOReturnUnsupported) {
++      dw_close_connection();
++      return vk_errorf(dev, VK_ERROR_INITIALIZATION_FAILED,
++                       "initial GPU status failed: 0x%x", status_error);
++   }
++
+    struct darwin_retire_state *retire = (struct darwin_retire_state *)
+       vk_zalloc(&dev->vk.alloc, sizeof(*retire), 8, VK_SYSTEM_ALLOCATION_SCOPE_DEVICE);
+    if (!retire) {

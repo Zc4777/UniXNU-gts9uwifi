@@ -1,0 +1,2311 @@
+Darwin Kernel Version 23.6.0: Fri Nov 13 12:37:45 CST 2026; zc4777:ios-obj/DEVELOPMENT_ARM64_BCM2837
+pmap_startup() init/release time: 148020 microsec
+pmap_startup() delayed init/release of 0 pages
+vm_page_bootstrap: 2296506 free pages, 62278 wired pages, (up to 0 of which are delayed free)
+VM boostrap: 51 maps, 153 entries and 128 holes available
+Maximum number of VM swap files: 5
+zones                   : 0xfffffff265800000 - 0xfffffff865800000 (24G)
+bufferhdr               : 0xfffffff865800000 - 0xfffffff865f84000 (7M)
+ipc_kernel_map          : 0xfffffff865f84000 - 0xfffffff867f84000 (32M)
+mb                      : 0xfffffff867f84000 - 0xfffffff86ff84000 (128M)
+compressor              : 0xfffffff86ff84000 - 0xfffffffad7da8000 (9G)
+gIOKitPageableFixed3    : 0xfffffffad7da8000 - 0xfffffffaddda8000 (96M)
+gIOKitPageableFixed1    : 0xfffffffaddda8000 - 0xfffffffae3da8000 (96M)
+gIOKitPageableFixed0    : 0xfffffffae3da8000 - 0xfffffffae9da8000 (96M)
+gIOKitPageableFixed2    : 0xfffffffae9da8000 - 0xfffffffaefda8000 (96M)
+kmem_ptr_range_meta     : 0xfffffffaefda8000 - 0xfffffffaefdda000 (200K)
+kmem_ptr_range          : 0xfffffffaefdda000 - 0xfffffffb316ba000 (1048M)
+zone_meta               : 0xfffffffb316ba000 - 0xfffffffb39192000 (122M)
+kmem_data_range         : 0xfffffffb39192000 - 0xfffffffbbc40b000 (2098M)
+io_submap               : 0xfffffffbbc40b000 - 0xfffffffbbcc0b000 (8M)
+ipc_kernel_copy_map     : 0xfffffffbbcc0b000 - 0xfffffffbbd40b000 (8M)
+kmem_sprayqtn_range     : 0xfffffffbbd40b000 - 0xfffffffbfed3a000 (1049M)
+bsd_pageable            : 0xfffffffbfed3a000 - 0xfffffffbffdfc000 (16M)
+kmem_large_ranges[1]    : 0 - 0 (0B)
+kmem_large_ranges[2]    : 0 - 0 (0B)
+kmem_large_ranges[3]    : 0 - 0 (0B)
+kmem_large_ranges[4]    : 0xfffffffbc5730e00 - 0xfffffffbfed3a000 (918M)
+kmem_large_ranges[5]    : 0xfffffffb497e1200 - 0xfffffffbbc40b000 (1836M)
+"vm_compressor_mode" is 8
+mapping deprecated VM_PAGER_FREEZER_DEFAULT to VM_PAGER_FREEZER_COMPRESSOR_NO_SWAP
+Unable to find vm tag  for btlog
+zone_init: pgzalloc  0xfffffff265800000:0xfffffff2669cf000 (17M) [2279 slots]
+zone_init: map VM    0xfffffff2669cf000:0xfffffff34cd89000 (3683M)
+zone_init: map RO    0xfffffff34cd89000:0xfffffff399971000 (1227M)
+zone_init: map GEN0  0xfffffff399971000:0xfffffff47fd2b000 (3683M)
+zone_init: map GEN1  0xfffffff47fd2b000:0xfffffff5660e6000 (3683M)
+zone_init: map GEN2  0xfffffff5660e6000:0xfffffff64c4a1000 (3683M)
+zone_init: map GEN3  0xfffffff64c4a1000:0xfffffff73285c000 (3683M)
+zone_init: map DATA  0xfffffff73285c000:0xfffffff865800000 (4911M)
+zone_init: metadata  0xfffffffb316ca000:0xfffffffb376ca000 (96M)
+zone_init: metabits  0xfffffffb376ca000:0xfffffffb39182000 (26M)
+zone_init: extra     0:0 (0B)
+VM bootstrap done: 39 maps, 112 entries and 116 holes left
+IOKit IOMD setownership ENABLED
+ATM subsystem is initialized
+Long logs support configured: size: 16384
+Log queues configured: slot count: 64, per-slot size: 32768, total size: 2097152
+Firehose configured: 16 chunks, 8 io pages
+OSLog stream configured: stream: 8192 bytes, cache: 2112 bytes
+OSLog stream verification: 0
+Telemetry: Sampling all tasks once per 1 second
+Scheduler: Default of edge
+Setting scheduler priority decay band limit 18
+standard timeslicing quantum is 10000 us
+standard background quantum is 2500 us
+mig_table_max_displ = 54 mach_kobj_count = 372
+BANK subsystem is initialized
+debug_log_init: Error!! gPanicBase is still not initialized
+debug_log_init: Error!! gPanicBase is still not initialized
+kdp_core zlib memory 0x7000
+Registered coredump handler for kernel
+Serial requested, consistent debug disabled or debug boot arg not present, configuring debugging over serial
+Initializing serial KDP
+iBoot version: 
+iBoot Stage 2 version: 
+corecrypto_kext_start (tracing disabled)
+FIPSPOST_KEXT [445404588] fipspost_post:154: [FIPSPOST][Module-ID] Apple corecrypto Module v14.0 [Apple ARM, Kernel, Software, SL1]
+FIPSPOST_KEXT [445423756] fipspost_post:162: PASSED: (0 ms) - fipspost_post_hmac
+FIPSPOST_KEXT [445443230] fipspost_post:166: PASSED: (0 ms) - fipspost_post_integrity
+FIPSPOST_KEXT [445456991] fipspost_post:170: PASSED: (0 ms) - fipspost_post_indicator
+FIPSPOST_KEXT [445469389] fipspost_post:171: PASSED: (0 ms) - fipspost_post_aes_ecb
+FIPSPOST_KEXT [445481147] fipspost_post:172: PASSED: (0 ms) - fipspost_post_aes_cbc
+FIPSPOST_KEXT [445719038] fipspost_post:173: PASSED: (11 ms) - fipspost_post_rsa_sig
+FIPSPOST_KEXT [446168819] fipspost_post:174: PASSED: (22 ms) - fipspost_post_ecdsa
+FIPSPOST_KEXT [446196703] fipspost_post:175: PASSED: (0 ms) - fipspost_post_ecdh
+FIPSPOST_KEXT [446208654] fipspost_post:176: PASSED: (0 ms) - fipspost_post_aes_ccm
+FIPSPOST_KEXT [446220627] fipspost_post:177: PASSED: (0 ms) - fipspost_post_aes_cmac
+FIPSPOST_KEXT [446233077] fipspost_post:178: PASSED: (0 ms) - fipspost_post_hkdf
+FIPSPOST_KEXT [446546438] fipspost_post:179: PASSED: (15 ms) - fipspost_post_pbkdf
+FIPSPOST_KEXT [446559508] fipspost_post:180: PASSED: (0 ms) - fipspost_post_drbg_hmac
+FIPSPOST_KEXT [446572271] fipspost_post:182: PASSED: (0 ms) - fipspost_post_kdf_ctr
+FIPSPOST_KEXT [446584370] fipspost_post:183: PASSED: (0 ms) - fipspost_post_kdf_ctr_cmac
+FIPSPOST_KEXT [446597013] fipspost_post:184: PASSED: (0 ms) - fipspost_post_aes_gcm
+FIPSPOST_KEXT [446608806] fipspost_post:185: PASSED: (0 ms) - fipspost_post_aes_xts
+FIPSPOST_KEXT [446621623] fipspost_post:186: PASSED: (0 ms) - fipspost_post_tdes_ecb
+FIPSPOST_KEXT [446633972] fipspost_post:187: PASSED: (0 ms) - fipspost_post_drbg_ctr
+FIPSPOST_KEXT [446646060] fipspost_post:210: all tests PASSED (64 ms)
+corecrypto_kext_start completed successfully
+IONVRAM.cpp:initImageFormat:1433 - NVRAM size is 8192 bytes
+IONVRAM.cpp:getNVRAMProperties:1244 - _bankSize=0x2000, _bankCount=0x1, _currentBank=0
+IONVRAMCHRPHandler.cpp:unserializeImage:479 - NVRAM : commonPartitionOffset - 0x30, commonPartitionSize - 0x800, systemPartitionOffset - 0xffffffff, systemPartitionSize - 0
+ulock_initialize>thread_max=5120, ull_hash_buckets=2048
+lockdown_mode: lockdown mode in nvram is off
+Darwin Image4 Validator Version 6.3.0: Fri Jul 11 17:30:14 PDT 2025; root:AppleImage4-257.140.2~280/AppleImage4/RELEASE_ARM64
+calling mpo_policy_init for AppleImage4
+Security policy loaded: AppleImage4 hooks (AppleImage4)
+AppleImage4: no legacy blob present
+AppleImage4: magazine[pdmg]: failed to read nonce slot data: 2
+AppleImage4: magazine[cptx]: failed to read nonce slot data: 2
+AppleImage4: magazine[dvdi]: failed to read nonce slot data: 2
+AppleImage4: magazine[c1bt]: failed to read nonce slot data: 2
+AppleImage4: magazine[c1ab]: failed to read nonce slot data: 2
+AppleImage4: magazine[c1gn]: failed to read nonce slot data: 2
+AppleImage4: magazine[c1sm]: failed to read nonce slot data: 2
+AppleImage4: magazine[c1ep]: failed to read nonce slot data: 2
+AppleImage4: root power domain not yet available: 19
+AMFI: queried model name from device tree: iPad7,1
+calling mpo_policy_init for AMFI
+Security policy loaded: Apple Mobile File Integrity (AMFI)
+AMFI: Booted in a VM
+calling mpo_policy_init for Sandbox
+Security policy loaded: Seatbelt sandbox policy (Sandbox)
+GTSOWNER116 runtime second-static=1 engineering=1 original-security-api=1
+attempting to load 5 external trust cache modules
+loaded external trust cache module: 0
+GTSOWNER116 module=0 type=0 entries=2478
+loaded external trust cache module: 1
+GTSOWNER116 module=1 type=0 entries=8
+loaded external trust cache module: 2
+GTSOWNER116 module=2 type=1 entries=76
+loaded external trust cache module: 3
+GTSOWNER116 module=3 type=1 entries=1
+loaded external trust cache module: 4
+GTSOWNER116 module=4 type=1 entries=1
+completed loading external trust cache modules
+No POST boot-arg set.
+UFST10 firmware-entry hce=00000001 hcs=0000010f list=00000000:c70f4000 rsr=00000001 db=00000000 task=00000000:c70f5000 trs=00000000 tdb=00000000 is=00000400
+AppleARMBootPerf: Error: profile handoff region not found (1)
+AppleARMBootPerf: Error: failed to publish profile data (1)
+AppleARMSFRManifest: Starting
+AppleARMSFRManifest: Error: Failed to open reg-entry /chosen/secure-boot-hashes
+AppleARMSFRManifest: Error: Failed to find property boot-manifest-hash
+AppleARMSFRManifest: Error: Failed to find manifest hash
+AppleARMSFRManifest: Error: Failed to locate manifest information
+AppleARMSFRManifest: Error: Failed to find entry /chosen/iBoot
+AppleARMSFRManifest: Error: Failed to publish sfr manifest
+virtual bool CoreAnalyticsHub::start(IOService *)::139:CoreAnalyticsHub start
+Registered CoreAnalyticsHub functions with xnu.virtual bool CoreAnalyticsHub::start(IOService *)::218:CoreAnalyticsHub start completed
+SMP45 distributor-prepared count=8 boot=0
+Copyright (c) 1982, 1986, 1989, 1991, 1993
+	The Regents of the University of California. All rights reserved.
+
+MAC Framework successfully initialized
+using 16384 buffer headers and 10240 cluster IO buffer headers
+ktriage_register_subsystem_strings: set subsystem 8 strings
+mbinit: done [128 MB total pool size, (128/0) split]
+SK: netagent is enabled by default for this platform
+DLIL: running SUM16 self-tests ... PASSED
+dlil_init: Waiting for all the create dlil kernel threads to get scheduled at least once.
+dlil_init: All the created dlil kernel threads have been scheduled at least once. Proceeding.
+SK[0]: skmem_region_init              seg_size 16384, md_seg_size 16384, drv_buf_seg_size 65536 [eff 65536], usr_buf_seg_size 16384
+Skywalk: running self-tests
+Skywalk: sk_copy64_8 ... PASSED
+Skywalk: sk_copy32_8 ... PASSED
+Skywalk: sk_copy64_16 ... PASSED
+Skywalk: sk_copy32_16 ... PASSED
+Skywalk: sk_copy64_20 ... PASSED
+Skywalk: sk_copy64_24 ... PASSED
+Skywalk: sk_copy64_32 ... PASSED
+Skywalk: sk_copy32_32 ... PASSED
+Skywalk: sk_copy64_40 ... PASSED
+Skywalk: sk_copy64_64x ... PASSED
+Skywalk: sk_copy64_32x ... PASSED
+Skywalk: sk_copy64_8x ... PASSED
+Skywalk: sk_copy64_4x ... PASSED
+Skywalk: sk_zero_16 ... PASSED
+Skywalk: sk_zero_32 ... PASSED
+Skywalk: sk_zero_48 ... PASSED
+Skywalk: sk_zero_128 ... PASSED
+Skywalk: memcmp mask ... PASSED
+bsd_autoconf: calling kminit
+GTSDEVKS60 meta=0
+GTSPROGRESS61 enabled=1 period=30 samples=60 dedicated-workloop=1
+GTSDEVKS60 active=1 no-passcode=1 key-operations=0 storage-protection=0
+GTSCHOSEN51 phase=before-family present=1 bytes=4 scale_word=2
+GTSDISPLAY48 family=0
+AMFI: Enabling developer mode since protected data is not available
+com.apple.AppleFSCompressionTypeZlib kmod start
+apfs_module_start:3232: load: com.apple.filesystems.apfs, v2236.140.6, apfs-2236.140.6, 2025/07/11
+ktriage_register_subsystem_strings: set subsystem 7 strings
+QCOM USB WORKER active cpu=0 period_ms=5 buffer=4194304
+QCOM USB CONTROL active hook=1
+IOCPUInterruptController: not registry member at registerService()
+[0]ml_processor_register>pset_find(cluster_id=0) returned pset 0
+[0]ml_processor_register>cpu_id 0xfffffff56625aec0 cluster_id 0 cpu_number 0 is type 1
+[0]ml_processor_register>pset_find(cluster_id=0) returned pset 0
+[0]ml_processor_register>cpu_id 0xfffffff56625a920 cluster_id 0 cpu_number 1 is type 1
+SMP45 registered cpu=1 ready=0x0
+[0]ml_processor_register>pset_find(cluster_id=0) returned pset 0
+[0]ml_processor_register>cpu_id 0xfffffff56625ab60 cluster_id 0 cpu_number 2 is type 1
+SMP45 registered cpu=2 ready=0x2
+[0]ml_processor_register>pset_find(cluster_id=1) returned pset -1
+[0]ml_processor_register>pset_create(cluster_id=1) returned pset 1
+[0]ml_processor_register>cpu_id 0xfffffff56625b6a0 cluster_id 1 cpu_number 3 is type 2
+SMP45 registered cpu=3 ready=0x6
+[0]ml_processor_register>pset_find(cluster_id=1) returned pset 1
+[0]ml_processor_register>cpu_id 0xfffffff56625bb20 cluster_id 1 cpu_number 4 is type 2
+SMP45 registered cpu=4 ready=0xe
+[0]ml_processor_register>pset_find(cluster_id=1) returned pset 1
+com.apple.AppleFSCompressionTypeZlib load succeeded
+Setting up notifier for CoreAnalyticsHub
+install_apfs_vfs_fs:8248: apfs: speculative telemetry feature ENABLED by boot-arg
+apfs_sysctl_register:1407: done registering sysctls.
+dev_init:303: disk0 device accelerated crypto: 0 (compiled @ Jul 11 2025 17:34:16)
+dev_init:306: disk0 device_handle block size 4096 block count 786432 features 0 internal 
+nx_mount:1275: disk0 initializing cache w/hash_size 4096 and cache size 10064
+UFSICE17 ice=00004000->00004001 ready=1
+[0]ml_processor_register>cpu_id 0xfffffff56625bfa0 cluster_id 1 cpu_number 5 is type 2
+SMP45 registered cpu=5 ready=0x1e
+[0]ml_processor_register>pset_find(cluster_id=1) returned pset 1
+[0]ml_processor_register>cpu_id 0xfffffff56625edc0 cluster_id 1 cpu_number 6 is type 2
+SMP45 registered cpu=6 ready=0x3e
+[0]ml_processor_register>pset_find(cluster_id=1) returned pset 1
+[0]ml_processor_register>cpu_id 0xfffffff56625e3a0 cluster_id 1 cpu_number 7 is type 2
+SMP45 registered cpu=7 ready=0x7e
+SMP45 start cpu=1 affinity=100
+GTSCPU160 cpu=1 stage=enter state=0 cluster=0
+GTSCPU160 cpu=1 stage=updown-lock
+GTSCPU160 cpu=1 stage=pset-lock cluster=0
+GTSCPU160 cpu=1 stage=threads
+GTSCPU160 cpu=1 stage=ipc
+GTSCPU160 cpu=1 stage=power-enabled
+GTSCPU160 cpu=1 stage=cpu-start
+cpu_start() cpu: 1
+SMP46 kernel-start cpu=1 stage=thread-ready cluster=0
+SMP46 kernel-start cpu=1 stage=coresight-done
+SMP46 kernel-start cpu=1 stage=cache-done
+SMP46 kernel-start cpu=1 stage=driver-call
+SMP46 psci-call cpu=1 affinity=100 entry=8c326e000 conduit=smc
+SMP46 psci-return cpu=1 rc=0
+SMP46 kernel-start cpu=1 stage=driver-return
+arm_cpu_init(): cpu 1 online
+AppleImage4: magIOSurfaceRoot::installazine[cptx]: magMemoryRegions()
+IOSurface dazine data cannoisallowing global lookups
+t be written: 30
+AppleImage4: magazine[zine]: magazine write failed; may be expected: 30
+nx_mount:1617: disk0 checkpoint search: Ulargest xid 5, bFSPATH firmware-adopt: preserving PHY and existinest xid 5 @ 1
+nxg link
+UFSMODE hw=50000000 cf_mount:1644: disg0=00000001->00000001 cfg1=1c00052c->1c00052c
+UFSMk0 stable checkpODE policy=preserve-firmware-v8
+UFSPATH voint indices: dealidated=firmware-adopt tx=2 rx=2 power=11 gear=5
+sc 0 data 0
+impoUFSREF22 core=00000001->00000001 pad=00000rt_iboot_forward000->00000001 cfg1=1c00052c->1c00052c
+ed_roothash:3491: importing root hash (basesystem ? 0)...
+apfs_extract_root_hash_arm:13275: coulGTSPd not retrieve sERF65 mapping request=1 selected=400 map-options=4ystem-volume-aut01 physical=b8000000 bytes=21880320 available=1
+h-blob from deviGTSCHOSEN51 phase=mapped scale_word=2 rotation=0 status=0
+UFSLINE23 rx0=00000000->00000000 rx1=00000000->00000000 ok=1
+ce tree
+import_iboot_forwarded_rGTSSHOT159 registeredoothash:3496: ap=1 width=1480 height=924
+GTSPERF65 mapping reqfs_extract_root_uest=1 selected=400 map-options=401 physical=b8000hash_and_manifes000 bytes=21880320 available=1
+GTSPRESENT144t failed with er init=1 attached=1 started=1 normal-desktop=1 fullror: No such fil-scanout=1 swap-wait=1
+GTSCHe or directory (G175 deferred-seconds=60 switching-only=1
+GTSBAT2)
+virtual bool 167 polling=1 sda=206 scl=207
+GTSTOUCH59 thread=0IOMobileFramebuf
+SMP46 live cpu=1 ipiferLegacy::start=5 timer=2 ready=1
+GTSBL170 initial status(IOService *)
+IO=0 level=2047 ctrl=1f5 dma=10000000 trigger=80000004
+MFB: driver commGTSBL170 published=1 dsi=0 levelit: 
+virtual boo=2047 max=2047 transport=FIFO metaclass=AppleARMBackll IOMobileFramebight
+GTSGPU76 thread=0 stage=3
+GTSDISPLAYufferLegacy::sta48 stage=10 meta=0 parent=1 init=1 surface=0/1 probrt(IOService *):e=1 start=1 dt=1 reg=1 video=2960x1848 bytes=218803 provider was no20 PM=2/0 guard=0 active=1/1
+t AppleARMIODevice.
+[System Event] [453998389] [INFO] [Subsystem: nvram] [Event: sync] triggered
+IONVRAMCHRPHandler.cpp:serializeSMVariables:615 - P45 result cpu=1 status=0 step=7 fail=0 psci=0 wait_ms=4
+SMP45 start cpu=2 affinity=200
+GTSCPU160 cpu=2 stage=enter state=0 cluster=0
+GTSSTART145 early-GPU=1 first-frame-dependency=0 delay-ms=0
+GTSCPU160 cpu=2 stage=updown-lock
+GTSGPU76 begin stage=3 cpu-present-retained=1
+GTSCPU160 cpu=2 stage=pset-lock cluster=0
+GTSGPU76 enter-window=0 pa=171000 offset=4
+GTSCPU160 cpu=2 stage=threads
+GTSGPU76 enter-window=1 pa=3d90000 offset=9108
+GTSGPU76 write-window=1 offset=9108 value=22f800
+GTSCPU160 cpu=2 stage=ipc
+GTSGPU76 write-window=1 offset=9108 value=f822f800
+GTSCPU160 cpu=2 stage=power-enabled
+GTSGPU76 write-window=1 offset=7000 value=80000001
+GTSCPU160 cpu=2 stage=cpu-start
+GTSGPU76 enter-window=0 pa=171000 offset=10
+cpu_start() cpu: 2
+GTSGPU76 write-window=0 offset=18 value=1
+SMP46 kernel-start cpu=2 stage=thread-ready cluster=0
+UFSPCS24 start=00000001 power=00000001 reset=00000000 ready=0000000d
+SMP46 kernel-start cpu=2 stage=coresight-done
+UFSSYM25 tx=00000000->00000000 rx0=00000000->00000000 rx1=00000000->00000000 ok=1 uni_cmd=00000000 uni_cfg=00000001
+SMP46 kernel-start cpu=2 stage=cache-done
+GTSGPU76 write-window=1 offset=911c value=1
+SMP46 kerNo _nvramControlnel-start cpu=2 stage=driver-call
+SMP46 psci-caller
+ifnet_attachl cpu=2 affinity=200 entry=8c326e000 conduit=smc
+: All kernel thrSMP46 psci-return cpu=2 rc=0
+SMP46 kernel-start cpeads created foru=2 stage=driver-return
+arm_cpu_init(): cpu 2 online
+GTSGPU76 enter-wind interface lo0 how=1 pa=3d90000 offset=911c
+UFSTIMER hw=50000000 before=0000012c after=00000096 cycles=150 cfg0=00000001 cfg1=1c00052c cfg2=3f011300
+GTSGPU76 enter-winave been scheduldow=2 pa=3da0000 offset=0
+UFSWAKE19 lane=0 ok=1 state=1 result=00000000
+UFSWAKE19 lane=1 ok=1 state=1 result=00000000
+UFSUNI26 ed at least oncefg=00000001->00000103 core=012c0000->012c0000 ns=0000000c->0000000c cmd=00000000 ok=1
+G
+QCOM USB LOSS overflow=0 contention=1 transport=0
+TSGP. Proceeding.
+skU76 base error=0 complete=3 writes=5 step=8 cx-ready=ip attaching fsw1 smmu-ready=1
+UFSEXIT20 seen=00000020 lane0=1/5/00000000 lane1=1/5/00000000
+GTSGPU76 smmu scr0=2f0406 id0=4c01 to lo0 using le7e18 id1=40000016 id2=5511 gfsr=0 streams=0 gmu-clocgacy TX modelWaik=80002001
+UFSWAKE19 exit done=1 result=00000000 hcs=0000010f is=00000020
+GTSGPting on <dict IDU76 enter-window=3 pa=152000 offset=0
+UFSWAKE19 lane=0 ok=1 state=5 result=00000000
+GTSGPU76 en="0"><key>IOProvter-window=1 pa=3d90000 offset=1000
+UFSWAKE19 lane=1 ok=1 state=5 result=00000000
+GTSGPU76 entiderClass</key><er-window=4 pa=3d6a000 offset=14000
+UFST10 before-stop hce=00000001 hcs=0000010f list=00000000:c70f4000 rsr=00000001 db=00000000 task=00000000:c70f5000 trs=00000000 tdb=00000000 is=00000000
+GTSGPU76 estring ID="1">IOnter-window=5 pa=3d50000 offset=404
+UFST10 after-stop hce=00000001 hcs=0000010f list=00000000:c70f4000 rsr=00000000 db=00000000 task=00000000:c70f5000 trs=00000000 tdb=00000000 is=00000000
+GTSGPU76 enteMedia</string><kr-window=6 pa=3d9e000 offset=e4
+UFST10 smmu-before sid=60 cr0=00290406 id0=4c017e69 id1=60000046 id2=00005111 gf=00000000
+GTSGPU76 write-ey>IOPropertyMatwindow=3 offset=0 value=e1a57f
+UFST10 stream slot=0 smr=80000040 s2cr=00000000
+UFST10 stream slot=1 smr=00000540 s2cr=00020001
+SMP46 live cpch</key><dict IDu=2 ipi=6 timer=18 ready=1
+UFST10 stream slot=2 smr=00000080 s2cr=00020002
+SMP45 result cpu=2 stat="2"><key>UUID</us=0 step=7 fail=0 psci=0 wait_ms=1
+UFST10 stream slot=3 smr=80021c00 s2cr=00000003
+SMP45 start cpkey><string ID="u=3 affinity=300
+UFST10 stream slot=4 smr=00000040 s2cr=00020004
+GTSCPU160 cpu=3 stage=enter stat3">04769D26-2CA0e=0 cluster=1
+UFST10 stream slot=5 smr=00000480 s2cr=00020005
+GTSCPU160 cpu=3 stage=updown-lock
+UFST10 stream slot=6 smr=00000000 s2-4825-B443-E2E5Fr=00020000
+G
+QCOM USB LOSS overflow=0 contention=2 transport=0
+TSCPU160 cpu=3 stage=pset-lock cluster=1
+UFST10 stream slot=7 smr=00000000 s2cr=00020000
+GTSCPU1688300F2</string>0 cpu=3 stage=threads
+UFST10 stream slot=8 smr=00000000 s2cr=00020000
+UFST10 stream slot=9 smr=00000000 s2cr=00020000
+GTSCPU160 cpu=3 stage</dict></dict>
+=ipc
+UFST10 stream slot=10 smr=00000000 s2cr=00020000
+GTSCPU160 cpu=3 stage=power-enabled
+UFST10 stream slot=11 smr=00000000 s2cr=00020000
+GTSCPU1IONVRAMCHRPHandl60 cpu=3 stage=cpu-start
+UFST10 stream slot=12 smr=00000000 s2cr=00020000
+cpu_start() cpu: 3
+UFST10 stream slot=13 smr=00000000 s2cr=00020000
+SMP46 ker.cpp:sync:894 ernel-start cpu=3 stage=thread-ready cluster=1
+UFST10 stream slot=14 smr=00000000 s2cr=00020000
+SM- serializeVariaP46 kernel-start cpu=3 stage=coresight-done
+UFST10 stream slot=15 smr=00000000 s2cr=00020000
+SMP46 kernel-start cpu=3 stage=cache-done
+GTSGPU76 enter-window=3 pa=152000 offset=0
+UFST10 stream slot=16 smr=00000000 s2cr=00020000
+SMP46 kernel-start cpu=3 stage=driver-call
+GTSGPU76 write-window=1 offset=1010 value=44440016
+UFST10 stream slot=17 smr=00000000 s2cr=00020000
+GTSGPU76 write-window=1 offset=1014 value=eaaa
+SMP46 psci-call cpu=3 affinity=300 entry=8c326e000 conduit=smc
+GTSGPU76 write-window=1 offset=1020 value=20485699
+UFST10 stream slot=18 smr=00000000 s2cr=00020000
+GTSGPU76 write-window=1 offset=1024 value=182261
+GTSGPU76 write-window=1 offset=1028 value=82aa299c
+UFST10 stream slot=19 smr=00000000 s2cr=00020000
+GTSGPU76 write-window=1 offset=101c value=5
+GTSGPU76 write-window=1 offset=1030 value=3
+UFST10 stream slot=20 smr=00000000 s2cr=00020000
+GTSGPU76 write-window=1 offset=1034 value=9000
+GTSGPU76 write-window=1 offset=1038 value=34
+UFST10 stream slot=21 smr=00000000 s2cr=00020000
+GTSGPU76 write-window=1 offset=1000 value=100
+GTSGPU76 write-window=1 offset=1004 value=0
+UFST10 stream slot=22 smr=00000000 s2cr=00020000
+GTSGPU76 enter-window=1 pa=3d90000 offset=1000
+GTSGPU76 write-window=1 offset=1000 value=104
+UFST10 stream slot=23 smr=00000000 s2cr=00020000
+GTSGPU76 write-window=1 offset=1004 value=1
+UFST10 stream slot=24 smr=00000000 s2cr=00020000
+bles failed, retUFST10 stream slot=25 smr=00000000 s2cr=00020000
+SMP46 psci-return cpu=3 rc=0
+UFST10 stream slot=26 smr=00000000 s2cr=00020000
+SMP46 kernel-start cpu==0xe00002d83 stage=driver-return
+UFST10 stream slot=27 smr=00000000 s2cr=00020000
+ vm_cache_geometry_colors: 0
+UFST10 stream slot=28 smr=00000000 s2cr=00020000
+do_cacheid() - 512 bytes Unknown cache (I:256 D:256 (separate)), 16-way assoc, 64 bytes/line
+GTSGPU76 [System Event] [write-window=1 offset=1018 value=7
+UFST10 stream slot=29 smr=00000000 s2cr=00020000
+arm_cpu_init(): cpu 3 online
+GTSGPU76 wri454346679] [INFOte-window=1 offset=1000 value=c0000005
+UFST10 stream slot=30 smr=00000000 s2cr=00020000
+GTSGPU76] [Subsystem: nv write-window=1 offset=93ec value=2
+UFST10 stream slot=31 smr=00000000 s2cr=00020000
+GTSGPU76 writram] [Event: syne-window=1 offset=93f0 value=505
+UFST10 stream slot=32 smr=00000000 s2cr=00020000
+GTSGPU76 write-c] completed wit
+QCOM USB LOSS overflow=0 contention=3 transport=0
+indow=1 offset=93ec value=3
+UFST10 stream slot=33 smr=00000000 s2cr=00020000
+GTSGPU76 write-windowh ret=e00002d8
+=1 offset=93ec value=0
+UFST10 stream slot=34 smr=00000000 s2cr=00020000
+GTSGPU76 write-window=1 offset=9318 value=2
+UFST10 stream slot=35 smr=00000000 s2cr=00020000
+GTSGPU76 write-window=1 offset=931c value=303
+UFST10 stream slot=36 smr=00000000 s2cr=00020000
+GTSGPU76 write-window=1 offset=9318 value=3
+UFST10 stream slot=37 smr=00000000 s2cr=00020000
+GTSGPU76 write-window=1 offset=9318 value=0
+UFST10 stream slot=38 smr=00000000 s2cr=00020000
+GTSGPU76 write-window=1 offset=9004 value=1
+UFST10 stream slot=39 smr=00000000 s2cr=00020000
+GTSGPU76 write-window=1 offset=911c value=1
+UFST10 stream slot=40 smr=00000000 s2cr=00020000
+UFST10 stream slot=41 smr=00000000 s2cr=00020000
+UFST10 stream slot=42 smr=00000000 s2cr=00020000
+UFST10 stream slot=43 smr=00000000 s2cr=00020000
+UFST10 stream slot=44 smr=00000000 s2cr=00020000
+UFST10 stream slot=45 smr=00000000 s2cr=00020000
+UFST10 stream slot=46 smr=00000000 s2cr=00020000
+UFST10 stream slot=47 smr=00000000 s2cr=00020000
+UFST10 stream slot=48 smr=00000000 s2cr=00020000
+UFST10 stream slot=49 smr=00000000 s2cr=00020000
+UFST10 stream slot=50 smr=00000000 s2cr=00020000
+UFST10 stream slot=51 smr=00000000 s2cr=00020000
+UFST10 stream slot=52 smr=00000000 s2cr=00020000
+UFST10 stream slot=53 smr=00000000 s2cr=00020000
+UFST10 stream slot=54 smr=00000000 s2cr=00020000
+UFST10 stream slot=55 smr=00000000 s2cr=00020000
+UFST10 stream slot=56 smr=00000000 s2cr=00020000
+UFST10 stream slot=57 smr=00000000 s2cr=00020000
+UFST10 stream slot=58 smr=00000000 s2cr=00020000
+UFST10 stream slot=59 smr=00000000 s2cr=00020000
+UFST10 stream slot=60 smr=00000000 s2cr=00020000
+UFST10 stream slot=61 smr=00000000 s2cr=00020000
+UFST10 stream slot=62 smr=00000000 s2cr=00020000
+UFST10 stream slot=63 smr=00000000 s2cr=00020000
+UFST10 stream slot=64 smr=00000000 s2cr=00020000
+UFST10 stream slot=65 smr=00000000 s2cr=00020000
+UFST10 stream slot=66 smr=00000000 s2cr=00020000
+UFST10 stream slot=67 smr=00000000 s2cr=00020000
+UFST10 stream slot=68 smr=00000000 s2cr=00020000
+UFST10 stream slot=69 smr=00000000 s2cr=00020000
+UFST10 stream slot=70 smr=00000000 s2cr=00020000
+UFST10 stream slot=71 smr=00000000 s2cr=00020000
+UFST10 stream slot=72 smr=00000000 s2cr=00020000
+UFST10 stream slot=73 smr=00000000 s2cr=00020000
+UFST10 stream slot=74 smr=00000000 s2cr=00020000
+UFST10 stream slot=75 smr=00000000 s2cr=00020000
+UFST10 stream slot=76 smr=00000000 s2cr=00020000
+UFST10 stream slot=77 smr=00000000 s2cr=00020000
+UFST10 stream slot=78 smr=00000000 s2cr=00020000
+UFST10 stream slot=79 smr=00000000 s2cr=00020000
+UFST10 stream slot=80 smr=00000000 s2cr=00020000
+UFST10 stream slot=81 smr=00000000 s2cr=00020000
+UFST10 stream slot=82 smr=00000000 s2cr=00020000
+UFST10 stream slot=83 smr=00000000 s2cr=00020000
+UFST10 stream slot=84 smr=00000000 s2cr=00020000
+UFST10 stream slot=85 smr=00000000 s2cr=00020000
+UFST10 stream slot=86 smr=00000000 s2cr=00020000
+UFST10 stream slot=87 smr=00000000 s2cr=00020000
+UFST10 stream slot=88 smr=00000000 s2cr=00020000
+UFST10 stream slot=89 smr=00000000 s2cr=00020000
+UFST10 stream slot=90 smr=00000000 s2cr=00020000
+UFST10 stream slot=91 smr=00000000 s2cr=00020000
+UFST10 stream slot=92 smr=00000000 s2cr=00020000
+UFST10 stream slot=93 smr=00000000 s2cr=00020000
+UFST10 stream slot=94 smr=00000000 s2cr=00020000
+UFST10 stream slot=95 smr=00000000 s2cr=00020000
+UFST10 stream slot=96 smr=00000000 s2cr=00020000
+UFST10 stream slot=97 smr=00000000 s2cr=00020000
+UFST10 stream slot=98 smr=00000000 s2cr=00020000
+UFST10 stream slot=99 smr=00000000 s2cr=00020000
+UFST10 stream slot=100 smr=00000000 s2cr=00020000
+UFST10 stream slot=101 smr=00000000 s2cr=00020000
+UFST10 stream slot=102 smr=00000000 s2cr=00020000
+UFST10 stream slot=103 smr=00000000 s2cr=00020000
+UFST10 stream slot=104 smr=00000000 s2cr=00020000
+UFST10 streams-end count=105
+UFSCB12 bank=69 off=c5000 sctlr=3f726102 cbar=00000000 cba2r=00000000
+UFSCB12 bank=68 off=c4000 sctlr=2fd3e30a cbar=00000000 cba2r=00000000
+UFSCB12 bank=67 off=c3000 sctlr=2ff9e51e cbar=00000000 cba2r=00000000
+UFSCB12 bank=66 off=c2000 sctlr=3bdde51a cbar=00000000 cba2r=00000000
+UFSCB12 bank=65 off=c1000 sctlr=0b56e118 cbar=00000000 cba2r=00000000
+UFSCB12 bank=64 off=c0000 sctlr=0fde631e cbar=00000000 cba2r=00000000
+UFSCB12 bank=63 off=bf000 sctlr=2f3de506 cbar=00000000 cba2r=00000000
+UFSCB12 bank=62 off=be000 sctlr=3bfce31a cbar=00000000 cba2r=00000000
+UFSCB12 bank=61 off=bd000 sctlr=0bbd6510 cbar=00000000 cba2r=00000000
+UFSCB12 bank=60 off=bc000 sctlr=1f79c700 cbar=00000000 cba2r=00000000
+UFSCB12 bank=59 off=bb000 sctlr=18dac716 cbar=00000000 cba2r=00000000
+UFSCB12 bank=58 off=ba000 sctlr=275e631a cbar=00000000 cba2r=00000000
+UFSCB12 bank=57 off=b9000 sctlr=19d0e710 cbar=00000000 cba2r=00000000
+UFSCB12 bank=56 off=b8000 sctlr=3e46e70e cbar=00000000 cba2r=00000000
+UFSCB12 bank=55 off=b7000 sctlr=3fab8112 cbar=00000000 cba2r=00000000
+UFSCB12 bank=54 off=b6000 sctlr=3b5be704 cbar=00000000 cba2r=00000000
+UFSCB12 bank=53 off=b5000 sctlr=2931c30a cbar=00000000 cba2r=00000000
+UFSCB12 bank=52 off=b4000 sctlr=1ff3471a cbar=00000000 cba2r=00000000
+UFSCB12 bank=51 off=b3000 sctlr=15c1e506 cbar=00000000 cba2r=00000000
+UFSCB12 bank=50 off=b2000 sctlr=3b4f651c cbar=00000000 cba2r=00000000
+UFSCB12 bank=49 off=b1000 sctlr=3d79e51e cbar=00000000 cba2r=00000000
+UFSCB12 bank=47 off=af000 sctlr=1365c516 cbar=00000000 cba2r=00000000
+UFSCB12 bank=46 off=ae000 sctlr=30f9a71e cbar=00000000 cba2r=00000000
+UFSCB12 bank=45 off=ad000 sctlr=3755a516 cbar=00000000 cba2r=00000000
+UFSCB12 bank=44 off=ac000 sctlr=1915c71c cbar=00000000 cba2r=00000000
+UFSCB12 bank=43 off=ab000 sctlr=1d894716 cbar=00000000 cba2r=00000000
+UFSCB12 bank=42 off=aa000 sctlr=3561651a cbar=00000000 cba2r=00000000
+UFSCB12 bank=41 off=a9000 sctlr=36fbc316 cbar=00000000 cba2r=00000000
+UFSCB12 bank=40 off=a8000 sctlr=0ffdc102 cbar=00000000 cba2r=00000000
+UFSCB12 bank=39 off=a7000 sctlr=3bfb870e cbar=00000000 cba2r=00000000
+UFSCB12 bank=38 off=a6000 sctlr=3f87a70a cbar=00000000 cba2r=00000000
+UFSCB12 bank=37 off=a5000 sctlr=3fa9a51e cbar=00000000 cba2r=00000000
+UFSCB12 bank=36 off=a4000 sctlr=1ed5e106 cbar=00000000 cba2r=00000000
+UFSCB12 bank=35 off=a3000 sctlr=3d6e2706 cbar=00000000 cba2r=00000000
+UFSCB12 bank=34 off=a2000 sctlr=3d5ac31a cbar=00000000 cba2r=00000000
+UFSCB12 bank=33 off=a1000 sctlr=1d714718 cbar=00000000 cba2r=00000000
+UFSCB12 bank=32 off=a0000 sctlr=3df1671a cbar=00000000 cba2r=00000000
+UFSCB12 bank=31 off=9f000 sctlr=3bf5c708 cbar=00000000 cba2r=00000000
+UFSCB12 bank=30 off=9e000 sctlr=3ff96718 cbar=00000000 cba2r=00000000
+UFSCB12 bank=29 off=9d000 sctlr=1fcd671e cbar=00000000 cba2r=00000000
+UFSCB12 bank=28 off=9c000 sctlr=17b36316 cbar=00000000 cba2r=00000000
+UFSCB12 bank=27 off=9b000 sctlr=2ff9e10e cbar=00000000 cba2r=00000000
+UFSCB12 bank=26 off=9a000 sctlr=3f6f211e cbar=00000000 cba2r=00000000
+UFSCB12 bank=25 off=99000 sctlr=37ccc514 cbar=00000000 cba2r=00000000
+UFSCB12 bank=24 off=98000 sctlr=2edce110 cbar=00000000 cba2r=00000000
+UFSCB12 bank=23 off=97000 sctlr=377de700 cbar=00000000 cba2r=00000000
+UFSCB12 bank=22 off=96000 sctlr=3ffba114 cbar=00000000 cba2r=00000000
+UFSCB12 bank=21 off=95000 sctlr=1effc100 cbar=00000000 cba2r=00000000
+UFSCB12 bank=20 off=94000 sctlr=3db9c70e cbar=00000000 cba2r=00000000
+UFSCB12 bank=19 off=93000 sctlr=1bc9c504 cbar=00000000 cba2r=00000000
+UFSCB12 bank=18 off=92000 sctlr=1f6d6710 cbar=00000000 cba2r=00000000
+UFSCB12 bank=17 off=91000 sctlr=235dc504 cbar=00000000 cba2r=00000000
+UFSCB12 bank=16 off=90000 sctlr=3fc1e31e cbar=00000000 cba2r=00000000
+UFSCB12 bank=15 off=8f000 sctlr=1fe94300 cbar=00000000 cba2r=00000000
+UFSCB12 bank=14 off=8e000 sctlr=27b4e31a cbar=00000000 cba2r=00000000
+UFSCB12 bank=13 off=8d000 sctlr=1d6de31c cbar=00000000 cba2r=00000000
+UFSCB12 bank=12 off=8c000 sctlr=257fc31e cbar=00000000 cba2r=00000000
+UFSCB12 bank=11 off=8b000 sctlr=3fc1e708 cbar=00000000 cba2r=00000000
+UFSCB12 bank=10 off=8a000 sctlr=0d88811e cbar=00000000 cba2r=00000000
+UFSCB12 bank=9 off=89000 sctlr=2c1fc70e cbar=00000000 cba2r=00000000
+UFSCB12 bank=8 off=88000 sctlr=2799c316 cbar=00000000 cba2r=00000000
+UFSCB12 bank=7 off=87000 sctlr=0ed08114 cbar=00000000 cba2r=00000000
+UFSCB12 bank=6 off=86000 sctlr=37b3411e cbar=00000000 cba2r=00000000
+UFSCB12 bank=5 off=85000 sctlr=000000e0 cbar=000100ff cba2r=00000001
+UFSCB12 bank=4 off=84000 sctlr=000000e0 cbar=000100ff cba2r=00000001
+UFSCB12 bank=3 off=83000 sctlr=000000e0 cbar=0001f000 cba2r=00000001
+UFSCB12 bank=2 off=82000 sctlr=000000e0 cbar=000100ff cba2r=00000001
+UFSCB12 bank=1 off=81000 sctlr=000000e0 cbar=000100ff cba2r=00000001
+UFSCB12 end banks=70 pages=128
+
+QCOM USB LOSS overflow=0 contention=73 transport=0
+GTSGPU76 enter-window=0 pa=171000 offset=154
+GTSGPU76 enter-window=1 pa=3d90000 offset=9148
+GTSGPU76 enter-window=0 pa=171000 offset=154
+GTSGPU76 clocks error=0 step=8 ready=1 writes=26 lock-polls=2 hub-polls=2 gmu-polls=2
+GTSGPU76 sources vote-before=e0257f after=e1a57f pll-before=100 mode=e0000005 op=1 l=44440016 alpha=eaaa hub-before=0 after=505 gmu-before=0 after=303
+GTSGPU76 branches gmu-before=2001 after=2001 ahb=0 cxo=1 hub=1 demet=1 axi=300003 memnoc=3
+GTSGPU76 preflight observed=1 reset=1 hfi=0 rsc-busy=0 retention=0
+GTSGPU76 pll-config=20485699 expected=20485699
+GTSGPU76 enter-window=4 pa=3d6a000 offset=14000
+GTSGPU76 enter-window=6 pa=3d9e000 offset=e4
+GTSGPU76 enter-window=5 pa=3d50000 offset=404
+GTSGPU76 enter-window=4 pa=3d6a000 offset=14600
+GTSGPU76 gmu-state reset=1 retention=0 rsc-busy=0 hfi=0 firmware-started=0 acceleration=0
+GTSGMU72 context-step=1 bank=1 asid=1 slot=2 sid=5
+SMP46 live cpu=3 ipi=6 timer=1 ready=1
+SMP45 result cpu=3 status=0 step=7 fail=0 psci=0 wait_ms=9
+SMP45 start cpu=4 affinity=400
+GTSCPU160 cpu=4 stage=enter state=0 cluster=1
+GTSCPU160 cpu=4 stage=updown-lock
+GTSCPU160 cpu=4 stage=pset-lock cluster=1
+GTSCPU160 cpu=4 stage=threads
+GTSCPU160 cpu=4 stage=ipc
+GTSCPU160 cpu=4 stage=power-enabled
+GTSCPU160 cpu=4 stage=cpu-start
+cpu_start() cpu: 4
+SMP46 kernel-start cpu=4 stage=thread-ready cluster=1
+SMP46 kernel-start cpu=4 stage=coresight-done
+SMP46 kernel-start cpu=4 stage=cache-done
+SMP46 kernel-start cpu=4 stage=driver-call
+SMP46 psci-call cpu=4 affinity=400 entry=8c326e000 conduit=smc
+SMP46 psci-return cpu=4 rc=0
+SMP46 kernel-start cpu=4 stage=driver-return
+arm_cpu_init(): cpu 4 online
+SMP46 live cpu=4 ipi=1 timer=5 ready=1
+SMP45 result cpu=4 status=0 step=7 fail=0 psci=0 wait_ms=1
+SMP45 start cpu=5 affinity=500
+GTSCPU160 cpu=5 stage=enter state=0 cluster=1
+GTSCPU160 cpu=5 stage=updown-lock
+GTSCPU160 cpu=5 stage=pset-lock cluster=1
+GTSCPU160 cpu=5 stage=threads
+GTSCPU160 cpu=5 stage=ipc
+GTSCPU160 cpu=5 stage=power-enabled
+GTSCPU160 cpu=5 stage=cpu-start
+cpu_start() cpu: 5
+SMP46 kernel-start cpu=5 stage=thread-ready cluster=1
+SMP46 kernel-start cpu=5 stage=coresight-done
+SMP46 kernel-start cpu=5 stage=cache-done
+SMP46 kernel-start cpu=5 stage=driver-call
+SMP46 psci-call cpu=5 affinity=500 entry=8c326e000 conduit=smc
+SMP46 psci-return cpu=5 rc=0
+SMP46 kernel-start cpu=5 stage=driver-return
+arm_cpu_init(): cpu 5 online
+GTSGMU72 context-step=2 bank=1 asid=1 slot=2 sid=5
+GTSGMU72 context-step=3 bank=1 asid=1 slot=2 sid=5
+GTSGMU72 context-step=4 bank=1 asid=1 slot=2 sid=5
+GTSGMU72 context-step=5 bank=1 asid=1 slot=2 sid=5
+GTSGMU72 context-step=6 bank=1 asid=1 slot=2 sid=5
+GTSGMU72 context-step=7 bank=1 asid=1 slot=2 sid=5
+GTSGMU72 context-status=0 step=7 program-phase=5 writes=13 enabled=1 verified=1 route-phase=4 route-status=0 routes=1 spans=5 output-bits=36
+GTSGMU72 readback smr=80000005 s2cr=1 cbar=1f300 sctlr=167 ttbr0=10008d1db9000 mismatch=108 tcr=80803520 tcr2=38071 program-status=0 resources-retained=1
+GTSGMU72 payload-status=0 firmware-started=0 acceleration=0
+GTSGMU72 payload=0 physical=8d0d42000 bytes=ffc000 iova=4000
+GTSGMU72 payload=1 physical=8d1dbe000 bytes=4000 iova=60000000
+GTSGMU72 payload=2 physical=8d1dc2000 bytes=7000 iova=60400000
+GTSGMU72 payload=3 physical=8d1dc9000 bytes=4000 iova=60004000
+GTSGMU72 payload=4 physical=8d1dcd000 bytes=4000 iova=60008000
+GTSRES73 begin physical=81c60000 bytes=131072 read-only=1
+GTSRES73 header version=1 magic=c0330db stable=1 sha256=658f24a18c63f12c7b1caabde5829294b7b35e6fa0857d58723b5068877b718e
+GTSRES73 parser-status=0 expected-version=1 resources-retained=1
+GTSRES73 rail=gfx bytes=32 first=0 count=8 values=0/52/56/60/64/80/128/144
+GTSRES73 rail=gfx bytes=32 first=8 count=8 values=192/224/256/320/384/416/432/0
+GTSRES73 rail=mx bytes=32 first=0 count=8 values=0/16/64/128/192/256/320/384
+GTSRES73 rail=mx bytes=32 first=8 count=8 values=416/480/0/0/0/0/0/0
+GTSRES73 rail=cx bytes=32 first=0 count=8 values=0/16/64/128/192/256/320/384
+GTSRES73 rail=cx bytes=32 first=8 count=8 values=416/480/0/0/0/0/0/0
+GTSRES73 gmxc-present=0 cn0-address=50038
+GTSRES73 bcm=SH0 address=50004 bytes=8 status=0 unit=4200000 width=64 vcd=1
+GTSRES73 bcm=MC0 address=50000 bytes=8 status=0 unit=4200000 width=16 vcd=0
+GTSRES73 bcm=ACV address=50068 bytes=8 status=0 unit=1 width=0 vcd=12
+GTSRES73 inputs-valid=1 power-votes-issued=0 firmware-started=0 acceleration=0
+GTSGMU177 decode=0 verified=1 bytes=66844 bad-char=0 pair=0 source=0xfffffff007c30000 owned=0xfffffffb396a9000 sha=1a2a419c
+GTSSTART74 preflight-status=0 firmware-bytes=66844 blocks=15 source=SM-X910-XXS5CYG1 reset-release=0
+GTSSTART74 tables gpu=10 gmu=3 bandwidth=6 cnoc=1 ddr=3 acd=0 ifpc=0 expected-profile=43050a01
+GTSSTART74 gpu-level=0 hz=0 arc=0
+GTSSTART74 gpu-level=1 hz=220000000 arc=340201
+GTSSTART74 gpu-level=2 hz=295000000 arc=380202
+GTSSTART74 gpu-level=3 hz=348000000 arc=3c0203
+GTSSTART74 gpu-level=4 hz=401000000 arc=400204
+GTSSTART74 gpu-level=5 hz=475000000 arc=500305
+GTSSTART74 gpu-level=6 hz=550000000 arc=800306
+GTSSTART74 gpu-level=7 hz=615000000 arc=900407
+GTSSTART74 gpu-level=8 hz=680000000 arc=c00408
+GTSSTART74 gpu-level=9 hz=719000000 arc=e00509
+GTSSTART74 gmu-level=0 hz=0 arc=0
+GTSSTART74 gmu-level=1 hz=200000000 arc=400202
+GTSSTART74 gmu-level=2 hz=500000000 arc=800303
+GTSSTART74 encoded-stage=1 command=4 payload-words=58 sha-prefix=41dcbdcc published=0
+GTSSTART74 encoded-stage=2 command=3 payload-words=159 sha-prefix=aa8a21f1 published=0
+GTSSTART74 encoded-stage=6 command=14 payload-words=1 sha-prefix=df3f6198 published=0
+GTSSTART74 encoded-stage=7 command=10 payload-words=0 sha-prefix=e3b0c442 published=0
+GTSSTART74 prepared=1 power-votes-issued=0 firmware-started=0 acceleration=0 pending=rpmh-fault-handling-coherency
+GTSSHARED77 source=canonical-validated firmware-bytes=66844 blocks=15
+GTSSHARED77 views-status=0 required-policy=normal-nc verified-wc=1
+GTSGPU76 enter-window=5 pa=3d50000 offset=404
+GTSGPU76 enter-window=6 pa=3d9e000 offset=e4
+GTSGPU76 enter-window=4 pa=3d6a000 offset=24c14
+GTSGPU76 enter-window=2 pa=3da0000 offset=48
+GTSGPU76 shared-guard valid=1 reset=1 hfi=0 rsc=0 retention=0 ao=0 cm3=0 gfsr=0 smr=80000005 s2cr=1
+GTSSHARED77 context-fsr raw=400 format=2 faults=0 mask=c00001fe
+GTSSHARED77 phase=10
+GTSSHARED77 phase=11
+GTSSHARED77 phase=12
+GTSSHARED77 phase=13
+GTSSHARED77 phase=14
+GTSGPU76 enter-window=4 pa=3d6a000 offset=14000
+GTSGPU76 enter-window=5 pa=3d50000 offset=404
+GTSGPU76 enter-window=6 pa=3d9e000 offset=e4
+GTSGPU76 enter-window=4 pa=3d6a000 offset=24c14
+GTSGPU76 enter-window=2 pa=3da0000 offset=48
+GTSGPU76 shared-guard valid=1 reset=1 hfi=0 rsc=0 retention=0 ao=0 cm3=0 gfsr=0 smr=80000005 s2cr=1
+GTSSHARED77 context-fsr raw=400 format=2 faults=0 mask=c00001fe
+GTSSHARED77 phase=20
+UFST10 plan slot=6 bank=5 reuse=0 cb=85000 cbar=000100ff cba2r=00000001 sctlr=000000e0 fsr=00000400
+UFSCB13 preserve=1 bank=5 sid=60
+UFST10 smmu-after slot=6 bank=5 smr=80000060 s2cr=00000005 cbar=000100ff sctlr=000000e0 fsr=00000400 gf=00000000
+UFST10 before-start hce=00000001 hcs=0000010f list=00000000:c70f4000 rsr=00000000 db=00000000 task=00000000:c70f5000 trs=00000000 tdb=00000000 is=00000000
+UFSCOMP14 utrdI=1 aggregation=00000000 ie=00000000
+UFSQUE18 owned-task=8cf422400 trs=00000001 tdb=00000000
+UFST10 after-start-before-nop hce=00000001 hcs=0000010f list=00000008:cf422000 rsr=00000001 db=00000000 task=00000008:cf422400 trs=00000001 tdb=00000000 is=00000000
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=2 elapsed_us=16 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=3 elapsed_us=21 end=0
+UFSDEV27 power-before=33
+UFSRAIL28 ok=0 version=70000001 features=80040300 apid=4294967295 map=00000000 status=00000000 valid=00
+UFSRAIL28 candidate=SID1_PID50 type=00 subtype=00 sts=00 v40=00 v41=00 mode=00 enable=00
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=3 elapsed_us=24 end=0
+UFSINIT28 status=00000000 flag=00000000
+UFSPWR29 db=00000001 magic=0c0330db addr=00042700 rsc=00030000 cfg=800c8104 slot=1 phase=5 vote=2 irq=00000000 cmd=00010101 ok=1
+UFSPWR30 guard=0 enabled=00000001 control=00000000
+UFSPWR31 index=2 tcs_status=00000001
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=147 elapsed_us=1217 end=0
+UFSDEV27 attempt=0 status=00000000 scsi=0000 sense=000000
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=3 elapsed_us=20 end=0
+UFSDEV27 power-after=11
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=3 elapsed_us=21 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=19 elapsed_us=153 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=11 elapsed_us=86 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=19 elapsed_us=153 end=0
+UFSROOT32 manifest=0 windows=2 objects=3 policies=2 first=375600 last=3b63ff6
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=31 elapsed_us=266 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=21 elapsed_us=169 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=22 elapsed_us=181 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=23 elapsed_us=186 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=13 elapsed_us=103 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=11 elapsed_us=87 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=12 elapsed_us=96 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=10 elapsed_us=78 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=10 elapsed_us=78 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=10 elapsed_us=78 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=9 elapsed_us=74 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=10 elapsed_us=78 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=9 elapsed_us=71 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=9 elapsed_us=70 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=10 elapsed_us=78 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=10 elapsed_us=78 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=9 elapsed_us=70 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=10 elapsed_us=78 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=9 elapsed_us=70 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=10 elapsed_us=78 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=9 elapsed_us=76 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=10 elapsed_us=78 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=10 elapsed_us=78 end=0
+SMP46 live cpu=5 ipi=7 timer=2 ready=1
+SMP45 result cpu=5 status=0 step=7 fail=0 psci=0 wait_ms=230
+SMP45 start cpu=6 affinity=600
+GTSCPU160 cpu=6 stage=enter state=0 cluster=1
+GTSCPU160 cpu=6 stage=updown-lock
+GTSCPU160 cpu=6 stage=pset-lock cluster=1
+GTSCPU160 cpu=6 stage=threads
+GTSCPU160 cpu=6 stage=ipc
+GTSCPU160 cpu=6 stage=power-enabled
+GTSCPU160 cpu=6 stage=cpu-start
+cpu_start() cpu: 6
+SMP46 kernel-start cpu=6 stage=thread-ready cluster=1
+SMP46 kernel-start cpu=6 stage=coresight-done
+SMP46 kernel-start cpu=6 stage=cache-done
+SMP46 kernel-start cpu=6 stage=driver-call
+SMP46 psci-call cpu=6 affinity=600 entry=8c326e000 conduit=smc
+SMP46 psci-return cpu=6 rc=0
+SMP46 kernel-start cpu=6 stage=driver-return
+arm_cpu_init(): cpu 6 online
+SMP46 live cpu=6 ipi=1 timer=1 ready=1
+SMP45 result cpu=6 status=0 step=7 fail=0 psci=0 wait_ms=1
+SMP45 start cpu=7 affinity=700
+GTSCPU160 cpu=7 stage=enter state=0 cluster=1
+GTSCPU160 cpu=7 stage=updown-lock
+GTSCPU160 cpu=7 stage=pset-lock cluster=1
+GTSCPU160 cpu=7 stage=threads
+GTSCPU160 cpu=7 stage=ipc
+GTSCPU160 cpu=7 stage=power-enabled
+GTSCPU160 cpu=7 stage=cpu-start
+cpu_start() cpu: 7
+SMP46 kernel-start cpu=7 stage=thread-ready cluster=1
+SMP46 kernel-start cpu=7 stage=coresight-done
+SMP46 kernel-start cpu=7 stage=cache-done
+SMP46 kernel-start cpu=7 stage=driver-call
+SMP46 psci-call cpu=7 affinity=700 entry=8c326e000 conduit=smc
+SMP46 psci-return cpu=7 rc=0
+SMP46 kernel-start cpu=7 stage=driver-return
+arm_cpu_init(): cpu 7 online
+NativeUfs: published SystemOS
+dev_init:303: disk2 device accelerated crypto: 0 (compiled @ Jul 11 2025 17:34:16)
+dev_init:306: disk2 device_handle block size 4096 block count 806400 features 0 internal 
+nx_mount:1275: disk2 initializing cache w/hash_size 4096 and cache size 10064
+nx_mount:1617: disk2 checkpoint search: largest xid 14, best xid 14 @ 9
+nx_mount:1644: disk2 stable checkpoint indices: desc 8 data 16
+NativeUfs: SystemOS volume 8846FE78-2910-4297-AF97-D59BB6F8FC16 ready
+NativeUfs: published OS
+SMP46 live cpu=7 ipi=5 timer=1 ready=1
+SMP45 result cpu=7 status=0 step=7 fail=0 psci=0 wait_ms=151
+SMP45 complete all=1 secondary_running=7 expected=7
+dev_init:303: disk4s1 device accelerated crypto: 0 (compiled @ Jul 11 2025 17:34:16)
+dev_init:306: disk4s1 device_handle block size 4096 block count 1483776 features 0 internal 
+nx_mount:1275: disk4s1 initializing cache w/hash_size 4096 and cache size 10064
+nx_mount:1617: disk4s1 checkpoint search: largest xid 418, best xid 418 @ 3
+nx_mount:1644: disk4s1 stable checkpoint indices: desc 2 data 4
+Got boot device = IOService:/NativeUfs/NativeUfsBlock/IOBlockStorageDriver/Native OS Media/IOGUIDPartitionScheme/Untitled 1@1/AppleAPFSContainerScheme/AppleAPFSMedia/AppleAPFSContainer/DawnUpdate21H461.J120J121J207J208OS@1
+BSD root: disk5s1, major 1, minor 9
+spec_open : si_devbsdunit initialized to (4), throttle_mask is (0x30), isssd is (0)
+disk5s1: device is not readable.
+mockfs_mountroot failed: 13
+apfs_vfsop_mountroot:2965: apfs: mountroot called!
+spec_open : si_devbsdunit initialized to (4), throttle_mask is (0x30), isssd is (0)
+dev_init:303: disk5 device accelerated crypto: 0 (compiled @ Jul 11 2025 17:34:16)
+dev_init:306: disk5 device_handle block size 4096 block count 1483776 features 0 internal 
+nx_mount:1275: disk5 initializing cache w/hash_size 4096 and cache size 10064
+nx_mount:1617: disk5 checkpoint search: largest xid 418, best xid 418 @ 3
+nx_mount:1644: disk5 stable checkpoint indices: desc 2 data 4
+apfs_vfsop_mount:2675: disk5 Promoter has been locked 
+fs_lookup_root_snapshot_name:373: disk5s1 failed to get root-snapshot-name from DT
+apfs_find_named_root_snapshot_xid:2035: disk5s1 failed to retrieve default root snapshot xid: No such file or directory (2)
+apfs_find_named_root_snapshot_xid:2073: disk5s1 The global payload bytes pointer is NULL
+apfs_vfsop_mount:2714: disk5s1 failed to find named root snapshot: Need authenticator (81)
+apfs_log_op_with_proc:3091: disk5s1 mounting volume DawnUpdate21H461.J120J121J207J208OS, requested by: kernel_task (pid 0); parent: kernel_task (pid 0)
+handle_mount:817: disk5s1 vol-uuid: 04769D26-2CA0-4825-B443-E2E5F88300F2 block size: 4096 block count: 1483776 (unencrypted; flags: 0x1; features: 8.0.12)
+handle_mount:830: disk5s1 setting dev block size to 4096 from 512
+apfs_log_op_with_proc:3091: disk5s1 mount-complete volume DawnUpdate21H461.J120J121J207J208OS, requested by: kernel_task (pid 0); parent: kernel_task (pid 0)
+is_root_hash_authentication_required_ios:472: disk5s1 Release kext, booting xid: 0
+is_root_hash_authentication_required:555: disk5s1 Root Volume, root hash authentication is required
+UFSROOT37 device=1000009 matches=1 depth=9 signed=1
+OWNERROOT37 apple=80 owner=1 readonly=1 mounted=1000009 selected=1000009
+vm_No POST boot-argfree_delayed_pages: initial set.
+ized 0 free pNativeUfs: OS voages
+lume 04769D26-2CA0-4825-B443-E2E5F88300F2 ready
+VM Swap Subsystem is ON
+vm_swap_create_file failed @ 24 secs
+Failed to open swap file 30
+vm_swap_create_file failed @ 24 secs
+UFSROOT37 device=1000009 matches=1 depth=9 signed=1
+UFSROOT37 device=1000005 matches=1 depth=7 signed=1
+spec_open : si_devbsdunit initialized to (2), throttle_mask is (0xc), isssd is (0)
+spec_open : si_devbsdunit initialized to (2), throttle_mask is (0xc), isssd is (0)
+dev_init:303: disk3 device accelerated crypto: 0 (compiled @ Jul 11 2025 17:34:16)
+dev_init:306: disk3 device_handle block size 4096 block count 806400 features 0 internal 
+nx_mount:1275: disk3 initializing cache w/hash_size 4096 and cache size 10064
+nx_mount:1617: disk3 checkpoint search: largest xid 14, best xid 14 @ 9
+nx_mount:1644: disk3 stable checkpoint indices: desc 8 data 16
+apfs_log_op_with_proc:3091: disk3s1 mounting volume DawnUpdate21H461.J120J121J207J208SystemCryptex, requested by: init (pid 1); parent: kernel_task (pid 0)
+handle_mount:817: disk3s1 vol-uuid: 8846FE78-2910-4297-AF97-D59BB6F8FC16 block size: 4096 block count: 806400 (unencrypted; flags: 0x1; features: 28.0.2)
+handle_mount:830: disk3s1 setting dev block size to 4096 from 512
+apfs_log_op_with_proc:3091: disk3s1 mount-complete volume DawnUpdate21H461.J120J121J207J208SystemCryptex, requested by: init (pid 1); parent: kernel_task (pid 0)
+UFSROOT37 device=1000005 matches=1 depth=7 signed=1
+UFSROOT37 device=1000009 matches=1 depth=9 signed=1
+GTSSHARED77 phase=21
+GTSSHARED77 phase=22
+GTSSHARED77 phase=23
+GTSSHARED77 phase=24
+GTSGPU76 enter-window=4 pa=3d6a000 offset=14000
+GTSGPU76 enter-window=5 pa=3d50000 offset=404
+GTSGPU76 enter-window=6 pa=3d9e000 offset=e4
+GTSGPU76 enter-window=4 pa=3d6a000 offset=24c14
+GTSGPU76 enter-window=2 pa=3da0000 offset=48
+GTSGPU76 shared-guard valid=1 reset=1 hfi=0 rsc=0 retention=0 ao=0 cm3=0 gfsr=0 smr=80000005 s2cr=1
+GTSSHARED77 context-fsr raw=400 format=2 faults=0 mask=c00001fe
+GTSSHARED77 status=0 phase=3 memory-changed=1 copied=66064 checked=16838656 verified=1 cache-status=0 coherent-ready=1 reset-release=0 firmware-started=0 acceleration=0
+GTSGPU76 enter-window=4 pa=3d6a000 offset=14000
+GTSGPU76 enter-window=5 pa=3d50000 offset=404
+GTSGPU76 enter-window=6 pa=3d9e000 offset=e4
+GTSGPU76 enter-window=4 pa=3d6a000 offset=24c14
+GTSGPU76 enter-window=2 pa=3da0000 offset=48
+GTSGPU76 shared-guard valid=1 reset=1 hfi=0 rsc=0 retention=0 ao=0 cm3=0 gfsr=0 smr=80000005 s2cr=1
+GTSSHARED77 context-fsr raw=400 format=2 faults=0 mask=c00001fe
+GTSGPU76 enter-window=4 pa=3d6a000 offset=14000
+GTSGPU76 enter-window=5 pa=3d50000 offset=404
+GTSGPU76 enter-window=6 pa=3d9e000 offset=e4
+GTSGPU76 enter-window=4 pa=3d6a000 offset=24c14
+GTSGPU76 enter-window=2 pa=3da0000 offset=48
+GTSGPU76 shared-guard valid=1 reset=1 hfi=0 rsc=0 retention=0 ao=0 cm3=0 gfsr=0 smr=80000005 s2cr=1
+GTSSHARED77 context-fsr raw=400 format=2 faults=0 mask=c00001fe
+GTSGPU76 enter-window=4 pa=3d6a000 offset=14000
+GTSGPU76 enter-window=5 pa=3d50000 offset=404
+GTSGPU76 enter-window=6 pa=3d9e000 offset=e4
+GTSGPU76 enter-window=4 pa=3d6a000 offset=24c14
+GTSGPU76 enter-window=2 pa=3da0000 offset=48
+GTSGPU76 shared-guard valid=1 reset=1 hfi=0 rsc=0 retention=0 ao=0 cm3=0 gfsr=0 smr=80000005 s2cr=1
+GTSSHARED77 context-fsr raw=400 format=2 faults=0 mask=c00001fe
+GTSHFI78 status=0 phase=4 changed=1 verified=1 cache=0 queues=3 bytes=16384 iova=60008000 mismatch-word=0 observed=0 expected=0 notified=0 commands=0 reset-release=0 firmware-started=0 acceleration=0
+GTSRPMH79 pass=0 status=0 drv=2 physical=17a20000 id=30000 version=3.0 config=800c8104 solver=4010100 max-tcs=8 ncpt=16 irq-enable=1 irq-status=0 writes=0
+GTSRPMH79 pass=1 status=0 drv=2 physical=17a20000 id=30000 version=3.0 config=800c8104 solver=4010100 max-tcs=8 ncpt=16 irq-enable=1 irq-status=0 writes=0
+GTSRPMH79 tcs=0 type=active control=0 status=1 enable=0 wait=0
+GTSRPMH79 tcs=1 type=active control=0 status=1 enable=0 wait=0
+GTSRPMH79 tcs=2 type=active control=0 status=1 enable=0 wait=0
+GTSRPMH79 tcs=3 type=sleep control=0 status=1 enable=0 wait=0
+GTSRPMH79 tcs=4 type=sleep control=0 status=1 enable=0 wait=0
+GTSRPMH79 tcs=5 type=wake control=0 status=1 enable=0 wait=0
+GTSRPMH79 tcs=6 type=wake control=0 status=1 enable=0 wait=0
+GTSRPMH79 inspected=1 changed-words=0 snapshot-sha-prefix=1523b19b power-votes-issued=0 ownership-qualified=0 firmware-started=0 acceleration=0
+GTSVOTE80 status=0 phase=4 writes=12 mutated=1 restored=1 verified=1 ownership-lost=0 tcs=2 mx=30010/2 cx=30000/2 triggered=0 power-votes-issued=0 firmware-started=0 acceleration=0
+GTSPOWER82 begin stock-levels=384/384 mx=30010/7 cx=30000/7 tcs=2 irq2=masked completion=fresh-command-status firmware-started=0
+GTSPOWER82 status=0 phase=5 writes=20 triggered=1 completed=1 cleaned=1 poisoned=0 polls=2 irq=0 cmd=10101/10101 response=0/0 elapsed-us=190 firmware-started=0 acceleration=0
+GTSBW83 begin tcs=1 levels=2 commands=4 cn0=50038/60000001 sh0=50004/65a61698 mc0=50000/65a61698 acv=50068/60000000
+GTSBW83 status=0 phase=5 triggered=1 completed=1 cleaned=1 poisoned=0 polls=2 cmd=10101/10101/10101/10101 elapsed-us=236
+GTSCOLD83 begin source=Samsung-original windows=5 native4k=1 cpu-wc=1 acd=0 ifpc=0 irq-delivery=masked attempt=1
+UFSROOT37 device=1000009 matches=1 depth=9 signed=1
+GTSCOLD83 cm3-reset-write=1
+GTSCOLD83 cm3-reset-write=0
+GTSCOLD83 status=0 phase=7 hash=1 fw-init=100 hfi=1 ready=1/1 reset-verified=0 retained=1 poisoned=0 ao=0 cm3=1 writes=176 reads=257
+GTSCOLD83 protocol=0 stage=8 commands=4 ack-mask=c6 fw-error=0 transport=0 health=0 elapsed-us=1490 acceleration=0
+GTSOPP163 requested-hz=475000000 perf=5 bandwidth=2
+GTSGX84 status=0 phase=6 transport=0 fw-error=0 published=1 oob=1 ack=1 gx-ready=1 gx=3/0 info=1/80000001 polls=3 poisoned=0 reset-verified=0 rbbm=1 gbif=8 acceleration=0
+GTSFW87 decode-status=0 phase=3 bytes=76724 verified=1
+GTSFW87 digest-part=0 actual=96fee336 expected=96fee336
+GTSFW87 digest-part=1 actual=424b1391 expected=424b1391
+GTSFW87 digest-part=2 actual=00fc60b5 expected=00fc60b5
+GTSFW87 digest-part=3 actual=b45a9073 expected=b45a9073
+GTSFW87 digest-part=4 actual=60e4b393 expected=60e4b393
+GTSFW87 digest-part=5 actual=6d7e1d00 expected=6d7e1d00
+GTSFW87 digest-part=6 actual=406b9bd8 expected=406b9bd8
+GTSFW87 digest-part=7 actual=0ca48473 expected=0ca48473
+GTSFW87 source-va=fffffff007c51000 chars=153448 bad-character=0 observed-pair=0 section=DATA/gts_sqe87
+GTSGPU87 begin source=Samsung-original sqe-bytes=76724 native4k=1 cpu-wc=1 no-CP=1
+GTSGPU87 context-step=1 bank=0 asid=2 slots=0/1 sids=0/1
+-step=2 bank=0 asid=2 slots=0/1 sids=0/1
+GTSGPU87 context-step=3 bank=0 asid=2 slots=0/1 sids=0/1
+
+QCOM USB LOSS overflow=0 contention=89 transport=0
+GTSGPU87 context-step=4 bank=0 asid=2 slots=0/1 sids=0/1
+GTSGPU87 context-step=5 bank=0 asid=2 slots=0/1 sids=0/1
+GTSGPU87 context-step=6 bank=0 asid=2 slots=0/1 sids=0/1
+GTSGPU87 context-step=7 bank=0 asid=2 slots=0/1 sids=0/1
+GTSGPU87 context-status=0 step=7 program=0 writes=13 enabled=1 readback=1 route=0 routes=2 spans=11 oas=36 ias=48 gmu-unchanged=1
+GTSGPU87 buffer=0 pa=8d6651000 bytes=13000 iova=100000
+GTSGPU87 buffer=1 pa=8d6664000 bytes=8000 iova=200000
+GTSGPU87 buffer=2 pa=8d1e19000 bytes=1000 iova=300000
+GTSGPU87 buffer=3 pa=8d1e1a000 bytes=1000 iova=301000
+GTSGPU87 buffer=4 pa=8d1e1b000 bytes=1000 iova=302000
+GTSGPU87 buffer=5 pa=8d666c000 bytes=418000 iova=10000000
+GTSGPU87 buffer=6 pa=8d6a84000 bytes=418000 iova=10418000
+GTSGPU87 buffer=7 pa=8d1e4e000 bytes=1000 iova=20000000
+GTSGPU87 buffer=8 pa=8d1e4f000 bytes=1000 iova=20001000
+GTSGPU87 buffer=9 pa=8d6e9c000 bytes=8000 iova=30000000
+GTSGPU87 buffer=10 pa=8d1e50000 bytes=1000 iova=30008000
+GTSGPU87 sqe-status=0 phase=4 hash=1 copied=76720 checked=77824 verified=1 gmu-unchanged=1 retained=1 cp-started=0 acceleration=0
+GTSFW87 after-context digest-part=0 actual=96fee336
+GTSFW87 after-context digest-part=1 actual=424b1391
+GTSFW87 after-context digest-part=2 actual=00fc60b5
+GTSFW87 after-context digest-part=3 actual=b45a9073
+GTSFW87 after-context digest-part=4 actual=60e4b393
+GTSFW87 after-context digest-part=5 actual=6d7e1d00
+GTSFW87 after-context digest-part=6 actual=406b9bd8
+GTSFW87 after-context digest-part=7 actual=0ca48473
+GTSINIT92 begin ops=130 source=pinned-A740 HWCG=off-bringup busy-mask=measured-2f7fff GMEM-last-page=12ff000 clock-table-commit-before-readback=1 IRQ=masked SQE-start=0 CP-start=0
+UFSROOT37 device=1000005 matches=1 depth=7 signed=1
+OWNERCACHE39 stage=6 status=0 authorized=1 readonly=1 selected=1000005 mounted=1000005 root=1 flags=8
+OWNERUNION47 native=1 mount_flags=14809021 original_root=fffffff566440970 current_root=fffffff566429970
+OWNERFILE47 path=/usr/lib/libobjc-trampolines.dylib lookup=0 device=1000005 systemos=1000005
+OWNERFILE47 path=/System/Library/PrivateFrameworks/PlugInKitDaemon.framework/PlugInKitDaemon lookup=0 device=1000005 systemos=1000005
+OWNERFILE47 path=/sbin/launchd lookup=0 device=1000009 systemos=1000005
+spec_open : si_devbsdunit initialized to (0), throttle_mask is (0x3), isssd is (0)
+spec_open : si_devbsdunit initialized to (0), throttle_mask is (0x3), isssd is (0)
+dev_init:303: disk1 device accelerated crypto: 0 (compiled @ Jul 11 2025 17:34:16)
+dev_init:306: disk1 device_handle block size 4096 block count 786432 features 0 internal 
+nx_mount:1275: disk1 initializing cache w/hash_size 4096 and cache size 10064
+nx_mount:1617: disk1 checkpoint GTSBAT167 valid=1 percent=30 mv=3744 ma=-672 external=1 charging=1 full=0
+search: largest xid 1636, best xid 1636 @ 23
+nx_mount:1619: disk1 reloading after unclean unmount, checkpoint xid 1636, superblock xid 1203
+nx_mount:1644: disk1 stable checkpoint indices: desc 22 data 533
+spaceman_metazone_init:111: disk1 no metazone for device 0, of size 3221225472 bytes, block_size 4096
+apfs_log_op_with_proc:3091: disk1s1 mounting volume OwnerData, requested by: init (pid 1); parent: kernel_task (pid 0)
+spaceman_scan_free_blocks:3878: disk1 scan took 0.001697 s (no trims)
+spaceman_fxc_print_stats:473: disk1 dev 0 smfree 578076/786432 table 130/130 blocks 569544 17:4381:558149 98.52% range 61764:724668 92.14% scans 1
+spaceman_fxc_print_stats:492: disk1 dev 0 scan_stats[2]: foundmax 558149 extents 2737 blocks 8532 long 17 avg 3 1.47% range 107:224157 28.50%
+handle_mount:817: disk1s1 vol-uuid: BD53A15B-2578-457C-96A0-CB299BE94D25 block size: 4096 block count: 786432 (unencrypted; flags: 0x1; features: 1.0.2)
+handle_mount:830: disk1s1 setting dev block size to 4096 from 512
+GTSINIT92 status=0 phase=4 writes=130 verified=130 index=129 offset=20c4 expected=0 observed=0 acceleration=0
+GTSRING93 begin source=official-NativeAdrenoRing UBWC=SM8550 ring-bytes=32768 IFPC=off CP-start=0
+apfs_log_op_with_proc:3091: disk1s1 mount-complete volume OwnerData, requested by: init (pid 1); parent: kernel_task (pid 0)
+GTSRING93 status=0 phase=5 native=0 pwrup-bytes=144 pairs=16 regs=22 zero-words=9216 writes=19 reads=59 submissions=0 CP-start=0 acceleration=0
+GTSRING93 last-reg=38 last-value=0
+GTSCP94 begin original-Samsung-SQE=1 CP_ME_INIT=1 scratch-iova=302000 pattern=5e9a740 poll-only=1 ZAP=0
+GTSFRESH169 bootstrap=1 files=16 bytes=14598792
+GTSCP94 status=0 phase=9 native=0 init-fence=1/1 write-fence=2/2 scratch=5e9a740 polls=2 SQE-started=1 elapsed-us=17585 submissions=2 last-reg=831 value=0 rendering=0
+GTSCOPY95 begin rounds=2 dwords=480 bytes=1920 source=302040 destination=302800 NC=1 guarded=1 ZAP=0
+GTSCOPY95 status=0 phase=4 rounds=2 words=960 guards=128 fence=4/4 native=0 polls=2 mismatch-word=ffffffff observed=0 elapsed-us=3903 submissions=4 rendering=0
+GTSCOPY96 begin rounds=2 dwords=3072 bytes=12288 source=30000040 destination=30004000 NC=1 guarded=1 ZAP=0
+GTSCOPY96 status=0 phase=4 rounds=2 words=6144 guards=4096 fence=6/6 native=0 polls=2 mismatch-word=ffffffff observed=0 elapsed-us=6430 submissions=6 rendering=0
+GTSIB97 begin rounds=2 ib-words=11 ib-iova=30008040/30008140 bytes=12288 source=30000040 destination=30004000 NC=1 guarded=1 ZAP=0
+GTSIB97 status=0 phase=4 rounds=2 words=6144 guards=4094 command-words=2048 marker=97ad7402 fence=8/8 native=0 polls=2 mismatch-word=ffffffff observed=0 elapsed-us=7671 submissions=8 rendering=0
+GTSJOB101 owner=board-context87 begin backend=NativeAdrenoSubmit mapped-objects=11 command-handle=11 data-handle=10 framed=BR-only concurrent-binning=off sync=1 userspace=0 ZAP=0
+GTSJOB101 status=0 phase=4 rounds=2 words=6144 guards=4094 command-words=2048 marker=98ad7402 fence=10/10 native=0 polls=2 driver=2/2 refs=2/2 outstanding=0 data-held=0 mismatch-word=ffffffff observed=0 elapsed-us=7976 submissions=10 rendering=0
+GTSABI102 begin core=NativeAdrenoUserClient ABI=2 kernel-test=1 userspace=0 allocate-map-cpuview-free=1 bytes=4096 iova=100000000 GPU-work=0
+GTSABI102 status=0 phase=5 native=0 method=4 handle=1 token=1 iova=100000000 cpu-words=1024 objects=11 client-live=0 submissions=10 retained-on-error=1 rendering=0
+GTSWIRE103 begin official-client-ABI=2 fresh-BOs=2 iova=100000000/100001000 context-reset=1 bounded=1 userspace=0 rendering=0
+GTSWIRE103 status=0 phase=5 native=0 method=4 rounds=2 fence=12/12 checked-words=2048 polls=2 objects=11 client-live=0 driver-outstanding=0 submissions=12 retained-on-error=1 rendering=0
+GTSGPUCLOCK106 status=0 phase=3 native=0 samples=4 CP=14607ab/1473e22 GMU=1462bcb/1476257 cpu-us=5235 source=CP MMIO-writes=0 graphics=0
+GTSPUBLISH104 begin official=NativeAdrenoPublish owner=board-context87 cpu-table-switch=1 Metal=0 graphics=0
+GTSGPUCLOCK106 ABI-status=0 info-status=0 device-status=0 ticks=147b009/1482ac6 faults=0 suspends=0 valid=1
+GTSPUBLISH104 status=0 registered=1 table-mode=1 fences=12/12 client-open=0 query=0 close=0 ABI=2 bits=48/36 clients=1/1 healthy=1 userspace-enabled=0 Metal=0 graphics=0
+GTSPROCESS105 begin original-process-VM=1 cycles=2 CPU-table-switch=1 CP-table-switch=0 userspace-enabled=0 graphics=0
+GTSPROCESS105 cycle=0 status=0 step=4 live=0 before=20008d1e31000 after=20008d1e31000 create=0 probe=0 submit=0 wait=0 read=0 fence=13
+GTSPROCESS105 cycle=1 status=0 step=4 live=0 before=20008d1e31000 after=20008d1e31000 create=0 probe=0 submit=0 wait=0 read=0 fence=14
+GTSPROCESS105 status=0 completed=2 live-vms=0 created=2 destroyed=2 cpu-switches=4 fence=14/14 objects=11 driver-outstanding=0 userspace-enabled=0 Metal=0 graphics=0
+GTSRENDER112 begin producer=actual-Turnip-Mesa A740-chip=43050a01 tasks=2D-fill,compute-1024,triangle-64x64 source-IBs=thread-bit27-only no-concurrent-binning=1 GPU-readback=CP-MEMCPY16 cache-clean-invalidate-blit=1 WFI-WFM-before-CP-copy=1 Samsung-zap-PAS13=1 userspace-enabled=0
+GTSZAP110 begin-phase=4 PAS=13 reserved=9b09a000/2000 metadata-pa=8d64bb000
+GTSZAP110 begin-phase=6 PAS=13 reserved=9b09a000/2000 metadata-pa=8d64bb000
+GTSZAP110 begin-phase=8 PAS=13 reserved=9b09a000/2000 metadata-pa=8d64bb000
+GTSZAP110 status=0 phase=10 a0=0 a1=0 meta=4044 load-region=4096 Samsung-signature=required no-direct-TRUST-write=1 secure-packet-in-first-RB=1
+GTSRENDER112 status=0 phase=6 native=0 method=4 completed=3 fence=17/17 checked=6144 triangle=512 other=0 polls=3 client-live=0 retained-on-error=1 Metal=0 graphics=0
+GTSRENDER112 result-code=0 attempted=3 failed-mask=0 visibility-mask=0 probe-mask=0
+GTSRENDER112 case=0 errors=0 first=0 expected=0 observed=0 cpu=c0ffee42/c0ffee42/c0ffee42/c0ffee42 gpu-readback=c0ffee42/c0ffee42/c0ffee42/c0ffee42
+GTSRENDER112 case=1 errors=0 first=0 expected=0 observed=0 cpu=1000/1003/1006/1009 gpu-readback=1000/1003/1006/1009
+GTSRENDER112 case=2 errors=0 first=0 expected=0 observed=0 cpu=ffff0000/ffff0000/ffff0000/ffff0000 gpu-readback=ffff0000/ffff0000/ffff0000/ffff0000
+GTSPROCR112 begin cycle=0 actual-child-VM=1 shared-IOVA=100000000 scope=400000000 userspace-enabled=0
+GTSPROCR112 cycle=0 status=0 gate-phase=10 code=0 work-code=0 render-phase=6 completed=3 fence=20/20 checked=6144 triangle=512 other=0 failed-mask=0 visibility-mask=0 probe-mask=0 client-live=0 live-vms=0/0 asid=16
+GTSPROCR112 tables cycle=0 kernel=20008d1e31000 child=100008dc7c2000 observed=100008dc7c2000 restored=20008d1e31000 create=0 forget=0 destroy=0 read=0
+GTSPROCR112 case cycle=0 index=0 errors=0 cpu=c0ffee42/c0ffee42/c0ffee42/c0ffee42 gpu=c0ffee42/c0ffee42/c0ffee42/c0ffee42
+GTSPROCR112 case cycle=0 index=1 errors=0 cpu=1000/1003/1006/1009 gpu=1000/1003/1006/1009
+GTSPROCR112 case cycle=0 index=2 errors=0 cpu=ffff0000/ffff0000/ffff0000/ffff0000 gpu=ffff0000/ffff0000/ffff0000/ffff0000
+GTSPROCR112 begin cycle=1 actual-child-VM=1 shared-IOVA=100000000 scope=500000000 userspace-enabled=0
+GTSDESKTOP144 extensions=5/0 files=16
+GTSWALL158 stage=5 status=0
+GTSAUDIO170 mount=5/0 files=16
+GTSEXEC122 files=16 written=0 same=16 failed=0 error=0 programs=5/0 cache=5/0 readonly-union=1 original-DumpPanic=visible signature-check=required
+GTSMGCACHE159 index=0 scale=2 rename=17 excl=1
+GTSPROCR112 cycle=1 status=0 gate-phase=10 code=0 work-code=0 render-phase=6 completed=3 fence=23/23 checked=6144 triangle=512 other=0 failed-mask=0 visibility-mask=0 probe-mask=0 client-live=0 live-vms=0/0 asid=16
+GTSPROCR112 tables cycle=1 kernel=20008d1e31000 child=100008dc7e3000 observed=100008dc7e3000 restored=20008d1e31000 create=0 forget=0 destroy=0 read=0
+GTSPROCR112 case cycle=1 index=0 errors=0 cpu=c0ffee42/c0ffee42/c0ffee42/c0ffee42 gpu=c0ffee42/c0ffee42/c0ffee42/c0ffee42
+GTSPROCR112 case cycle=1 index=1 errors=0 cpu=1000/1003/1006/1009 gpu=1000/1003/1006/1009
+GTSPROCR112 case cycle=1 index=2 errors=0 cpu=ffff0000/ffff0000/ffff0000/ffff0000 gpu=ffff0000/ffff0000/ffff0000/ffff0000
+GTSPROCR112 status=0 cycles=2 checked=12288 target-fence=23 child-BOs-freed-on-success=1 kernel-restored-on-success=1 userspace-enabled=0 Metal=0 graphics=0
+GTSUSER113 ready=1 prerequisite=v112-real-child-render-PASS user-process=gtsgpuprobe113 Metal=0
+GTSDESKTOP144 published IOAcceleratorES=1 plugin=NativeAdrenoMetal client=backboardd tests=disabled
+GTSDCVS164 active=1 period-ms=16 level=5 floor=3 top=8
+GTSMGCACHE51 index=1 lookup=2
+GTSSETUP66 preference=purplebuddy status=0 original-backup=preserved
+GTSSETUP66 preference=minibuddy status=0 original-backup=preserved
+GTSSETUP66 policy-status=0 before-launchd=1
+OWNERDATA40 stage=4 status=0 readonly=0 device=1000002 bytes=c0000000 persist=2 header=0 first=3a63fde
+GTSSTART145 boot-gate begin before-launchd=1 limit-ms=60000
+GTSSTART145 boot-gate outcome=1 ready=1 waited-ms=0 launchd-continue=1
+load_init_program: attempting to load /usr/appleinternal/sbin/launchd.development
+load_init_program: attempting to load /sbin/launchd
+shared_region: 0x1c57a3c7c4a6b3f9 [1(launchd)] check_np(0x16f638bb0) vm_shared_region_start_address() failed
+GTSDCVS164 vote=1 from=5 level=3 mhz=348 bw=2 reason=4 busy-us=0 window-us=17289
+shared_region: 0x1c57a3c7c4a6b3f9 [1(launchd)] check_np(0x16f638150) vm_shared_region_start_address() failed
+GTSAUDIO170 stage=10
+GTSADSP170 stage=1
+GTSADSP170 stage=2
+GTSFW171 partition=apnhlos found=1 lun=0 first=e170 blocks=38400 fat=0 status=0 clusters=9593
+GTSFW171 path=modem:adsp_dtb bytes=16184 opened=1
+GTSAUDIO170 stage=20
+GTSAUDIO170 stage=30
+GTSAUDIO170 stage=40
+GTSFW171 path=modem:adsp bytes=34371592 opened=1
+GTSADSP170 stage=3
+GTSADSP170 stage=4
+GTSADSP170 stage=5
+GTSADSP170 stage=6
+GTSAMP170 address=30 id=35a460 revision=a0 otp=3
+GTSADSP170 stage=7
+GTSADSP170 stage=8
+GTSAMP170 address=31 id=35a460 revision=a0 otp=3
+GTSADSP170 stage=9
+GTSAMP170 address=32 id=35a460 revision=a0 otp=3
+GTSAMP170 address=33 id=35a460 revision=a0 otp=3
+GTSADSP170 stage=10
+GTSAMP170 present-mask=f expected=f channels=LLRR-by-address-30313233
+GTSAUDIO170 stage=50
+GTSADSP170 stage=11
+GTSADSP170 stage=12
+GTSADSP170 stage=13
+GTSAUDIO170 stage=51
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=8 elapsed_us=70 end=0
+GTSAUDIO170 stage=52
+GTSAUDIO170 stage=56
+GTSAUDIO170 stage=60
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=6 elapsed_us=76 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=10 elapsed_us=84 end=0
+GTSAUDIO170 sample=1 dsp=13/0 glink=4003 qrtr=3 audio=60 amps=f lock=0 errors=0 service=1 opens=0 requests=0
+GTSPCM172 sample=1 running=0 want=0 sent=0 done=0 peak=0 writes=0 mix=0 volume=0 written=0 played=0 late=0 clock=0/0 q32=1717986918400
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=9 elapsed_us=73 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=9 elapsed_us=76 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=9 elapsed_us=78 end=0
+GTSBAT167 valid=1 percent=30 mv=3739 ma=-999 external=1 charging=1 full=0
+GTSAUDIO170 sample=2 dsp=13/0 glink=4003 qrtr=3 audio=60 amps=f lock=0 errors=0 service=1 opens=0 requests=0
+GTSPCM172 sample=2 running=0 want=0 sent=0 done=0 peak=0 writes=0 mix=0 volume=0 written=0 played=0 late=0 clock=0/0 q32=1717986918400
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=8 elapsed_us=81 end=0
+com.apple.xpc.launchd|1969-12-31 16:00:37.176443 <Notice>: boot-mode set by sysctl: main
+skip attaching fsw to lo0 using legacy TX modelcom.apple.xpc.launchd|1969-12-31 16:00:37.180015 <Notice>: hello, launchd UUID: 4B525992-8C69-315E-A51A-CC9433E45B51
+com.apple.xpc.launchd|1969-12-31 16:00:37.180096 <Notice>: Darwin Bootstrapper Version 7.0.0: Tue Mar 11 22:08:20 PDT 2025; root:libxpc_executables-2748.140.10.703.1~1/launchd/RELEASE_ARM64
+com.apple.xpc.launchd|1969-12-31 16:00:37.180157 <Notice>: boot-args = gts-gpu-stage=3 gts-skip-setup=1 gts-fb-wc=1 gts-ui-wait=0 boot-ui-focus=Setup boot-ui-focus2=SpringBoard boot-ui-focus3=backboardd boot-ui-focus4=securityd -v -enable_kprintf_spam cpus=8 debug=0x14e kt_fixed_zones=120 armcpu-diagnostics=1 armcpu-spi-ipi=1 -no_slto_panic ml-timeout-lock-panic-scale=40 native-ufs-root=1 native-ufs-diagnostics=1 qcom-usb-debug=1 qcom-usb-ctl=1 sheng-data-persist=2 sheng-smp=1 sheng-smp-gic=1 armcpu-self-ipi=1 armcpu-edge=1 offline-legacy-phase=4 offline-legacy-gop=1 offline-legacy-register=1 offline-legacy-unit-scale=2 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 sheng-vsync=120 gts-mg-cache-refresh=51 gts-gpu-probe=122 gts-mem-src=1 gts-smem-rc=7 gts-smem-ver=12 gts-ram-ver=3 gts-mem-banks=8 gts-mem-end=0xB00000000 gts-mem-added=0x2A5A00000 gts-mem-maprc=0x0 gts-mem-owned=0x23FE00000 gts-mem-base=0x8C007C000
+com.apple.xpc.launchd|1969-12-31 16:00:37.184519 (system) <Notice>: entering ondemand mode
+com.apple.xpc.launchd|1969-12-31 16:00:37.184638 (system) <Notice>: created
+com.apple.xpc.launchd|1969-12-31 16:00:37.185116 (exclaves-boot) <Notice>: Doing boot task
+com.apple.xpc.launchd|1969-12-31 16:00:37.185445 (fsck) <Notice>: Doing boot task
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=3 elapsed_us=21 end=0
+failed to get filesystem info
+fsck: not booting main or diagnostic OS. Skipping fsck on OS container
+com.apple.xpc.launchd|1969-12-31 16:00:37.480362 (mount-phase-1) <Notice>: Doing boot task
+failed to get filesystem info
+failed to get filesystem info
+mount: data volume missing, but not required in env: 0
+DT_get_fstab_entries:12205: failed to get filesystem entry at: /filesystems/fstab
+ERROR: BindFS bindfs_mount: lookup of /private/preboot/BED7140B0FEB478555E8EC3482C9BD752CD0650A44DE149C7F57F3BD02A7B1D55C8C7697DAE2CCEA93DF3FB159DE4667/usr/standalone/firmware failed error: 2
+com.apple.xpc.launchd|1969-12-31 16:00:37.556389 (data-protection) <Notice>: Doing boot task
+init_data_protection: No SEP present on this device
+com.apple.xpc.launchd|1969-12-31 16:00:37.592876 (finish-obliteration) <Notice>: Doing boot task
+Obliterator: In INIT check
+Wed Dec 31 16:00:37 1969: checkOblitNVRAMkey: IORegistryEntryGetProperty failed, may be does not exist [gF: 0x0000000000000000]
+Obliterator: No obliteration needed, continue booting, returning 0
+com.apple.xpc.launchd|1969-12-31 16:00:37.703911 (detect-installed-roots) <Notice>: Doing boot task
+com.apple.xpc.launchd|1969-12-31 16:00:37.704010 <Notice>: No cookie from system volume
+com.apple.xpc.launchd|1969-12-31 16:00:37.704072 <Notice>: No cookie: /private/preboot/BED7140B0FEB478555E8EC3482C9BD752CD0650A44DE149C7F57F3BD02A7B1D55C8C7697DAE2CCEA93DF3FB159DE4667/.roots-installed
+com.apple.xpc.launchd|1969-12-31 16:00:37.704099 (commit-boot-mode) <Notice>: Doing boot task
+com.apple.xpc.launchd|1969-12-31 16:00:37.704121 <Notice>: boot-mode committed: main
+com.apple.xpc.launchd|1969-12-31 16:00:37.704142 (restore-datapartition) <Notice>: Doing boot task
+com.apple.xpc.launchd|1969-12-31 16:00:37.760521 (restore-datapartition) <Notice>: optional boot task not present
+com.apple.xpc.launchd|1969-12-31 16:00:37.760569 (mount-phase-2) <Notice>: Doing boot task
+failed to get filesystem info
+failed to get filesystem info
+mount: data volume missing, but not required in env: 0
+DT_get_fstab_entries:12205: failed to get filesystem entry at: /filesystems/fstab
+ERROR: BindFS bindfs_mount: lookup of /private/var/hardware/FactoryData/System/Library/Caches/com.apple.factorydata failed error: 2
+com.apple.xpc.launchd|1969-12-31 16:00:37.853469 (init-with-data-volume) <Notice>: Doing boot task
+com.apple.xpc.launchd|1969-12-31 16:00:37.860918 (fixup-mobile-tmp) <Notice>: Doing boot task
+com.apple.xpc.launchd|1969-12-31 16:00:37.861039 (fixup-mobile-tmp) <Notice>: /private/var/mobile/tmp already exists, skipping
+com.apple.xpc.launchd|1969-12-31 16:00:37.861064 (fixup-mobile-tmp) <Notice>: Finished boot task
+com.apple.xpc.launchd|1969-12-31 16:00:37.861088 (MSUEarlyBootTask) <Notice>: Doing boot task
+MSUEarlyBootTask: MSUEarlyBootTask running
+main: Content from the ramdisk will be present at /private/var/MobileSoftwareUpdate//bed7140b0feb478555e8ec3482c9bd752cd0650a44de149c7f57f3bd02a7b1d55c8c7697dae2ccea93df3fb159de4667-MSUData if it exists
+MSUEarlyBootTask: I have nothing to do. Goodbye!!
+com.apple.xpc.launchd|1969-12-31 16:00:38.054962 (fips) <Notice>: Doing boot task
+About to call the FIPS_POST function in the corecrypto.dylib
+Tracing: disabled
+FIPSPOST_USER [731356953] fipspost_post:154: [FIPSPOST][Module-ID] Apple corecrypto Module v14.0 [Apple ARM, User, Software, SL1]
+FIPSPOST_USER [731655552] fipspost_post:162: PASSED: (4 ms) - fipspost_post_hmac
+FIPSPOST_USER [731895955] fipspost_post:166: PASSED: (2 ms) - fipspost_post_integrity
+FIPSPOST_USER [732088064] fipspost_post:170: PASSED: (0 ms) - fipspost_post_indicator
+FIPSPOST_USER [732276968] fipspost_post:171: PASSED: (0 ms) - fipspost_post_aes_ecb
+FIPSPOST_USER [732463520] fipspost_post:172: PASSED: (0 ms) - fipspost_post_aes_cbc
+FIPSPOST_USER [732684475] fipspost_post:173: PASSED: (1 ms) - fipspost_post_rsa_sig
+FIPSPOST_USER [732952362] fipspost_post:174: PASSED: (4 ms) - fipspost_post_ecdsa
+FIPSPOST_USER [733137598] fipspost_post:175: PASSED: (0 ms) - fipspost_post_ecdh
+FIPSPOST_USER [733319308] fipspost_post:176: PASSED: (0 ms) - fipspost_post_aes_ccm
+FIPSPOST_USER [733499380] fipspost_post:177: PASSED: (0 ms) - fipspost_post_aes_cmac
+FIPSPOST_USER [733679057] fipspost_post:178: PASSED: (0 ms) - fipspost_post_hkdf
+FIPSPOST_USER [734065974] fipspost_post:179: PASSED: (10 ms) - fipspost_post_pbkdf
+FIPSPOST_USER [734244475] fipspost_post:180: PASSED: (0 ms) - fipspost_post_drbg_hmac
+FIPSPOST_USER [734424025] fipspost_post:182: PASSED: (0 ms) - fipspost_post_kdf_ctr
+FIPSPOST_USER [734601679] fipspost_post:183: PASSED: (0 ms) - fipspost_post_kdf_ctr_cmac
+FIPSPOST_USER [734780905] fipspost_post:184: PASSED: (0 ms) - fipspost_post_aes_gcm
+FIPSPOST_USER [734957852] fipspost_post:185: PASSED: (0 ms) - fipspost_post_aes_xts
+FIPSPOST_USER [735135554] fipspost_post:186: PASSED: (0 ms) - fipspost_post_tdes_ecb
+FIPSPOST_USER [735311918] fipspost_post:187: PASSED: (0 ms) - fipspost_post_drbg_ctr
+FIPSPOST_USER [735613426] fipspost_post:189: PASSED: (6 ms) - fipspost_post_ffdh
+FIPSPOST_USER [735860589] fipspost_post:190: PASSED: (3 ms) - fipspost_post_rsa_enc_dec
+FIPSPOST_USER [736035645] fipspost_post:191: PASSED: (0 ms) - fipspost_post_shake
+FIPSPOST_USER [736208288] fipspost_post:210: all tests PASSED (252 ms)
+Returned from calling the FIPS_POST function in the corecrypto.dylib: result = true
+com.apple.xpc.launchd|1969-12-31 16:00:38.362119 (keybag) <Notice>: Doing boot task
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=3 elapsed_us=21 end=0
+****** DEVICE HAS EPHEMERAL DATA VOLUME, SKIP INIT ****
+com.apple.xpc.launchd|1969-12-31 16:00:38.444941 (usermanagerd) <Notice>: Doing boot task
+****** DEVICE HAS EPHEMERAL DATA VOLUME, SKIP INIT ****
+com.apple.xpc.launchd|1969-12-31 16:00:38.504384 (dirs_cleaner) <Notice>: Doing boot task
+Couldn't build index for com.apple.dirs_cleaner: Not eligible for acceleration
+apfs_trim_to_prev_fsize:180: disk1s1 *** reset ino 24127 size back to 5764276 (from 5767301)
+Couldn't build index for com.apple.init_featureflags: Not eligible for acceleration
+[System Event] [740389491] [INFO] [Subsystem: launchd] [Event: exclaves-boot] Doing boot task
+[System Event] [740656779] [INFO] [Subsystem: launchd] [Event: fsck] Doing boot task
+[System Event] [740917249] [INFO] [Subsystem: launchd] [Event: mount-phase-1] Doing boot task
+[System Event] [741179031] [INFO] [Subsystem: launchd] [Event: data-protection] Doing boot task
+[System Event] [741440221] [INFO] [Subsystem: launchd] [Event: finish-obliteration] Doing boot task
+[System Event] [741703637] [INFO] [Subsystem: launchd] [Event: detect-installed-roots] Doing boot task
+[System Event] [741972966] [INFO] [Subsystem: launchd] [Event: commit-boot-mode] Doing boot task
+[System Event] [742236851] [INFO] [Subsystem: launchd] [Event: restore-datapartition] Doing boot task
+[System Event] [742499895] [INFO] [Subsystem: launchd] [Event: restore-datapartition] optional boot task not present
+[System Event] [742768979] [INFO] [Subsystem: launchd] [Event: mount-phase-2] Doing boot task
+[System Event] [743025809] [INFO] [Subsystem: launchd] [Event: init-with-data-volume] Doing boot task
+[System Event] [743285792] [INFO] [Subsystem: launchd] [Event: fixup-mobile-tmp] Doing boot task
+[System Event] [743542951] [INFO] [Subsystem: launchd] [Event: fixup-mobile-tmp] /private/var/mobile/tmp already exists, skipping
+[System Event] [743814038] [INFO] [Subsystem: launchd] [Event: fixup-mobile-tmp] Finished boot task
+[System Event] [744072401] [INFO] [Subsystem: launchd] [Event: MSUEarlyBootTask] Doing boot task
+[System Event] [744326203] [INFO] [Subsystem: launchd] [Event: fips] Doing boot task
+[System Event] [744573521] [INFO] [Subsystem: launchd] [Event: keybag] Doing boot task
+auearlyboot: -[FudEarlyBoot doFUDEarlyBoot:](): Starting Early Boot
+auearlyboot: -[AppleFirmwareUpdateController getEarlyBootListInternal:]: Pending critical earlyBoot entries (
+)
+auearlyboot: No Early Boot Accessories
+auearlyboot: -[FudEarlyBoot calculateTimeTakenForEarlyBootEntries] Time Taken to wait for critical earlyBoot entries: 0.000000 sec
+auearlyboot: -[FudEarlyBoot doFUDEarlyBoot:](): End Early Boot
+auearlyboot: Exitng Early Boot
+Couldn't build index for com.apple.tzinit: Not eligible for acceleration
+tzinit: Unable to locate data; resetting to system partition: No such file or directory
+Couldn't build index for com.apple.prng_seedctl: Not eligible for acceleration
+kern.prng.user_reseed_count: (-1) (2) No such file or directory
+failed to load virtual random: (-147) (-536870212)
+0 Found valid port: 2563 Valid: 1
+1 Found valid port: 0 Valid: 0
+2 Found valid port: 0 Valid: 0
+Using default cache paths
+Code: /System/Library/xpc/launchd.plist Sig: /System/Library/xpc/launchd.plist.sig
+static IOReturn AppleMobileFileIntegrityUserClient::isCdhashInTrustCache(OSObject *, void *, IOExternalMethodArguments *): Process 22 is checking if a cdhash is in the trust cache
+static IOReturn AppleMobileFileIntegrityUserClient::isCdhashInTrustCache(OSObject *, void *, IOExternalMethodArguments *): Returning IOReturn 0x0 to process 22
+cdhash: {length = 20, bytes = 0x0e37954a5474b5190317d81c44af7b9e9e63c014} is trusted
+Attached signature to file, checking ...
+Trying to send bytes to launchd: 2563 4096
+Sending validated cache to launchd
+Cache sent to launchd successfully
+Couldn't build index for com.apple.init_exclavekit: Not eligible for acceleration
+AMFI: Launch Constraint Violation (not enforcing), error info: c[6]p[2]m[3]e[255], (Process was launched as a system service unexpectedly but metUFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=5 elapsed_us=67 end=0
+ System Service constraints) launching proc[vc: 1 pid: 23]: /usr/libexec/init_exclavekit, launch type 1, failuGTSBOOT115 exec-enter pid=48 path=/usr/libexec/gtsgpulaunch117
+GTSOWNER116 exec=gtsgpulaunch117 stage=attributes status=0
+GTSOWNER116 exec=gtsgpulaunch117 mode=100755 uid=0 gid=0 bytes=68880 mount=4101029
+GTSMAC117 exec=gtsgpulaunch117 policy=AMFI status=0 prior=0 spawn-bytes=0
+GTSMAC117 exec=gtsgpulaunch117 policy=Sandbox status=0 prior=0 spawn-bytes=0
+GTSOWNER116 exec=gtsgpulaunch117 stage=MAC status=0
+GTSOWNER116 exec=gtsgpulaunch117 stage=authorize status=0
+GTSBOOT115 exec-result pid=48 error=0 name=xpcproxy
+GTSBOOT117 stage=launcher-enter status=0 pid=48
+GTSBOOT115 exec-enter pid=89 path=/usr/libexec/gtsgpuprobe113
+GTSOWNER116 exec=gtsgpuprobe113 stage=attributes status=0
+GTSOWNER116 exec=gtsgpuprobe113 mode=100755 uid=0 gid=0 bytes=70032 mount=4101029
+GTSMAC117 exec=gtsgpuprobe113 policy=AMFI status=0 prior=0 spawn-bytes=0
+GTSMAC117 exec=gtsgpuprobe113 policy=Sandbox status=0 prior=0 spawn-bytes=0
+GTSOWNER116 exec=gtsgpuprobe113 stage=MAC status=0
+GTSOWNER116 exec=gtsgpuprobe113 stage=authorize status=0
+GTSBOOT115 exec-result pid=89 error=0 name=gtsgpuprobe113
+GTSBOOT117 stage=probe-spawn status=0 pid=89
+GTSBOOT117 stage=continue-DumpPanic status=0 pid=48
+GTSBOOT117 stage=continue-DumpPanic-type1-setexec120 status=0 pid=48
+[System Event] [750651982] [INFO] [Subsystem: launchd] [Event: usermanagerd] Doing boot task
+Couldn't build index for com.apple.distnoted: Not eligible for acceleration
+[System Event] [755252208] [INFO] [Subsystem: launchd] [Event: dirs_cleaner] Doing boot task
+com.apple.xpc.launchd|1969-12-31 16:00:38.529637 <Notice>: launchd logging initialized. name: com.apple.xpc.launchd pid: 1
+com.apple.xpc.launchd|1969-12-31 16:00:38.529641 (xpcroleaccountd) <Notice>: Doing boot task
+[System Event] [755936085] [INFO] [Subsystem: launchd] [Event: xpcroleaccountd] Doing boot task
+com.apple.xpc.launchd|1969-12-31 16:00:38.536255 (init_featureflags) <Notice>: Doing boot task
+[System Event] [756406003] [INFO] [Subsystem: launchd] [Event: init_featureflags] Doing boot task
+com.apple.xpc.launchd|1969-12-31 16:00:38.765393 (auearlyboot) <Notice>: Doing boot task
+[System Event] [756858905] [INFO] [Subsystem: launchd] [Event: auearlyboot] Doing boot task
+com.apple.xpc.launchd|1969-12-31 16:00:38.793130 (tzinit) <Notice>: Doing boot task
+[System Event] [757287157] [INFO] [Subsystem: launchd] [Event: tzinit] Doing boot task
+com.apple.xpc.launchd|1969-12-31 16:00:38.801290 (finish-restore) <Notice>: Doing boot task
+[System Event] [757723344] [INFO] [Subsystem: launchd] [Event: finish-restore] Doing boot task
+com.apple.xpc.launchd|1969-12-31 16:00:38.805240 (finish-demo-restore) <Notice>: Doing boot task
+[System Event] [758161719] [INFO] [Subsystem: launchd] [Event: finish-demo-restore] Doing boot task
+com.apple.xpc.launchd|1969-12-31 16:00:38.810703 (sysstatuscheck) <Notice>: Doing boot task
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=7 elapsed_us=75 end=0
+[System Event] [758625310] [INFO] [Subsystem: launchd] [Event: sysstatuscheck] Doing boot task
+com.apple.xpc.launchd|1969-12-31 16:00:38.815302 (prng_seedctl) <Notice>: Doing boot task
+GTSDEVKS60 opened=1 no-key-protection=1
+GTSDEVKS61 call=1 pid=45 process=keybagd selector=0 seen=1 result=0
+[System Event] [759059054] [INFO] [Subsystem: launchd] [Event: prng_seedctl] Doing boot task
+com.apple.xpc.launchd|1969-12-31 16:00:38.820623 (launchd_cache_loader) <Notice>: Doing boot task
+[System Event] [759492400] [INFO] [Subsystem: launchd] [Event: launchd_cache_loader] Doing boot task
+com.apple.xpc.launchd|1969-12-31 16:00:38.892235 (workload-properties-init) <Notice>: Doing boot task
+[System Event] [759940404] [INFO] [Subsystem: launchd] [Event: workload-properties-init] Doing boot task
+com.apple.xpc.launchd|1969-12-31 16:00:38.892282 (init-exclavekit) <Notice>: Doing boot task
+[System Event] [760394847] [INFO] [Subsystem: launchd] [Event: init-exclavekit] Doing boot task
+com.apple.xpc.launchd|1969-12-31 16:00:38.932147 (boot) <Notice>: Early boot complete. Continuing system boot.
+[System Event] [760868269] [INFO] [Subsystem: launchd] [Event: boot] Early boot complete. Continuing system boot.
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=19 elapsed_us=173 end=0
+GTSDEVKS60 opened=2 no-key-protection=1
+GTSDEVKS61 call=2 pid=92 process=containermanagerd_system selector=0 seen=2 result=0
+GTSDEVKS61 call=3 pid=92 process=containermanagerd_system selector=17 seen=1 result=0
+GTSDEVKS61 call=4 pid=45 process=keybagd selector=7 seen=1 result=0
+GTSAUDIO170 sample=3 dsp=13/0 glink=4003 qrtr=3 audio=60 amps=f lock=0 errors=0 service=1 opens=0 requests=0
+GTSPCM172 sample=3 running=0 want=0 sent=0 done=0 peak=0 writes=0 mix=0 volume=0 written=0 played=0 late=0 clock=0/0 q32=1717986918400
+amfid[47] triggered unnest of range 0x1f8c00000->0x1f8e00000 of DYLD shared region in VM map 0x1c57a3c4c5268939. While not abnormal for debuggers, this increases system memory footprint until the target exits.
+amfid[47] triggered unnest of range 0x1f8e00000->0x1fe200000 of DYLD shared region in VM map 0x1c57a3c4c5268939. While not abnormal for debuggers, this increases system memory footprint until the target exits.
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=6 elapsed_us=66 end=0
+Couldn't build index for com.apple.aggregated: Not eligible for acceleration
+GTSDEVKS60 opened=3 no-key-protection=1
+GTSDEVKS61 call=5 pid=64 process=containermanagerd selector=0 seen=3 result=0
+GTSDEVKS61 call=6 pid=64 process=containermanagerd selector=17 seen=2 result=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=6 elapsed_us=74 end=0
+int _check_cdhash_in_trustcache(struct proc *, user_addr_t): Only allowed processes can check the trustcache
+int _check_cdhash_in_trustcache(struct proc *, user_addr_t): Only allowed processes can check the trustcache
+int _check_cdhash_in_trustcache(struct proc *, user_addr_t): Only allowed processes can check the trustcache
+int _check_cdhash_in_trustcache(struct proc *, user_addr_t): Only allowed processes can check the trustcache
+int _check_cdhash_in_trustcache(struct proc *, user_addr_t): Only allowed processes can check the trustcache
+int _check_cdhash_in_trustcache(struct proc *, user_addr_t): Only allowed processes can check the trustcache
+int _check_cdhash_in_trustcache(struct proc *, user_addr_t): Only allowed processes can check the trustcache
+int _check_cdhash_in_trustcache(struct proc *, user_addr_t): Only allowed processes can check the trustcache
+int _check_cdhash_in_trustcache(struct proc *, user_addr_t): Only allowed processes can check the trustcache
+int _check_cdhash_in_trustcache(struct proc *, user_addr_t): Only allowed processes can check the trustcache
+int _check_cdhash_in_trustcache(struct proc *, user_addr_t): Only allowed processes can check the trustcache
+int _check_cdhash_in_trustcache(struct proc *, user_addr_t): Only allowed processes can check the trustcache
+int _check_cdhash_in_trustcache(struct proc *, user_addr_t): Only allowed processes can check the trustcache
+int _check_cdhash_in_trustcache(struct proc *, user_addr_t): Only allowed processes can check the trustcache
+KextLog: driverkitd is not active
+KextLog: Loading FileSet KC(s)
+KextLog: driverkitd is active
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=8 elapsed_us=73 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=8 elapsed_us=85 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=7 elapsed_us=82 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=9 elapsed_us=75 end=0
+GTSIO151 pid=89 process=gtsgpuprobe113 phase=matching-service key=IOAcceleratorES status=0 present=1
+GTSFRONT123 pid=89 Loader151 begin canonical-discovery-before-manual-load no-native-GPU-work=1
+GTSIO151 pid=89 process=gtsgpuprobe113 phase=matching-services key=IOAcceleratorES status=0 present=1
+GTSIO151 pid=89 process=gtsgpuprobe113 phase=matching-service key=IOAcceleratorES status=0 present=1
+GTSFRONT123 pid=89 Loader151 matching-status=0 <none>
+GTSIO151 pid=89 process=gtsgpuprobe113 phase=matching-service key=IOAcceleratorES status=0 present=1
+GTSFRONT123 pid=89 Loader151 service=1 name=NativeAdrenoMetal class=NativeAdrenoMetalDevice
+GTSIO151 pid=89 process=gtsgpuprobe113 phase=matching-service key=IOAcceleratorES status=0 present=1
+GTSFRONT123 pid=89 Loader151 original-Metal-discovery begin expected-monitor-refusal=1
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=6 elapsed_us=72 end=0
+GTSIO151 pid=89 process=gtsgpuprobe113 phase=matching-services key=IOAcceleratorES status=0 present=1
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=open status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/Info.plist
+FBDP mmap:849 marked vp 0xfffffff5668761f0 "/private/var/mobile/Containers/Data/InternalDaemon/4ED1194F-D08A-49BC-9FE0-8382A01C554B/Library/Caches/com.apple.LaunchServices-5028-v2.csstore" moc 0xfffffff34cbffd00 as tracked
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=open status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=open status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=open status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=open status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=library-validation status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=open status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/libgts_metal_bridge.dylib
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/libgts_metal_bridge.dylib
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=open status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/libgts_metal_bridge.dylib
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=library-validation status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/libgts_metal_bridge.dylib
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/libgts_metal_bridge.dylib
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/libgts_metal_bridge.dylib
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/libgts_metal_bridge.dylib
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/libgts_metal_bridge.dylib
+GTSLOAD151 pid=89 process=gtsgpuprobe113 phase=open status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/libgts_metal_bridge.dylib
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=7 elapsed_us=63 end=0
+GTSSCANOUT52 client pid=85 type=0 status=0
+GTSWIFI176 begin probe=pcie endpoint-dma=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=4 elapsed_us=95 end=0
+GTSWIFI176 rail=smpg5 addr=44100 mv=1000 enabled=1
+GTSWIFI176 rail=ldob15 addr=40c00 mv=1800 enabled=1
+GTSWIFI176 rail=ldog3 addr=42100 mv=1200 enabled=1
+GTSWIFI176 rail=smpg2 addr=40400 mv=980 enabled=1
+GTSWIFI176 rail=smpe4 addr=40200 mv=952 enabled=1
+GTSWIFI176 rail=smpg4 addr=40600 mv=1352 enabled=1
+GTSWIFI176 rail=smpg6 addr=40700 mv=1904 enabled=1
+GTSWIFI176 noc=SN7 addr=5002c vote=63af8ebe
+GTSDEVKS60 opened=4 no-key-protection=1
+GTSDEVKS61 call=7 pid=40 process=powerd selector=0 seen=4 result=0
+GTSDEVKS61 call=8 pid=40 process=powerd selector=7 seen=2 result=0
+GTSWIFI176 power-result=0 sleep-clock=0
+GTSDEVKS60 opened=5 no-key-protection=1
+GTSDEVKS61 call=9 pid=97 process=lsd selector=0 seen=5 result=0
+GTSDEVKS61 call=10 pid=97 process=lsd selector=7 seen=3 result=0
+GTSDEVKS60 opened=6 no-key-protection=1
+GTSDEVKS61 call=11 pid=56 process=contextstored selector=0 seen=6 result=0
+GTSDEVKS61 call=12 pid=56 process=contextstored selector=7 seen=4 result=0
+GTSWIFI176 endpoint=110717cb ltssm=306d311 link=8000010 elapsed-ms=12 dma=0 firmware=0
+GTSWIFI177 smmu-readonly=1 cr0=290406 id=4c017e69/60000046/5111 gfsr=0 slots=105 banks=70
+GTSWIFI177 free-bank=1 cbar=100ff cba2r=1 sctlr=e0 fsr=400
+GTSWIFI177 dma-inventory matches=0 free-slots=98 first-slot=7 free-banks=66 first-bank=1 enabled=0
+GTSWIFI177 bar=60400000 size=200000 subsystem=110717cb command=2/2 mhiver=deadbeef mhicfg=800080 bhioff=100 bhieoff=224 ctrl=0 status=0 dma=0 firmware=0
+GTSWIFI177 bhi-version=2/1 execution-env=0 image-status=0
+GTSWIFI176 result stage=18 power=3 phy=60086 dbg=306d311/8000010 endpoint=110717cb gpio=30103
+Couldn't obtain preoslog region: result = -1, preoslog_pa = 0, preoslog_size = 0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=5 elapsed_us=68 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=7 elapsed_us=80 end=0
+GTSDEVKS60 opened=7 no-key-protection=1
+GTSDEVKS61 call=13 pid=48 process=DumpPanic selector=0 seen=7 result=0
+GTSDEVKS61 call=14 pid=48 process=DumpPanic selector=7 seen=5 result=0
+GTSDEVKS60 opened=8 no-key-protection=1
+GTSDEVKS61 call=15 pid=65 process=audioaccessoryd selector=0 seen=8 result=0
+GTSDEVKS61 call=16 pid=65 process=audioaccessoryd selector=7 seen=6 result=0
+apfs_trim_to_prev_fsize:180: disk1s1 *** reset ino 702 size back to 1231912 (from 1268992)
+GTSBAT167 valid=1 percent=30 mv=3728 ma=-1179 external=1 charging=1 full=0
+GTSDEVKS60 opened=9 no-key-protection=1
+GTSDEVKS61 call=17 pid=71 process=lockdownd selector=0 seen=9 result=0
+GTSDEVKS61 call=18 pid=71 process=lockdownd selector=7 seen=7 result=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=9 elapsed_us=84 end=0
+MobileGestaltHel[108] triggered unnest of range 0x1f8c00000->0x1f8e00000 of DYLD shared region in VM map 0x1c57a3c4c5269539. While not abnormal for debuggers, this increases system memory footprint until the target exits.
+MobileGestaltHel[108] triggered unnest of range 0x1f8e00000->0x1fe200000 of DYLD shared region in VM map 0x1c57a3c4c5269539. While not abnormal for debuggers, this increases system memory footprint until the target exits.
+GTSAUDIO170 sample=4 dsp=13/0 glink=4003 qrtr=3 audio=60 amps=f lock=0 errors=0 service=1 opens=0 requests=0
+GTSPCM172 sample=4 running=0 want=0 sent=0 done=0 peak=0 writes=0 mix=0 volume=0 written=0 played=0 late=0 clock=0/0 q32=1717986918400
+static IOReturn AppleMobileFileIntegrityUserClient::isCdhashInTrustCache(OSObject *, void *, IOExternalMethodArguments *): Process 97 is checking if a cdhash is in the trust cache
+static IOReturn AppleMobileFileIntegrityUserClient::isCdhashInTrustCache(OSObject *, void *, IOExternalMethodArguments *): Returning IOReturn 0x0 to process 97
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=7 elapsed_us=69 end=0
+GTSSCANOUT52 client pid=57 type=0 status=0
+static IOReturn IOMobileFramebufferUserClient::s_map_display_type(IOMobileFramebufferUserClient *, void *, IOExternalMethodArguments *) UserClient display type is 0 
+GTSDEVKS60 opened=10 no-key-protection=1
+GTSDEVKS61 call=19 pid=110 process=liveactivitiesd selector=0 seen=10 result=0
+GTSDEVKS61 call=20 pid=110 process=liveactivitiesd selector=7 seen=8 result=0
+GTSIO151 pid=57 process=backboardd phase=matching-services key=IOAcceleratorES status=0 present=1
+GTSIO151 pid=57 process=backboardd phase=matching-services key=IOAcceleratorES status=0 present=1
+GTSLOAD151 pid=57 process=backboardd phase=open status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/Info.plist
+GTSLOAD151 pid=57 process=backboardd phase=open status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=57 process=backboardd phase=open status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=57 process=backboardd phase=open status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=57 process=backboardd phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=57 process=backboardd phase=open status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=57 process=backboardd phase=library-validation status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=57 process=backboardd phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=57 process=backboardd phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=57 process=backboardd phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=57 process=backboardd phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/NativeAdrenoMetal
+GTSLOAD151 pid=57 process=backboardd phase=open status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/libgts_metal_bridge.dylib
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=7 elapsed_us=69 end=0
+GTSLOAD151 pid=57 process=backboardd phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/libgts_metal_bridge.dylib
+GTSLOAD151 pid=57 process=backboardd phase=open status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/libgts_metal_bridge.dylib
+GTSLOAD151 pid=57 process=backboardd phase=library-validation status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/libgts_metal_bridge.dylib
+GTSLOAD151 pid=57 process=backboardd phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/libgts_metal_bridge.dylib
+GTSLOAD151 pid=57 process=backboardd phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/libgts_metal_bridge.dylib
+GTSLOAD151 pid=57 process=backboardd phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/libgts_metal_bridge.dylib
+GTSLOAD151 pid=57 process=backboardd phase=mmap status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/libgts_metal_bridge.dylib
+GTSLOAD151 pid=57 process=backboardd phase=open status=0 path=/System/Library/Extensions/NativeAdrenoMetal.bundle/libgts_metal_bridge.dylib
+GTSDEVKS60 opened=11 no-key-protection=1
+GTSDEVKS61 call=21 pid=113 process=coreduetd selector=0 seen=11 result=0
+GTSDEVKS61 call=22 pid=113 process=coreduetd selector=17 seen=3 result=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=9 elapsed_us=83 end=0
+GTSDEVKS60 opened=12 no-key-protection=1
+GTSDEVKS61 call=23 pid=53 process=nfcd selector=0 seen=12 result=0
+GTSDEVKS61 call=24 pid=53 process=nfcd selector=17 seen=4 result=0
+GTSDEVKS61 call=25 pid=53 process=nfcd selector=17 seen=5 result=0
+GTSDEVKS61 call=26 pid=53 process=nfcd selector=17 seen=6 result=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=6 elapsed_us=69 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=8 elapsed_us=86 end=0
+GTSIO151 pid=89 GTSFRONT123 pid=89 Plugin166 image-loaded process=gtsgpuprobe113
+process=gtsgpuprobe113 phase=matching-service key=IOAcceleratorEGTSFRONT123 pid=89 Plugin166 init-enter process=gtsgpuprobe113 port=8195
+S status=0 present=1
+GTSIO151 piGTSFRONT123 pid=89 Plugin166 refused process
+d=57 process=backboardd phase=matching-service key=IOAcceleratorES status=0 present=1
+GTSIO151 pid=89 process=gtsgpuprobe113 phase=matching-service key=IOAcceleratorES status=0 present=1
+GTSIOGTSFRONT123 pid=89 Loader151 original-default-device=0 nil (monitor policy)
+GTSFRONT123 pid=89 Loader151 bundle-preflight=1 <none>
+GTSFRONT123 pid=89 Loader151 bundle-loaded=1 <none>
+GTSFRONT123 pid=89 Loader151 principal=1 NativeAdrenoMetalDevice
+GTSFRONT123 pid=89 Loader151 system-oslog unavailable-in-target-scope0 use-GTSIO151-and-GTSLOAD151=1
+151 pid=89 process=gtsgpuprobe113 phase=matching-service key=IOAcceleratorES status=0 present=1
+GTSIO151 pid=89 process=gtsgpuprobe113 phase=matching-service key=IOAcceleratorES status=0 present=1
+GTSIO151 pid=89 process=gtsgpuprobe113 phase=matching-service key=IOAcceleratorES status=0 present=1
+GTSIO151 pid=89 process=gtsgpuprobe113 phase=matching-service key=IOAcceleratorES status=0 present=1
+GTSIO151 pid=89 process=gtsgpuprobe113 phase=matching-service key=IOAcceleratorES status=0 present=1
+GTSIO151 pidGTSDEVKS60 opened=13 no-key-protection=1
+GTSDEVKS61 call=27 pid=70 process=passd selector=0 seen=13 result=0
+GTSDEVKS61 call=28 pid=70 process=passd selector=17 seen=7 result=0
+=89 process=gtsgpuprobe113 phase=matching-service key=IOAcceleratorES status=0 present=1
+GTSDEVKS61 call=29 pid=70 process=passd selector=17 seen=8 result=0
+GTSFRONT123 pid=57 Plugin166 image-loaded process=backboardd
+GTSIO151 pid=57 process=backboardd phase=matching-service key=IOAcceleratorES status=0 present=1
+GTSFRONT123 pid=57 Plugin166 init-enter process=backboardd port=26631
+GTSFRONT123 pid=57 Desktop144 plugin-enter process=backboardd
+GTSFRONT123 pid=57 GTSGMEM166 Turnip=upstream-memory-swap render-mode=auto
+GTSFRONT123 pid=57 Plugin166 device-open cache-writable=1 candidate=0
+GTSDEVKS60 opened=14 no-key-protection=1
+GTSDEVKS61 call=30 pid=116 process=securityd selector=0 seen=14 result=0
+GTSDEVKS61 call=31 pid=116 process=securityd selector=14 seen=1 result=0
+GTSDEVKS61 call=32 pid=116 process=securityd selector=7 seen=9 result=0
+GTSDEVKS61 call=33 pid=116 process=securityd selector=7 seen=10 result=0
+GTSDEVKS60 opened=15 no-key-protection=1
+GTSDEVKS61 call=34 pid=114 process=calaccessd selector=0 seen=15 result=0
+GTSDEVKS61 call=35 pid=114 process=calaccessd selector=7 seen=11 result=0
+GTSIO151 pid=57 process=backboardd phase=matching-service key=IOAcceleratorES status=0 present=1
+apfs_trim_to_prev_fsize:180: disk1s1 *** reset ino 1666 size back to 3 (from 327UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=7 elapsed_us=87 end=0
+68)
+GTSIO151 pid=57 process=backboardd phase=matching-service key=IOAcceleratorES status=0 present=1
+GTSDEVKS60 opened=16 no-key-protection=1
+GTSDEVKS61 call=36 pid=118 process=ReportCrash selector=0 seen=16 result=0
+GTSDEVKS61 call=37 pid=118 process=ReportCrash selector=17 seen=9 result=0
+GTSDEVKS61 call=38 pid=118 process=ReportCrash selector=7 seen=12 result=0
+GTSDEVKS61 call=39 pid=107 process=bluetoothuserd selector=0 seen=17 result=0
+GTSDEVKS61 call=40 pid=107 process=bluetoothuserd selector=7 seen=13 result=0
+GTSCOHER161 publish va=100000000 bytes=20480 spans=1 WC=1 uncached=1 audit-hook=0 status=0 maintained-delta=0 first-pa=a05d6f000 ram=8c007c000/23fe00000
+GTSCOHER161 publish va=100005000 bytes=4096 spans=1 WC=1 uncached=1 audit-hook=0 status=0 maintained-delta=0 first-pa=a06494000 ram=8c007c000/23fe00000
+GTSCOHER161 publish va=100006000 bytes=131072 spans=3 WC=1 uncached=1 audit-hook=0 status=0 maintained-delta=0 first-pa=a064ee000 ram=8c007c000/23fe00000
+GTSCOHER161 publish va=100026000 bytes=4096 spans=1 WC=1 uncached=1 audit-hook=0 status=0 maintained-delta=0 first-pa=a067f1000 ram=8c007c000/23fe00000
+GTSCOHER161 publish va=100027000 bytes=4096 spans=1 WC=1 uncached=1 audit-hook=0 status=0 maintained-delta=0 first-pa=a0694c000 ram=8c007c000/23fe00000
+GTSCOHER161 publish va=100028000 bytes=16384 spans=1 WC=1 uncached=1 audit-hook=0 status=0 maintained-delta=0 first-pa=a0694d000 ram=8c007c000/23fe00000
+GTSDESKTOP161 pid=57 submit=1 status=0 us=1313 lock-us=0
+GTSDEVKS61 call=41 pid=104 process=mobileassetd selector=0 seen=18 result=0
+GTSDEVKS61 call=42 pid=104 process=mobileassetd selector=7 seen=14 result=0
+tccd[39] triggered unnest of range 0x1f8c00000->0x1f8e00000 of DYLD shared region in VM map 0x1c57a3c4c519ce99. While not abnormal for debuggers, this increases system memory footprint until the target exits.
+tccd[39] triggered unnest of range 0x1f8e00000->0x1fe200000 of DYLD shared region in VM map 0x1c57a3c4c519ce99. While not abnormal for debuggers, this increases system memory footprint until the target exits.
+GTSFRONT123 pid=57 Desktop144 device-returned presenter-thread=0
+GTSFRONT123 pid=57 Desktop144 presenter-open status=0
+GTSFRONT123 pid=57 Desktop144 presenter-ready=1 step=4 error=0
+GTSDEVKS61 call=43 pid=121 process=kbd selector=0 seen=19 result=0
+GTSDEVKS61 call=44 pid=121 process=kbd selector=7 seen=15 result=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=6 elapsed_us=68 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=7 elapsed_us=94 end=0
+GTSSCANOUT52 client pid=57 type=0 status=0
+static IOReturn IOMobileFramebufferUserClient::s_map_display_type(IOMobileFramebufferUserClient *, void *, IOExternalMethodArguments *) UserClient display type is 0 
+GTSSCANOUT52 client pid=57 type=0 status=0
+GTSSCANOUT52 client pid=55 type=0 status=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=5 elapsed_us=73 end=0
+GTSDEVKS61 call=45 pid=126 process=akd selector=0 seen=20 result=0
+GTSDEVKS61 call=46 pid=126 process=akd selector=7 seen=16 result=0
+GTSDEVKS61 call=47 pid=131 process=triald selector=0 seen=21 result=0
+GTSDEVKS61 call=48 pid=131 process=triald selector=7 seen=17 result=0
+request_power_change second_external 0 powerstate1 fdisplaytype 0
+GTSDEVKS61 call=49 pid=113 process=coreduetd selector=17 seen=10 result=0
+GTSDEVKS61 call=50 pid=101 process=audiomxd selector=0 seen=22 result=0
+GTSDEVKS61 call=51 pid=101 process=audiomxd selector=7 seen=18 result=0
+GTSDEVKS61 call=52 pid=101 process=audiomxd selector=17 seen=11 result=0
+GTSCOHER161 publish va=100000000 bytes=20480 spans=1 WC=1 uncached=1 audit-hook=0 status=0 maintained-delta=0 first-pa=a05d6f000 ram=8c007c000/23fe00000
+GTSCOHER161 publish va=100005000 bytes=4096 spans=1 WC=1 uncached=1 audit-hook=0 status=0 maintained-delta=0 first-pa=a06494000 ram=8c007c000/23fe00000
+GTSCOHER161 publish va=100006000 bytes=131072 spans=3 WC=1 uncached=1 audit-hook=0 status=0 maintained-delta=0 first-pa=a064ee000 ram=8c007c000/23fe00000
+GTSCOHER161 publish va=100026000 bytes=4096 spans=1 WC=1 uncached=1 audit-hook=0 status=0 maintained-delta=0 first-pa=a067f1000 ram=8c007c000/23fe00000
+GTSCOHER161 publish va=100028000 bytes=16384 spans=1 WC=1 uncached=1 audit-hook=0 status=0 maintained-delta=0 first-pa=a0694d000 ram=8c007c000/23fe00000
+GTSCOHER161 publish va=10002c000 bytes=16384 spans=1 WC=1 uncached=1 audit-hook=0 status=0 maintained-delta=0 first-pa=a19ba9000 ram=8c007c000/23fe00000
+GTSCOHER161 publish va=100030000 bytes=8192 spans=1 WC=1 uncached=1 audit-hook=0 status=0 maintained-delta=0 first-pa=a19bad000 ram=8c007c000/23fe00000
+GTSCOHER161 publish va=100032000 bytes=8192 spans=1 WC=1 uncached=1 audit-hook=0 status=0 maintained-delta=0 first-pa=a19b35000 ram=8c007c000/23fe00000
+GTSCOHER161 publish va=10644b000 bytes=16384 spans=1 WC=1 uncached=1 audit-hook=0 status=0 maintained-delta=0 first-pa=a1986b000 ram=8c007c000/23fe00000
+GTSCOHER161 publish va=100034000 bytes=16384 spans=1 WC=1 uncached=1 audit-hook=0 status=0 maintained-delta=0 first-pa=a06da4000 ram=8c007c000/23fe00000
+GTSDESKTOP161 pid=57 submit=2 status=0 us=997 lock-us=0
+GTSSCANOUT52 validate n=1 accepted=1 reason=0
+GTSSCANOUT53 pipeline=10
+GTSCONSOLE56 before-pause=1
+kPEDisableScreen 1
+GTSCONSOLE56 paused=1 serial=0 gop=2960x1848
+GTSSCANOUT53 pipeline=11
+GTSSCANOUT52 completed n=1 generation=1 frames=1
+GTSDESKTOP161 pid=57 submit=3 status=0 us=808 lock-us=0
+GTSDCVS164 vote=2 from=3 level=8 mhz=680 bw=5 reason=6 busy-us=3809 window-us=16815
+GTSDESKTOP161 pid=57 submit=4 status=0 us=769 lock-us=0
+GTSSCANOUT52 validate n=2 accepted=1 reason=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=4 elapsed_us=79 end=0
+GTSDCVS164 vote=3 from=8 level=3 mhz=348 bw=2 reason=4 busy-us=0 window-us=16324
+GTSSCANOUT52 copy n=1 status=0 bytes=21880320
+GTSSCANOUT53 pipeline=10
+GTSSCANOUT53 pipeline=11
+GTSSCANOUT52 completed n=2 generation=2 frames=2
+GTSFRONT123 pid=57 Desktop144 frames=1 failures=0 verified=1 differing-rows=0 last-ms=19
+GTSDCVS164 vote=4 from=3 level=8 mhz=680 bw=5 reason=6 busy-us=1715 window-us=16499
+GTSDCVS164 vote=5 from=8 level=3 mhz=348 bw=2 reason=4 busy-us=0 window-us=16373
+GTSDEVKS61 call=53 pid=56 process=contextstored selector=17 seen=12 result=0
+GTSDEVKS61 call=54 pid=56 process=contextstored selector=17 seen=13 result=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=7 elapsed_us=68 end=0
+GTSSCANOUT52 copy n=2 status=0 bytes=21880320
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=7 elapsed_us=86 end=0
+GTSSCANOUT52 validate n=3 accepted=1 reason=0
+GTSSCANOUT53 pipeline=10
+GTSSCANOUT53 pipeline=11
+GTSSCANOUT52 completed n=3 generation=3 frames=3
+GTSDCVS164 vote=6 from=3 level=8 mhz=680 bw=5 reason=6 busy-us=4663 window-us=16541
+GTSDCVS164 vote=7 from=8 level=3 mhz=348 bw=2 reason=4 busy-us=0 window-us=16606
+GTSDEVKS61 call=55 pid=24 process=UserEventAgent selector=0 seen=23 result=0
+GTSDEVKS61 call=56 pid=24 process=UserEventAgent selector=7 seen=19 result=0
+GTSDEVKS61 call=57 pid=116 process=securityd selector=7 seen=20 result=0
+GTSDEVKS61 call=58 pid=101 process=audiomxd selector=17 seen=14 result=0
+GTSDEVKS61 call=59 pid=64 process=containermanagerd selector=17 seen=15 result=0
+GTSDEVKS61 call=60 pid=113 process=coreduetd selector=17 seen=16 result=0
+GTSDEVKS61 call=61 pid=92 process=containermanagerd_system selector=17 seen=17 result=0
+GTSDEVKS61 call=62 pid=126 process=akd selector=17 seen=18 result=0
+GTSDEVKS61 call=63 pid=141 process=dmd selector=0 seen=24 result=0
+GTSDEVKS61 call=64 pid=141 process=dmd selector=17 seen=19 result=0
+GTSAUDIO170 sample=5 dsp=13/0 glink=4003 qrtr=3 audio=60 amps=f lock=0 errors=0 service=1 opens=1 requests=0
+GTSPCM172 sample=5 running=0 want=0 sent=0 done=0 peak=0 writes=0 mix=0 volume=1000 written=0 played=0 late=0 clock=19200000/0 q32=1717986918400
+GTSSCANOUT52 copy n=3 status=0 bytes=21880320
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=7 elapsed_us=63 end=0
+GTSTOUCH59 pins SDA=00000001/0 SCL=00000001/0 IRQ=00000001/0
+GTSTOUCH59 reset-before ctl=00000001 io=0
+GTSTOUCH59 power rail=12 addr=40b00 phase=5 vote=2 slot=2 index=2 guard=0 command=10101 ok=1
+GTSTOUCH59 power rail=14 addr=41a00 phase=5 vote=2 slot=2 index=2 guard=0 command=10101 ok=1
+GTSTOUCH59 reset released=1
+GTSTOUCH59 idle SDA=1 SCL=1 IRQ=0 reset=1 cfg=2003/2003
+GTSTOUCH59 firmware pid=6936 sensor=255 checksum=1
+GTSTOUCH59 layout addr=10274 point=16 length=181
+GTSTOUCH59 family=0 matching=0 base-size=208
+GTSEDGE59 meta=0 base-size=264
+GTSTOUCH59 parser-personality=1 owner=__kernel__ error=none
+GTSTOUCH59 running gpio-i2c=1 firmware-verified=1 real-events-only=1
+GTSKEY64 ready=1 apid=560 version=70000001 subtype=9 status=10 read-only-pmic=1
+GTSKEY171 volume-up ready=1 apid=583 type=10 subtype=13 mode=0 enabled=80 status=1 read-only-pmic=1
+GTSKEY64 registered=1 power=consumer-30 volume-down=consumer-ea volume-up=consumer-e9
+GTSKEY64 parser-ready=1 product=physical-side-keys
+GTSTOUCH59 classify class=IOHIDInterface ok=1
+GTSTOUCH59 republish=1 class=GtsHidEdge59 id=4294967807
+GTSTOUCH59 classify class=GtsHidEdge59 ok=1
+GTSTOUCH59 tree depth=0 class=NativeHidInput built-in=1 display=1 usage=13/4 open=1 id=4294967804
+GTSTOUCH59 match product=Gts9uwifi Goodix touchscreen transport=I2C
+GTSTOUCH59 tree depth=1 class=IOHIDInterface built-in=1 display=1 usage=13/4 open=1 id=4294967806
+GTSTOUCH59 match product=Gts9uwifi Goodix touchscreen transport=I2C
+GTSTOUCH59 tree depth=2 class=GtsHidEdge59 built-in=1 display=1 usage=13/4 open=1 id=4294967807
+GTSTOUCH59 tree depth=3 class=IOHIDEventServiceUserClient built-in=0 display=0 usage=0/0 open=0 id=4294967816
+GTSTOUCH59 report-chain-open=1 parser=GtsHidEdge59
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=7 elapsed_us=73 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=7 elapsed_us=70 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=4 elapsed_us=80 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=8 elapsed_us=76 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=9 elapsed_us=85 end=0
+GTSDEVKS61 call=107 pid=158 process=profiled selector=31 seen=1 result=e00002c7
+GTSDEVKS61 call=108 pid=158 process=profiled selector=31 seen=2 result=e00002c7
+GTSDEVKS61 call=113 pid=158 process=profiled selector=31 seen=3 result=e00002c7
+GTSDEVKS61 call=114 pid=158 process=profiled selector=31 seen=4 result=e00002c7
+GTSDEVKS61 call=115 pid=158 process=profiled selector=31 seen=5 result=e00002c7
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=6 elapsed_us=82 end=0
+GTSSCANOUT52 client pid=73 type=0 status=0
+GTSDEVKS61 call=130 pid=116 process=securityd selector=10 seen=1 result=e00002c7
+GTSDEVKS61 call=131 pid=116 process=securityd selector=10 seen=2 result=e00002c7
+GTSDEVKS61 call=132 pid=116 process=securityd selector=10 seen=3 result=e00002c7
+GTSDEVKS61 call=133 pid=116 process=securityd selector=10 seen=4 result=e00002c7
+GTSDEVKS61 call=134 pid=116 process=securityd selector=10 seen=5 result=e00002c7
+GTSDEVKS61 call=135 pid=116 process=securityd selector=10 seen=6 result=e00002c7
+GTSDEVKS61 call=139 pid=116 process=securityd selector=10 seen=7 result=e00002c7
+GTSDEVKS61 call=140 pid=116 process=securityd selector=10 seen=8 result=e00002c7
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=7 elapsed_us=134 end=0
+GTSPROGRESS61 sample=1 seconds=30 calls=159 wrap10=15/15 stash34=0/0 info93=0/0 state17=48/0
+GTSPROGRESS61 process sample=1 pid=1 name=launchd
+GTSPROGRESS61 process sample=1 pid=24 name=UserEventAgent
+GTSPROGRESS61 process sample=1 pid=27 name=SpringBoard
+GTSPROGRESS61 process sample=1 pid=45 name=keybagd
+GTSPROGRESS61 process sample=1 pid=57 name=backboardd
+GTSPROGRESS61 process sample=1 pid=88 name=usermanagerd
+GTSPROGRESS61 process sample=1 pid=116 name=securityd
+GTSPROGRESS61 process sample=1 pid=117 name=mobileactivation
+GTSPROGRESS61 census sample=1 pid-limit=2048 present=132 watched=8
+GTSFRAME52 sample=1 stage=10 clients=6 last-client=73/0 swaps=3 accepted=3 rejected=0 copy-calls=3 copy-ok=0 completed=3 frames=0 vsync=0 guard=0 console=4
+GTSBL170 sample=1 stage=4 requests=1 target=817 current=817 errors=0 last=0
+GTSCADENCE165 completed=3 delta=0 us=0 swaps-per-sec-x1000=0 configured-hz=120 events=0 refresh-published=1
+GTSTE168 tear select=0 enabled=1 config=180056 height=1d9c initial=738 autorefresh=80000002 trigger=0
+GTSTIMING166 intf=1 enable=0 status=0 counters=0 frame=3084 delta=0 us=0 valid=0 intf-millihz=0
+GTSPOWER64 pm-stage=4 status=0 ordinal=1 calls=4 d+5808: b90 738 3 3 3 ff000000 0 1 1 0 0 0 0 0 0 0
+GTSPERF65 sample=1 copies=0 last-us=0 mean-us=0 max-us=0 bytes-last=0 interval-copies-per-sec-x1000=0 interval-us=0
+GTSPERF65 recent-valid-swaps=3 submit-to-transfer-mean-us=335887 max-us=497454
+GTSTE168 gpio=86 ctl=4 edges=15 intervals=14 outliers=0 min-us=8310 max-us=8352 valid=1 edge-millihz=120026
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=6 elapsed_us=82 end=0
+GTSDEVKS61 call=203 pid=158 process=profiled selector=31 seen=6 result=e00002c7
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=7 elapsed_us=65 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=8 elapsed_us=71 end=0
+GTSPANEL169 applied=1 active=1 rollback=0 frames=120 elapsed-us=1000048 intf-millihz=119994 autorefresh=80000001
+GTSBAT167 valid=1 percent=30 mv=3724 ma=-1409 external=1 charging=1 full=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=6 elapsed_us=65 end=0
+GTSAUDIO170 sample=6 dsp=13/0 glink=4003 qrtr=3 audio=60 amps=f lock=0 errors=0 service=1 opens=1 requests=0
+GTSPCM172 sample=6 running=0 want=0 sent=0 done=0 peak=0 writes=0 mix=0 volume=1000 written=0 played=0 late=0 clock=19200000/0 q32=1717986918400
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=6 elapsed_us=63 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=6 elapsed_us=68 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=9 elapsed_us=83 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=7 elapsed_us=71 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=6 elapsed_us=69 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=3 elapsed_us=34 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=6 elapsed_us=66 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=8 elapsed_us=69 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=6 elapsed_us=80 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=5 elapsed_us=73 end=0
+GTSDEVKS61 call=512 pid=60 process=sharingd selector=57 seen=1 result=e00002c7
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=3 elapsed_us=74 end=0
+GTSDEVKS61 call=570 pid=27 process=SpringBoard selector=135 seen=1 result=e00002c7
+GTSAUDIO170 sample=7 dsp=13/0 glink=4003 qrtr=3 audio=60 amps=f lock=0 errors=0 service=1 opens=1 requests=0
+GTSPCM172 sample=7 running=0 want=0 sent=0 done=0 peak=0 writes=0 mix=0 volume=1000 written=0 played=0 late=0 clock=19200000/0 q32=1717986918400
+GTSTOUCH59 sample reads=1 events=0 bad=0 retry=0 irq=1 head=0 point=0 count=0 id=0 dup=0 range=0 changed=0 bus=0
+GTSTOUCH59 tree depth=0 class=NativeHidInput built-in=1 display=1 usage=13/4 open=1 id=4294967804
+GTSTOUCH59 match product=Gts9uwifi Goodix touchscreen transport=I2C
+GTSTOUCH59 tree depth=1 class=IOHIDInterface built-in=1 display=1 usage=13/4 open=1 id=4294967806
+GTSTOUCH59 match product=Gts9uwifi Goodix touchscreen transport=I2C
+GTSTOUCH59 tree depth=2 class=GtsHidEdge59 built-in=1 display=1 usage=13/4 open=1 id=4294967807
+GTSTOUCH59 tree depth=3 class=IOHIDEventServiceUserClient built-in=0 display=0 usage=0/0 open=0 id=4294967816
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=6 elapsed_us=69 end=0
+GTSDEVKS61 call=584 pid=158 process=profiled selector=31 seen=7 result=e00002c7
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=6 elapsed_us=70 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=6 elapsed_us=66 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=4 elapsed_us=91 end=0
+GTSSCANOUT52 validate n=4 accepted=1 reason=0
+GTSSCANOUT53 pipeline=10
+GTSSCANOUT53 pipeline=11
+GTSSCANOUT52 completed n=4 generation=4 frames=4
+GTSDCVS164 vote=8 from=3 level=8 mhz=680 bw=5 reason=6 busy-us=4660 window-us=16713
+GTSSCANOUT52 validate n=5 accepted=1 reason=0
+GTSSCANOUT52 validate n=6 accepted=1 reason=0
+GTSDCVS164 vote=9 from=8 level=3 mhz=348 bw=2 reason=4 busy-us=0 window-us=16949
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=5 elapsed_us=84 end=0
+GTSSCANOUT52 copy n=4 status=0 bytes=21880320
+GTSSCANOUT53 pipeline=10
+GTSSCANOUT53 pipeline=11
+GTSSCANOUT52 completed n=5 generation=5 frames=5
+GTSDCVS164 vote=10 from=3 level=8 mhz=680 bw=5 reason=6 busy-us=1333 window-us=16615
+GTSSCANOUT52 copy n=5 status=0 bytes=21880320
+GTSSCANOUT53 pipeline=10
+GTSSCANOUT53 pipeline=11
+GTSSCANOUT52 completed n=6 generation=6 frames=6
+GTSSCANOUT52 copy n=6 status=0 bytes=21880320
+GTSDCVS164 vote=11 from=8 level=3 mhz=348 bw=2 reason=4 busy-us=0 window-us=16691
+GTSSCANOUT52 validate n=7 accepted=1 reason=0
+GTSSCANOUT53 pipeline=10
+GTSSCANOUT53 pipeline=11
+GTSSCANOUT52 completed n=7 generation=7 frames=7
+GTSDCVS164 vote=12 from=3 level=8 mhz=680 bw=5 reason=6 busy-us=6986 window-us=16658
+GTSSCANOUT52 copy n=7 status=0 bytes=21880320
+GTSSCANOUT52 validate n=8 accepted=1 reason=0
+GTSSCANOUT53 pipeline=10
+GTSSCANOUT53 pipeline=11
+GTSSCANOUT52 completed n=8 generation=8 frames=8
+GTSSCANOUT52 copy n=8 status=0 bytes=21880320
+GTSSCANOUT52 validate n=9 accepted=1 reason=0
+GTSSCANOUT53 pipeline=10
+GTSSCANOUT53 pipeline=11
+GTSSCANOUT52 client pid=225 type=0 status=0
+GTSSCANOUT52 client pid=225 type=0 status=0
+GTSSCANOUT52 validate n=10 accepted=1 reason=0
+GTSSCANOUT53 pipeline=10
+GTSSCANOUT53 pipeline=11
+GTSSCANOUT52 validate n=11 accepted=1 reason=0
+GTSSCANOUT53 pipeline=10
+GTSSCANOUT53 pipeline=11
+GTSSCANOUT52 validate n=12 accepted=1 reason=0
+GTSSCANOUT53 pipeline=10
+GTSSCANOUT53 pipeline=11
+GTSSCANOUT53 pipeline=10
+GTSSCANOUT53 pipeline=11
+GTSSCANOUT53 pipeline=10
+GTSSCANOUT53 pipeline=11
+GTSSCANOUT53 pipeline=10
+GTSSCANOUT53 pipeline=11
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=2 elapsed_us=21 end=0
+GTSSCANOUT53 pipeline=10
+GTSSCANOUT53 pipeline=11
+GTSSCANOUT53 pipeline=10
+GTSSCANOUT53 pipeline=11
+GTSSCANOUT53 pipeline=10
+GTSSCANOUT53 pipeline=11
+GTSSCANOUT53 pipeline=10
+GTSSCANOUT53 pipeline=11
+GTSSCANOUT53 pipeline=10
+GTSSCANOUT53 pipeline=11
+GTSAMP172 path=1 address=30 io=1 global=1 blocks=3323 blocks2=8000010 rx=30000 format=10180200 word=10 source=8 pcm=1007a0
+GTSAMP172 path=1 address=31 io=1 global=1 blocks=3323 blocks2=8000010 rx=30000 format=10180200 word=10 source=8 pcm=1007a0
+GTSAMP172 path=1 address=32 io=1 global=1 blocks=3323 blocks2=8000010 rx=30000 format=10180200 word=10 source=9 pcm=1007a0
+GTSAMP172 path=1 address=33 io=1 global=1 blocks=3323 blocks2=8000010 rx=30000 format=10180200 word=10 source=9 pcm=1007a0
+GTSDCVS164 vote=13 from=8 level=3 mhz=348 bw=2 reason=4 busy-us=0 window-us=16317
+GTSAMP172 address=30 eint1=c04000 eint3=2000002f eint18=400000 fault=0
+GTSAMP172 address=31 eint1=c04000 eint3=2000002f eint18=400000 fault=0
+GTSAMP172 address=32 eint1=c04000 eint3=2000002f eint18=400000 fault=0
+GTSAMP172 address=33 eint1=c04000 eint3=2000002f eint18=400000 fault=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=9 elapsed_us=68 end=0
+GTSDCVS164 vote=14 from=3 level=8 mhz=680 bw=5 reason=6 busy-us=1740 window-us=16919
+GTSDCVS164 vote=15 from=8 level=3 mhz=348 bw=2 reason=4 busy-us=0 window-us=16353
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=2 elapsed_us=10697 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=2 elapsed_us=786 end=0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=2 elapsed_us=30 end=0
+GTSBAT167 valid=1 percent=30 mv=3722 ma=-1527 external=1 charging=1 full=0
+GTSAUDIO170 sample=8 dsp=13/0 glink=4003 qrtr=3 audio=60 amps=f lock=f errors=0 service=1 opens=1 requests=1
+GTSPCM172 sample=8 running=1 want=1 sent=202 done=198 peak=0 writes=139 mix=4342 volume=182 written=1937020 played=95040 late=0 clock=19200000/0 q32=1717986918400
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=8 elapsed_us=77 end=0
+GTSDEVKS61 call=796 pid=158 process=profiled selector=31 seen=8 result=e00002c7
+GTSEDGE59 contact id=0 mask=7 touch=1 xy=30318/59857 edge=0
+GTSEDGE59 contact id=0 mask=3 touch=0 xy=0/0 edge=0
+GTSEDGE59 dispatch=1 type=11 tagged=0 begin=1 edge-begin=0 rejected=0
+GTSTOUCH59 hid=0 count=1 records=1 seq=1 xy=1369/1687
+GTSEDGE59 contact id=0 mask=7 touch=1 xy=30318/59821 edge=0
+GTSEDGE59 dispatch=2 type=11 tagged=0 begin=2 edge-begin=0 rejected=0
+GTSTOUCH59 hid=0 count=1 records=1 seq=2 xy=1369/1686
+GTSDCVS164 vote=16 from=3 level=8 mhz=680 bw=5 reason=5 busy-us=0 window-us=17307
+GTSEDGE59 contact id=0 mask=4 touch=1 xy=30364/59467 edge=0
+GTSEDGE59 dispatch=3 type=11 tagged=0 begin=2 edge-begin=0 rejected=0
+GTSTOUCH59 hid=0 count=1 records=1 seq=3 xy=1371/1676
+GTSEDGE59 contact id=0 mask=4 touch=1 xy=30474/55599 edge=0
+GTSEDGE59 dispatch=4 type=11 tagged=0 begin=2 edge-begin=0 rejected=0
+GTSTOUCH59 hid=0 count=1 records=1 seq=4 xy=1376/1567
+GTSEDGE59 contact id=0 mask=4 touch=1 xy=30386/54215 edge=0
+GTSEDGE59 dispatch=5 type=11 tagged=0 begin=2 edge-begin=0 rejected=0
+GTSTOUCH59 hid=0 count=1 records=1 seq=5 xy=1372/1528
+GTSEDGE59 contact id=0 mask=4 touch=1 xy=30008/51661 edge=0
+GTSEDGE59 dispatch=6 type=11 tagged=0 begin=2 edge-begin=0 rejected=0
+GTSTOUCH59 hid=0 count=1 records=1 seq=6 xy=1355/1456
+GTSEDGE59 contact id=0 mask=4 touch=1 xy=29388/49035 edge=0
+GTSEDGE59 dispatch=7 type=11 tagged=0 begin=2 edge-begin=0 rejected=0
+GTSTOUCH59 hid=0 count=1 records=1 seq=7 xy=1327/1382
+GTSEDGE59 contact id=0 mask=4 touch=1 xy=28570/46233 edge=0
+GTSEDGE59 dispatch=8 type=11 tagged=0 begin=2 edge-begin=0 rejected=0
+GTSTOUCH59 hid=0 count=1 records=1 seq=8 xy=1290/1303
+GTSEDGE59 contact id=0 mask=4 touch=1 xy=28082/44883 edge=0
+GTSEDGE59 dispatch=9 type=11 tagged=0 begin=2 edge-begin=0 rejected=0
+GTSTOUCH59 hid=0 count=1 records=1 seq=9 xy=1268/1265
+GTSEDGE59 contact id=0 mask=0 touch=1 xy=28082/44883 edge=0
+GTSEDGE59 dispatch=10 type=11 tagged=0 begin=2 edge-begin=0 rejected=0
+GTSTOUCH59 hid=0 count=1 records=1 seq=10 xy=1268/1265
+GTSEDGE59 contact id=0 mask=0 touch=1 xy=28082/44883 edge=0
+GTSEDGE59 dispatch=11 type=11 tagged=0 begin=2 edge-begin=0 rejected=0
+GTSTOUCH59 hid=0 count=1 records=1 seq=11 xy=1268/1265
+GTSEDGE59 contact id=0 mask=3 touch=0 xy=28082/44883 edge=0
+GTSEDGE59 dispatch=12 type=11 tagged=0 begin=2 edge-begin=0 rejected=0
+GTSTOUCH59 hid=0 count=0 records=1 seq=12 xy=0/0
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=24 elapsed_us=247 end=0
+GTSWAIT128 submit fence=120 ibs=6 wptr=6340 rptr=6259
+GTSWAIT128 ib=0 handle=32 va=10644b000 bytes=868 peek=0
+GTSWAIT128 head=0/0 70970001 3 70460001 19
+GTSWAIT128 head=0/4 70460001 18 70460001 28
+GTSWAIT128 head=0/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=0/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=0 va=10644b324 peek=0
+GTSCOHER131 tail=0/0 200000 70970001 8000001 703e8003
+GTSCOHER131 tail=0/4 40080980 2126008 1 703d0004
+GTSCOHER131 tail=0/8 2126000 1 1 0
+GTSCOHER131 tail=0/12 70460001 21 70460001 20
+GTSWAIT128 ib=1 handle=eb va=109e4e000 bytes=1224 peek=0
+GTSWAIT128 head=1/0 70970001 3 70460001 19
+GTSWAIT128 head=1/4 70460001 18 70460001 28
+GTSWAIT128 head=1/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=1/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=1 va=109e4e488 peek=0
+GTSCOHER131 tail=1/0 702c0001 3 70460001 21
+GTSCOHER131 tail=1/4 70460001 20 70460001 19
+GTSCOHER131 tail=1/8 70460001 18 70460001 31
+GTSCOHER131 tail=1/12 70460001 33 70928000 70268000
+GTSWAIT128 ib=2 handle=99 va=1157d6000 bytes=7648 peek=0
+GTSWAIT128 head=2/0 70970001 3 70460001 19
+GTSWAIT128 head=2/4 70460001 18 70460001 28
+GTSWAIT128 head=2/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=2/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=2 va=1157d7da0 peek=0
+GTSCOHER131 tail=2/0 26 70460004 9060001 5
+GTSCOHER131 tail=2/4 0 0 70460001 1a
+GTSCOHER131 tail=2/8 70438003 40000 0 0
+GTSCOHER131 tail=2/12 70460001 21 70460001 20
+GTSWAIT128 ib=3 handle=ef va=109e5a000 bytes=1408 peek=0
+GTSWAIT128 head=3/0 70970001 3 70460001 19
+GTSWAIT128 head=3/4 70460001 18 70460001 28
+GTSWAIT128 head=3/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=3/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=3 va=109e5a540 peek=0
+GTSCOHER131 tail=3/0 26 70460004 9040001 5
+GTSCOHER131 tail=3/4 0 0 70460001 1a
+GTSCOHER131 tail=3/8 70438003 40000 0 0
+GTSCOHER131 tail=3/12 70460001 21 70460001 20
+GTSWAIT128 ib=4 handle=7c va=11421b000 bytes=852 peek=0
+GTSWAIT128 head=4/0 70970001 3 70460001 19
+GTSWAIT128 head=4/4 70460001 18 70460001 28
+GTSWAIT128 head=4/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=4/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=4 va=11421b314 peek=0
+GTSCOHER131 tail=4/0 0 70d58003 0 0
+GTSCOHER131 tail=4/4 200000 70970001 8000001 70460001
+GTSCOHER131 tail=4/8 21 70460001 20 70460001
+GTSCOHER131 tail=4/12 19 70460001 33 70268000
+GTSWAIT128 ib=5 handle=f3 va=109e66000 bytes=9052 peek=0
+GTSWAIT128 head=5/0 70970001 3 70460001 19
+GTSWAIT128 head=5/4 70460001 18 70460001 28
+GTSWAIT128 head=5/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=5/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=5 va=109e6831c peek=0
+GTSCOHER131 tail=5/0 703e8003 40080980 2126018 1
+GTSCOHER131 tail=5/4 703d0004 2126010 1 1
+GTSCOHER131 tail=5/8 0 70460001 21 70460001
+GTSCOHER131 tail=5/12 20 70460001 31 70928000
+GTSWAIT128 submit fence=121 ibs=2 wptr=6406 rptr=6340
+GTSWAIT128 ib=0 handle=83 va=114237000 bytes=884 peek=0
+GTSWAIT128 head=0/0 70970001 3 70460001 19
+GTSWAIT128 head=0/4 70460001 18 70460001 28
+GTSWAIT128 head=0/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=0/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=0 va=114237334 peek=0
+GTSCOHER131 tail=0/0 703e8003 40080980 2126038 1
+GTSCOHER131 tail=0/4 703d0004 2126030 1 1
+GTSCOHER131 tail=0/8 0 70460001 21 70460001
+GTSCOHER131 tail=0/12 20 70460001 33 70268000
+GTSWAIT128 ib=1 handle=b1 va=115820000 bytes=1088 peek=0
+GTSWAIT128 head=1/0 70970001 3 70460001 19
+GTSWAIT128 head=1/4 70460001 18 70460001 28
+GTSWAIT128 head=1/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=1/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=1 va=115820400 peek=0
+GTSCOHER131 tail=1/0 703e8003 40080980 2126048 1
+GTSCOHER131 tail=1/4 703d0004 2126040 1 1
+GTSCOHER131 tail=1/8 0 70460001 21 70460001
+GTSCOHER131 tail=1/12 20 70460001 31 70928000
+GTSWAIT128 submit fence=122 ibs=6 wptr=6456 rptr=6375
+GTSWAIT128 ib=0 handle=ce va=115872000 bytes=868 peek=0
+GTSWAIT128 head=0/0 70970001 3 70460001 19
+GTSWAIT128 head=0/4 70460001 18 70460001 28
+GTSWAIT128 head=0/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=0/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=0 va=115872324 peek=0
+GTSCOHER131 tail=0/0 200000 70970001 8000001 703e8003
+GTSCOHER131 tail=0/4 40080980 2126068 1 703d0004
+GTSCOHER131 tail=0/8 2126060 1 1 0
+GTSCOHER131 tail=0/12 70460001 21 70460001 20
+GTSWAIT128 ib=1 handle=22 va=102142000 bytes=1224 peek=0
+GTSWAIT128 head=1/0 70970001 3 70460001 19
+GTSWAIT128 head=1/4 70460001 18 70460001 28
+GTSWAIT128 head=1/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=1/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=1 va=102142488 peek=0
+GTSCOHER131 tail=1/0 702c0001 3 70460001 21
+GTSCOHER131 tail=1/4 70460001 20 70460001 19
+GTSCOHER131 tail=1/8 70460001 18 70460001 31
+GTSCOHER131 tail=1/12 70460001 33 70928000 70268000
+GTSWAIT128 ib=2 handle=21 va=10213e000 bytes=7648 peek=0
+GTSWAIT128 head=2/0 70970001 3 70460001 19
+GTSWAIT128 head=2/4 70460001 18 70460001 28
+GTSWAIT128 head=2/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=2/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=2 va=10213fda0 peek=0
+GTSCOHER131 tail=2/0 26 70460004 9060001 5
+GTSCOHER131 tail=2/4 0 0 70460001 1a
+GTSCOHER131 tail=2/8 70438003 40000 0 0
+GTSCOHER131 tail=2/12 70460001 21 70460001 20
+GTSWAIT128 ib=3 handle=26 va=10214e000 bytes=1408 peek=0
+GTSWAIT128 head=3/0 70970001 3 70460001 19
+GTSWAIT128 head=3/4 70460001 18 70460001 28
+GTSWAIT128 head=3/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=3/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=3 va=10214e540 peek=0
+GTSCOHER131 tail=3/0 26 70460004 9040001 5
+GTSCOHER131 tail=3/4 0 0 70460001 1a
+GTSCOHER131 tail=3/8 70438003 40000 0 0
+GTSCOHER131 tail=3/12 70460001 21 70460001 20
+GTSWAIT128 ib=4 handle=81 va=11422f000 bytes=852 peek=0
+GTSWAIT128 head=4/0 70970001 3 70460001 19
+GTSWAIT128 head=4/4 70460001 18 70460001 28
+GTSWAIT128 head=4/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=4/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=4 va=11422f314 peek=0
+GTSCOHER131 tail=4/0 0 70d58003 0 0
+GTSCOHER131 tail=4/4 200000 70970001 8000001 70460001
+GTSCOHER131 tail=4/8 21 70460001 20 70460001
+GTSCOHER131 tail=4/12 19 70460001 33 70268000
+GTSWAIT128 ib=5 handle=60 va=1141c8000 bytes=9052 peek=0
+GTSWAIT128 head=5/0 70970001 3 70460001 19
+GTSWAIT128 head=5/4 70460001 18 70460001 28
+GTSWAIT128 head=5/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=5/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=5 va=1141ca31c peek=0
+GTSCOHER131 tail=5/0 703e8003 40080980 2126078 1
+GTSCOHER131 tail=5/4 703d0004 2126070 1 1
+GTSCOHER131 tail=5/8 0 70460001 21 70460001
+GTSCOHER131 tail=5/12 20 70460001 31 70928000
+GTSWAIT128 submit fence=123 ibs=2 wptr=6522 rptr=6456
+GTSWAIT128 ib=0 handle=83 va=114237000 bytes=884 peek=0
+GTSWAIT128 head=0/0 70970001 3 70460001 19
+GTSWAIT128 head=0/4 70460001 18 70460001 28
+GTSWAIT128 head=0/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=0/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=0 va=114237334 peek=0
+GTSCOHER131 tail=0/0 703e8003 40080980 2126038 1
+GTSCOHER131 tail=0/4 703d0004 2126030 1 1
+GTSCOHER131 tail=0/8 0 70460001 21 70460001
+GTSCOHER131 tail=0/12 20 70460001 33 70268000
+GTSWAIT128 ib=1 handle=97 va=1157d0000 bytes=1088 peek=0
+GTSWAIT128 head=1/0 70970001 3 70460001 19
+GTSWAIT128 head=1/4 70460001 18 70460001 28
+GTSWAIT128 head=1/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=1/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=1 va=1157d0400 peek=0
+GTSCOHER131 tail=1/0 703e8003 40080980 2126048 1
+GTSCOHER131 tail=1/4 703d0004 2126040 1 1
+GTSCOHER131 tail=1/8 0 70460001 21 70460001
+GTSCOHER131 tail=1/12 20 70460001 31 70928000
+GTSWAIT128 submit fence=124 ibs=6 wptr=6572 rptr=6491
+GTSWAIT128 ib=0 handle=32 va=10644b000 bytes=868 peek=0
+GTSWAIT128 head=0/0 70970001 3 70460001 19
+GTSWAIT128 head=0/4 70460001 18 70460001 28
+GTSWAIT128 head=0/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=0/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=0 va=10644b324 peek=0
+GTSCOHER131 tail=0/0 200000 70970001 8000001 703e8003
+GTSCOHER131 tail=0/4 40080980 2126008 1 703d0004
+GTSCOHER131 tail=0/8 2126000 1 1 0
+GTSCOHER131 tail=0/12 70460001 21 70460001 20
+GTSWAIT128 ib=1 handle=b5 va=11582c000 bytes=1224 peek=0
+GTSWAIT128 head=1/0 70970001 3 70460001 19
+GTSWAIT128 head=1/4 70460001 18 70460001 28
+GTSWAIT128 head=1/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=1/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=1 va=11582c488 peek=0
+GTSCOHER131 tail=1/0 702c0001 3 70460001 21
+GTSCOHER131 tail=1/4 70460001 20 70460001 19
+GTSCOHER131 tail=1/8 70460001 18 70460001 31
+GTSCOHER131 tail=1/12 70460001 33 70928000 70268000
+GTSWAIT128 ib=2 handle=b1 va=115820000 bytes=7648 peek=0
+GTSWAIT128 head=2/0 70970001 3 70460001 19
+GTSWAIT128 head=2/4 70460001 18 70460001 28
+GTSWAIT128 head=2/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=2/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=2 va=115821da0 peek=0
+GTSCOHER131 tail=2/0 26 70460004 9060001 5
+GTSCOHER131 tail=2/4 0 0 70460001 1a
+GTSCOHER131 tail=2/8 70438003 40000 0 0
+GTSCOHER131 tail=2/12 70460001 21 70460001 20
+GTSWAIT128 ib=3 handle=d6 va=11588e000 bytes=1408 peek=0
+GTSWAIT128 head=3/0 70970001 3 70460001 19
+GTSWAIT128 head=3/4 70460001 18 70460001 28
+GTSWAIT128 head=3/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=3/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=3 va=11588e540 peek=0
+GTSCOHER131 tail=3/0 26 70460004 9040001 5
+GTSCOHER131 tail=3/4 0 0 70460001 1a
+GTSCOHER131 tail=3/8 70438003 40000 0 0
+GTSCOHER131 tail=3/12 70460001 21 70460001 20
+GTSWAIT128 ib=4 handle=7c va=11421b000 bytes=852 peek=0
+GTSWAIT128 head=4/0 70970001 3 70460001 19
+GTSWAIT128 head=4/4 70460001 18 70460001 28
+GTSWAIT128 head=4/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=4/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=4 va=11421b314 peek=0
+GTSCOHER131 tail=4/0 0 70d58003 0 0
+GTSCOHER131 tail=4/4 200000 70970001 8000001 70460001
+GTSCOHER131 tail=4/8 21 70460001 20 70460001
+GTSCOHER131 tail=4/12 19 70460001 33 70268000
+GTSWAIT128 ib=5 handle=d9 va=115898000 bytes=9052 peek=0
+GTSWAIT128 head=5/0 70970001 3 70460001 19
+GTSWAIT128 head=5/4 70460001 18 70460001 28
+GTSWAIT128 head=5/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=5/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=5 va=11589a31c peek=0
+GTSCOHER131 tail=5/0 703e8003 40080980 2126018 1
+GTSCOHER131 tail=5/4 703d0004 2126010 1 1
+GTSCOHER131 tail=5/8 0 70460001 21 70460001
+GTSCOHER131 tail=5/12 20 70460001 31 70928000
+GTSWAIT128 submit fence=125 ibs=2 wptr=6638 rptr=6572
+GTSWAIT128 ib=0 handle=83 va=114237000 bytes=884 peek=0
+GTSWAIT128 head=0/0 70970001 3 70460001 19
+GTSWAIT128 head=0/4 70460001 18 70460001 28
+GTSWAIT128 head=0/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=0/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=0 va=114237334 peek=0
+GTSCOHER131 tail=0/0 703e8003 40080980 2126038 1
+GTSCOHER131 tail=0/4 703d0004 2126030 1 1
+GTSCOHER131 tail=0/8 0 70460001 21 70460001
+GTSCOHER131 tail=0/12 20 70460001 33 70268000
+
+QCOM USB LOSS overflow=0 contention=146 transport=0
+GTSWAIT128 head=1/0 70970001 3 70460001 19
+GTSWAIT128 head=1/4 70460001 18 70460001 28
+GTSWAIT128 head=1/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=1/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=1 va=10003a400 peek=0
+GTSCOHER131 tail=1/0 703e8003 40080980 2126048 1
+GTSCOHER131 tail=1/4 703d0004 2126040 1 1
+GTSCOHER131 tail=1/8 0 70460001 21 70460001
+GTSCOHER131 tail=1/12 20 70460001 31 70928000
+GTSWAIT128 submit fence=126 ibs=6 wptr=6688 rptr=6607
+GTSWAIT128 ib=0 handle=ce va=115872000 bytes=868 peek=0
+GTSWAIT128 head=0/0 70970001 3 70460001 19
+GTSWAIT128 head=0/4 70460001 18 70460001 28
+GTSWAIT128 head=0/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=0/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=0 va=115872324 peek=0
+GTSCOHER131 tail=0/0 200000 70970001 8000001 703e8003
+GTSCOHER131 tail=0/4 40080980 2126068 1 703d0004
+GTSCOHER131 tail=0/8 2126060 1 1 0
+GTSCOHER131 tail=0/12 70460001 21 70460001 20
+GTSWAIT128 ib=1 handle=99 va=1157d6000 bytes=1224 peek=0
+GTSWAIT128 head=1/0 70970001 3 70460001 19
+GTSWAIT128 head=1/4 70460001 18 70460001 28
+GTSWAIT128 head=1/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=1/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=1 va=1157d6488 peek=0
+GTSCOHER131 tail=1/0 702c0001 3 70460001 21
+GTSCOHER131 tail=1/4 70460001 20 70460001 19
+GTSCOHER131 tail=1/8 70460001 18 70460001 31
+GTSCOHER131 tail=1/12 70460001 33 70928000 70268000
+GTSWAIT128 ib=2 handle=97 va=1157d0000 bytes=7648 peek=0
+GTSWAIT128 head=2/0 70970001 3 70460001 19
+GTSWAIT128 head=2/4 70460001 18 70460001 28
+GTSWAIT128 head=2/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=2/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=2 va=1157d1da0 peek=0
+GTSCOHER131 tail=2/0 26 70460004 9060001 5
+GTSCOHER131 tail=2/4 0 0 70460001 1a
+GTSCOHER131 tail=2/8 70438003 40000 0 0
+GTSCOHER131 tail=2/12 70460001 21 70460001 20
+GTSWAIT128 ib=3 handle=eb va=109e4e000 bytes=1408 peek=0
+GTSWAIT128 head=3/0 70970001 3 70460001 19
+GTSWAIT128 head=3/4 70460001 18 70460001 28
+GTSWAIT128 head=3/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=3/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=3 va=109e4e540 peek=0
+GTSCOHER131 tail=3/0 26 70460004 9040001 5
+GTSCOHER131 tail=3/4 0 0 70460001 1a
+GTSCOHER131 tail=3/8 70438003 40000 0 0
+GTSCOHER131 tail=3/12 70460001 21 70460001 20
+GTSWAIT128 ib=4 handle=81 va=11422f000 bytes=852 peek=0
+GTSWAIT128 head=4/0 70970001 3 70460001 19
+GTSWAIT128 head=4/4 70460001 18 70460001 28
+GTSWAIT128 head=4/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=4/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=4 va=11422f314 peek=0
+GTSCOHER131 tail=4/0 0 70d58003 0 0
+GTSCOHER131 tail=4/4 200000 70970001 8000001 70460001
+GTSCOHER131 tail=4/8 21 70460001 20 70460001
+GTSCOHER131 tail=4/12 19 70460001 33 70268000
+GTSWAIT128 ib=5 handle=ef va=109e5a000 bytes=9052 peek=0
+GTSWAIT128 head=5/0 70970001 3 70460001 19
+GTSWAIT128 head=5/4 70460001 18 70460001 28
+GTSWAIT128 head=5/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=5/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=5 va=109e5c31c peek=0
+GTSCOHER131 tail=5/0 703e8003 40080980 2126078 1
+GTSCOHER131 tail=5/4 703d0004 2126070 1 1
+GTSCOHER131 tail=5/8 0 70460001 21 70460001
+GTSCOHER131 tail=5/12 20 70460001 31 70928000
+GTSWAIT128 submit fence=127 ibs=2 wptr=6754 rptr=6688
+GTSWAIT128 ib=0 handle=83 va=114237000 bytes=884 peek=0
+GTSWAIT128 head=0/0 70970001 3 70460001 19
+GTSWAIT128 head=0/4 70460001 18 70460001 28
+GTSWAIT128 head=0/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=0/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=0 va=114237334 peek=0
+GTSCOHER131 tail=0/0 703e8003 40080980 2126038 1
+GTSCOHER131 tail=0/4 703d0004 2126030 1 1
+GTSCOHER131 tail=0/8 0 70460001 21 70460001
+GTSCOHER131 tail=0/12 20 70460001 33 70268000
+GTSWAIT128 ib=1 handle=b0 va=11581c000 bytes=1088 peek=0
+GTSWAIT128 head=1/0 70970001 3 70460001 19
+GTSWAIT128 head=1/4 70460001 18 70460001 28
+GTSWAIT128 head=1/8 70460001 33 70268000 48ab1f01
+GTSWAIT128 head=1/12 1fffeff 70268000 408e0701 68
+GTSCOHER131 tail-ib=1 va=11581c400 peek=0
+GTSCOHER131 tail=1/0 703e8003 40080980 2126048 1
+GTSCOHER131 tail=1/4 703d0004 2126040 1 1
+GTSCOHER131 tail=1/8 0 70460001 21 70460001
+GTSCOHER131 tail=1/12 20 70460001 31 70928000
+GTSPOWER60 system-blank=1 frame=1
+GTSPIXEL56 frame=1 kind=1 nonblack=0 box=0/0/0/0
+GTSPIXEL56 palette frame=1 colors=ff000000/00000000/00000000/00000000 counts=5470080/0/0/0 other=0
+GTSPOWER60 system-blank=2 frame=2
+GTSPIXEL56 frame=2 kind=1 nonblack=0 box=0/0/0/0
+GTSPIXEL56 palette frame=2 colors=ff000000/00000000/00000000/00000000 counts=5470080/0/0/0 other=0
+GTSDCVS164 vote=17 from=8 level=3 mhz=348 bw=2 reason=4 busy-us=0 window-us=16470
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=50 elapsed_us=478 end=0
+GTSEDGE59 contact id=0 mask=7 touch=1 xy=10076/1774 edge=0
+GTSEDGE59 dispatch=13 type=11 tagged=0 begin=3 edge-begin=0 rejected=0
+GTSTOUCH59 hid=0 count=1 records=1 seq=13 xy=455/50
+GTSDCVS164 vote=18 from=3 level=8 mhz=680 bw=5 reason=5 busy-us=0 window-us=17408
+GTSEDGE59 contact id=0 mask=4 touch=1 xy=10098/1844 edge=0
+GTSEDGE59 dispatch=14 type=11 tagged=0 begin=3 edge-begin=0 rejected=0
+GTSTOUCH59 hid=0 count=1 records=1 seq=14 xy=456/52
+GTSEDGE59 contact id=0 mask=4 touch=1 xy=10142/1950 edge=0
+GTSEDGE59 dispatch=15 type=11 tagged=0 begin=3 edge-begin=0 rejected=0
+GTSTOUCH59 hid=0 count=1 records=1 seq=15 xy=458/55
+GTSSCANOUT52 client pid=184 type=0 status=0
+GTSSCANOUT52 client pid=184 type=0 status=0
+GTSEDGE59 contact id=0 mask=4 touch=1 xy=10518/3086 edge=0
+GTSEDGE59 dispatch=16 type=11 tagged=0 begin=3 edge-begin=0 rejected=0
+GTSTOUCH59 hid=0 count=1 records=1 seq=16 xy=475/87
+GTSTOUCH59 hid=0 count=1 records=1 seq=17 xy=490/106
+GTSTOUCH59 hid=0 count=1 records=1 seq=18 xy=490/86
+GTSTOUCH59 hid=0 count=1 records=1 seq=19 xy=478/49
+GTSTOUCH59 hid=0 count=1 records=1 seq=20 xy=469/31
+GTSTOUCH59 hid=0 count=1 records=1 seq=21 xy=449/9
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=3 elapsed_us=21 end=0
+GTSTOUCH59 hid=0 count=1 records=1 seq=22 xy=429/3
+GTSTOUCH59 hid=0 count=1 records=1 seq=23 xy=429/3
+GTSTOUCH59 hid=0 count=0 records=1 seq=24 xy=0/0
+GTSSCANOUT52 client pid=262 type=0 status=0
+GTSSCANOUT52 client pid=262 type=0 status=0
+GTSKEY64 native-keyboard-event=1 options=0
+GTSEDGE59 dispatch=1 type=3 tagged=0 begin=0 edge-begin=0 rejected=0
+GTSKEY64 physical=90 mask=2 hid=0
+GTSDESKTOP161 pid=57 submit=120 status=0 us=868 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=61 failures=0 verified=4 differing-rows=0 last-ms=7
+GTSAUDIO170 sample=9 dsp=13/0 glink=4003 qrtr=3 audio=60 amps=f lock=f errors=0 service=1 opens=1 requests=3
+GTSPCM172 sample=9 running=1 want=0 sent=702 done=698 peak=0 writes=184 mix=4342 volume=182 written=1983100 played=335040 late=0 clock=19200000/0 q32=1717986918400
+GTSKEY64 native-keyboard-event=1 options=0
+GTSEDGE59 dispatch=2 type=3 tagged=0 begin=0 edge-begin=0 rejected=0
+GTSKEY64 physical=10 mask=0 hid=0
+GTSTOUCH59 sample reads=27 events=26 bad=0 retry=7 irq=1 head=0 point=0 count=0 id=0 dup=0 range=0 changed=0 bus=0
+GTSTOUCH59 tree depth=0 class=NativeHidInput built-in=1 display=1 usage=13/4 open=1 id=4294967804
+GTSTOUCH59 match product=Gts9uwifi Goodix touchscreen transport=I2C
+GTSTOUCH59 tree depth=1 class=IOHIDInterface built-in=1 display=1 usage=13/4 open=1 id=4294967806
+GTSTOUCH59 match product=Gts9uwifi Goodix touchscreen transport=I2C
+GTSTOUCH59 tree depth=2 class=GtsHidEdge59 built-in=1 display=1 usage=13/4 open=1 id=4294967807
+GTSTOUCH59 tree depth=3 class=IOHIDEventServiceUserClient built-in=0 display=0 usage=0/0 open=0 id=4294967816
+GTSDESKTOP161 pid=57 submit=240 status=0 us=1945 lock-us=130
+GTSFRONT123 pid=57 Desktop144 frames=121 failures=0 verified=4 differing-rows=0 last-ms=9
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=2 elapsed_us=18 end=0
+GTSDESKTOP161 pid=57 submit=360 status=0 us=1998 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=181 failures=0 verified=4 differing-rows=0 last-ms=6
+GTSDESKTOP161 pid=57 submit=480 status=0 us=1765 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=241 failures=0 verified=4 differing-rows=0 last-ms=18
+GTSDESKTOP161 pid=57 submit=600 status=0 us=4014 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=301 failures=0 verified=4 differing-rows=0 last-ms=7
+GTSDESKTOP161 pid=57 submit=720 status=0 us=3298 lock-us=0
+GTSAUDIO170 sample=10 dsp=13/0 glink=4003 qrtr=3 audio=60 amps=f lock=f errors=0 service=1 opens=1 requests=3
+GTSPCM172 sample=10 running=0 want=0 sent=797 done=797 peak=0 writes=184 mix=4342 volume=182 written=1983100 played=382560 late=0 clock=19200000/0 q32=1717986918400
+GTSFRONT123 pid=57 Desktop144 frames=361 failures=0 verified=4 differing-rows=0 last-ms=7
+GTSBAT167 valid=1 percent=30 mv=3647 ma=-2923 external=1 charging=1 full=0
+GTSDESKTOP161 pid=57 submit=840 status=0 us=2605 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=421 failures=0 verified=4 differing-rows=0 last-ms=4
+GTSDESKTOP161 pid=57 submit=960 status=0 us=1588 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=481 failures=0 verified=4 differing-rows=0 last-ms=3
+GTSDESKTOP161 pid=57 submit=1080 status=0 us=1614 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=541 failures=0 verified=4 differing-rows=0 last-ms=3
+GTSEDGE59 dispatch=100 type=11 tagged=19 begin=12 edge-begin=2 rejected=0
+GTSDESKTOP161 pid=57 submit=1200 status=0 us=1614 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=601 failures=0 verified=4 differing-rows=0 last-ms=4
+GTSDESKTOP161 pid=57 submit=1320 status=0 us=1794 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=661 failures=0 verified=4 differing-rows=0 last-ms=6
+GTSDESKTOP161 pid=57 submit=1440 status=0 us=1673 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=721 failures=0 verified=4 differing-rows=0 last-ms=5
+GTSAUDIO170 sample=11 dsp=13/0 glink=4003 qrtr=3 audio=60 amps=f lock=f errors=0 service=1 opens=1 requests=3
+GTSPCM172 sample=11 running=0 want=0 sent=797 done=797 peak=0 writes=184 mix=4342 volume=182 written=1983100 played=382560 late=0 clock=19200000/0 q32=1717986918400
+GTSTOUCH59 sample reads=145 events=144 bad=0 retry=73 irq=1 head=0 point=0 count=0 id=0 dup=0 range=0 changed=0 bus=0
+GTSTOUCH59 tree depth=0 class=NativeHidInput built-in=1 display=1 usage=13/4 open=1 id=4294967804
+GTSTOUCH59 match product=Gts9uwifi Goodix touchscreen transport=I2C
+GTSTOUCH59 tree depth=1 class=IOHIDInterface built-in=1 display=1 usage=13/4 open=1 id=4294967806
+GTSTOUCH59 match product=Gts9uwifi Goodix touchscreen transport=I2C
+GTSTOUCH59 tree depth=2 class=GtsHidEdge59 built-in=1 display=1 usage=13/4 open=1 id=4294967807
+GTSTOUCH59 tree depth=3 class=IOHIDEventServiceUserClient built-in=0 display=0 usage=0/0 open=0 id=4294967816
+GTSDESKTOP161 pid=57 submit=1560 status=0 us=1585 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=781 failures=0 verified=4 differing-rows=0 last-ms=5
+GTSDESKTOP161 pid=57 submit=1680 status=0 us=2759 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=841 failures=0 verified=4 differing-rows=0 last-ms=4
+GTSDESKTOP161 pid=57 submit=1800 status=0 us=1771 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=901 failures=0 verified=4 differing-rows=0 last-ms=3
+GTSDCVS164 vote=19 from=8 level=3 mhz=348 bw=2 reason=4 busy-us=0 window-us=17366
+GTSDCVS164 vote=20 from=3 level=8 mhz=680 bw=5 reason=5 busy-us=0 window-us=17365
+GTSDESKTOP161 pid=57 submit=1920 status=0 us=2009 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=961 failures=0 verified=4 differing-rows=0 last-ms=5
+GTSPROGRESS61 sample=2 seconds=60 calls=5970 wrap10=75/75 stash34=0/0 info93=0/0 state17=5480/0
+GTSPROGRESS61 process sample=2 pid=1 name=launchd
+GTSPROGRESS61 process sample=2 pid=24 name=UserEventAgent
+GTSPROGRESS61 process sample=2 pid=27 name=SpringBoard
+GTSPROGRESS61 process sample=2 pid=45 name=keybagd
+GTSPROGRESS61 process sample=2 pid=57 name=backboardd
+GTSPROGRESS61 process sample=2 pid=88 name=usermanagerd
+GTSPROGRESS61 process sample=2 pid=116 name=securityd
+GTSPROGRESS61 process sample=2 pid=117 name=mobileactivation
+GTSPROGRESS61 census sample=2 pid-limit=2048 present=228 watched=8
+GTSFRAME52 sample=2 stage=10 clients=12 last-client=262/0 swaps=967 accepted=967 rejected=0 copy-calls=967 copy-ok=0 completed=967 frames=2 vsync=0 guard=0 console=4
+GTSBL170 sample=2 stage=4 requests=3 target=817 current=817 errors=0 last=0
+GTSCADENCE165 completed=967 delta=964 us=30000876 swaps-per-sec-x1000=32132 configured-hz=120 events=0 refresh-published=1
+GTSTIMING166 intf=1 enable=0 status=0 counters=0 frame=6676 delta=3592 us=30000814 valid=1 intf-millihz=119730
+GTSPOWER64 pm-stage=4 status=0 ordinal=1 calls=4 d+5808: b90 738 3c8 3c7 3c7 ff000000 0 1 1 0 0 0 0 0 0 0
+GTSPERF65 sample=2 copies=0 last-us=0 mean-us=0 max-us=0 bytes-last=0 interval-copies-per-sec-x1000=0 interval-us=30000815
+GTSPERF65 recent-valid-swaps=64 submit-to-transfer-mean-us=6678 max-us=12264
+GTSDESKTOP161 pid=57 submit=2040 status=0 us=1969 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=1021 failures=0 verified=4 differing-rows=0 last-ms=4
+GTSCHG175 result=8 st=9/18 mode=5 q4-before=6c q4=6c input=10 fast=20 io=1 source=0 target-ma=0 die-temp-x10=-999 owned=0 vbus-mv=0 pump=1 cc=0 fast-ma=0
+GTSAUDIO170 sample=12 dsp=13/0 glink=4003 qrtr=3 audio=60 amps=f lock=f errors=0 service=1 opens=1 requests=3
+GTSPCM172 sample=12 running=0 want=0 sent=797 done=797 peak=0 writes=184 mix=4342 volume=182 written=1983100 played=382560 late=0 clock=19200000/0 q32=1717986918400
+GTSBAT167 valid=1 percent=30 mv=3726 ma=-1005 external=1 charging=1 full=0
+GTSAUDIO170 sample=13 dsp=13/0 glink=4003 qrtr=3 audio=60 amps=f lock=f errors=0 service=1 opens=1 requests=3
+GTSPCM172 sample=13 running=0 want=0 sent=797 done=797 peak=0 writes=184 mix=4342 volume=182 written=1983100 played=382560 late=0 clock=19200000/0 q32=1717986918400
+GTSTOUCH59 sample reads=190 events=189 bad=0 retry=101 irq=1 head=0 point=0 count=0 id=0 dup=0 range=0 changed=0 bus=0
+GTSTOUCH59 tree depth=0 class=NativeHidInput built-in=1 display=1 usage=13/4 open=1 id=4294967804
+GTSTOUCH59 match product=Gts9uwifi Goodix touchscreen transport=I2C
+GTSTOUCH59 tree depth=1 class=IOHIDInterface built-in=1 display=1 usage=13/4 open=1 id=4294967806
+GTSTOUCH59 match product=Gts9uwifi Goodix touchscreen transport=I2C
+GTSTOUCH59 tree depth=2 class=GtsHidEdge59 built-in=1 display=1 usage=13/4 open=1 id=4294967807
+GTSTOUCH59 tree depth=3 class=IOHIDEventServiceUserClient built-in=0 display=0 usage=0/0 open=0 id=4294967816
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=3 elapsed_us=21 end=0
+GTSDESKTOP161 pid=57 submit=2160 status=0 us=3378 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=1081 failures=0 verified=4 differing-rows=0 last-ms=5
+GTSDESKTOP161 pid=57 submit=2280 status=0 us=1890 lock-us=0
+GTSEDGE59 dispatch=200 type=11 tagged=32 begin=22 edge-begin=3 rejected=0
+GTSFRONT123 pid=57 Desktop144 frames=1141 failures=0 verified=4 differing-rows=0 last-ms=7
+GTSCHG175 result=8 st=9/18 mode=5 q4-before=6c q4=6c input=10 fast=20 io=1 source=0 target-ma=0 die-temp-x10=-999 owned=0 vbus-mv=0 pump=1 cc=0 fast-ma=0
+GTSDESKTOP161 pid=57 submit=2400 status=0 us=2770 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=1201 failures=0 verified=4 differing-rows=0 last-ms=14
+GTSAUDIO170 sample=14 dsp=13/0 glink=4003 qrtr=3 audio=60 amps=f lock=f errors=0 service=1 opens=1 requests=3
+GTSPCM172 sample=14 running=0 want=0 sent=797 done=797 peak=0 writes=184 mix=4342 volume=182 written=1983100 played=382560 late=0 clock=19200000/0 q32=1717986918400
+GTSDESKTOP161 pid=57 submit=2520 status=0 us=2766 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=1261 failures=0 verified=4 differing-rows=0 last-ms=8
+GTSBAT167 valid=1 percent=30 mv=3678 ma=-2318 external=1 charging=1 full=0
+GTSDESKTOP161 pid=57 submit=2640 status=0 us=1733 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=1321 failures=0 verified=4 differing-rows=0 last-ms=7
+GTSDESKTOP161 pid=57 submit=2760 status=0 us=1649 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=1381 failures=0 verified=4 differing-rows=0 last-ms=9
+GTSDESKTOP161 pid=57 submit=2880 status=0 us=1870 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=1441 failures=0 verified=4 differing-rows=0 last-ms=8
+GTSDESKTOP161 pid=57 submit=3000 status=0 us=1599 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=1501 failures=0 verified=4 differing-rows=0 last-ms=3
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=3 elapsed_us=21 end=0
+GTSFRONT123 pid=303 Plugin166 image-loaded process=Preferences
+GTSFRONT123 pid=303 Plugin166 init-enter process=Preferences port=51715
+GTSFRONT123 pid=303 Plugin166 settings-client-enter
+GTSFRONT123 pid=303 GTSGMEM166 Turnip=upstream-memory-swap render-mode=auto
+GTSFRONT123 pid=303 Plugin166 device-open cache-writable=1 candidate=2
+GTSDESKTOP161 pid=57 submit=3120 status=0 us=2656 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=1561 failures=0 verified=4 differing-rows=0 last-ms=10
+GTSFRONT123 pid=303 Plugin166 settings-device-returned
+GTSAUDIO170 sample=15 dsp=13/0 glink=4003 qrtr=3 audio=60 amps=f lock=f errors=0 service=1 opens=1 requests=3
+GTSPCM172 sample=15 running=0 want=0 sent=797 done=797 peak=0 writes=184 mix=4342 volume=182 written=1983100 played=382560 late=0 clock=19200000/0 q32=1717986918400
+GTSTOUCH59 sample reads=284 events=283 bad=0 retry=152 irq=1 head=0 point=0 count=0 id=0 dup=0 range=0 changed=0 bus=0
+GTSDESKTOP161 pid=57 submit=3240 status=0 us=2523 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=1621 failures=0 verified=4 differing-rows=0 last-ms=4
+GTSDESKTOP161 pid=57 submit=3360 status=0 us=2235 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=1681 failures=0 verified=4 differing-rows=0 last-ms=4
+GTSDESKTOP161 pid=57 submit=3480 status=0 us=2324 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=1741 failures=0 verified=4 differing-rows=0 last-ms=7
+GTSDESKTOP161 pid=57 submit=3600 status=0 us=2180 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=1801 failures=0 verified=4 differing-rows=0 last-ms=4
+UFSDMA prepared=1 utrll=cf422000 utrlh=00000008 rsr=00000001 ucd=8cf423000 dbw=00000001 dbl=00000000 polls=14 elapsed_us=150 end=0
+GTSCHG175 result=8 st=9/18 mode=5 q4-before=6c q4=6c input=10 fast=20 io=1 source=0 target-ma=0 die-temp-x10=-999 owned=0 vbus-mv=0 pump=1 cc=0 fast-ma=0
+GTSAUDIO170 sample=16 dsp=13/0 glink=4003 qrtr=3 audio=60 amps=f lock=f errors=0 service=1 opens=1 requests=3
+GTSPCM172 sample=16 running=0 want=0 sent=797 done=797 peak=0 writes=184 mix=4342 volume=182 written=1983100 played=382560 late=0 clock=19200000/0 q32=1717986918400
+GTSBAT167 valid=1 percent=30 mv=3668 ma=-3470 external=1 charging=1 full=0
+GTSDESKTOP161 pid=57 submit=3720 status=0 us=2090 lock-us=0
+GTSEDGE59 dispatch=300 type=11 tagged=47 begin=35 edge-begin=4 rejected=0
+GTSFRONT123 pid=57 Desktop144 frames=1861 failures=0 verified=4 differing-rows=0 last-ms=5
+GTSDESKTOP161 pid=57 submit=3840 status=0 us=2155 lock-us=0
+GTSFRONT123 pid=57 Desktop144 frames=1921 failures=0 verified=4 differing-rows=0 last-ms=4
+GTSFRONT123 pid=109 Plugin166 image-loaded process=iconservicesagent
+GTSFRONT123 pid=109 Plugin166 init-enter process=iconservicesagent port=12291
+GTSFRONT123 pid=109 Plugin166 settings-client-enter
+GTSFRONT123 pid=109 GTSGMEM166 Turnip=upstream-memory-swap render-mode=auto
+GTSFRONT123 pid=109 Plugin166 device-open cache-writable=1 candidate=2
+GTSDESKTOP161 pid=57 submit=3960 status=0 us=4313 lock-us=0
+GTSDESKTOP161 pid=57 submit=4080 status=0 us=3375 lock-us=0
+GTSDESKTOP161 pid=57 submit=4200 status=0 us=2144 lock-us=0
+GTSAUDIO170 sample=17 dsp=13/0 glink=4003 qrtr=3 audio=60 amps=f lock=f errors=0 service=1 opens=1 requests=3
+GTSPCM172 sample=17 running=0 want=0 sent=797 done=797 peak=0 writes=184 mix=4342 volume=182 written=1983100 played=382560 late=0 clock=19200000/0 q32=1717986918400
+GTSDESKTOP161 pid=57 submit=4320 status=0 us=3813 lock-us=0
+GTSTOUCH59 sample reads=406 events=405 bad=0 retry=204 irq=1 head=0 point=0 count=0 id=0 dup=0 range=0 changed=0 bus=0
+GTSDESKTOP161 pid=57 submit=4440 status=0 us=2080 lock-us=169
+GTSDESKTOP161 pid=57 submit=4560 status=0 us=3213 lock-us=0
+GTSDESKTOP161 pid=57 submit=4680 status=0 us=1895 lock-us=0
+GTSKEY64 native-keyboard-event=1 options=0
+GTSEDGE59 dispatch=3 type=3 tagged=0 begin=0 edge-begin=0 rejected=0
+GTSKEY64 physical=90 mask=2 hid=0
+GTSKEY64 native-keyboard-event=1 options=0
+GTSEDGE59 dispatch=4 type=3 tagged=0 begin=0 edge-begin=0 rejected=0
+GTSKEY64 physical=10 mask=0 hid=0
+GTSPOWER60 system-blank=3 frame=3
+GTSPIXEL56 frame=3 kind=1 nonblack=0 box=0/0/0/0
+GTSPIXEL56 palette frame=3 colors=ff000000/00000000/00000000/00000000 counts=5470080/0/0/0 other=0
+GTSPOWER60 system-blank=4 frame=4
+GTSPIXEL56 frame=4 kind=1 nonblack=0 box=0/0/0/0
+GTSPIXEL56 palette frame=4 colors=ff000000/00000000/00000000/00000000 counts=5470080/0/0/0 other=0
+GTSAMP172 path=2 address=30 io=1 global=1 blocks=3323 blocks2=8000010 rx=30000 format=10180200 word=10 source=8 pcm=1007a0
+GTSAMP172 path=2 address=31 io=1 global=1 blocks=3323 blocks2=8000010 rx=30000 format=10180200 word=10 source=8 pcm=1007a0
+GTSAMP172 path=2 address=32 io=1 global=1 blocks=3323 blocks2=8000010 rx=30000 format=10180200 word=10 source=9 pcm=1007a0
+GTSAMP172 path=2 address=33 io=1 global=1 blocks=3323 blocks2=8000010 rx=30000 format=10180200 word=10 source=9 pcm=1007a0
+GTSAMP172 address=30 eint1=c04000 eint3=200001bf eint18=30400000 fault=0
+GTSAMP172 address=31 eint1=c04000 eint3=200001bf eint18=30400000 fault=0
+GTSAMP172 address=32 eint1=c04000 eint3=200001bf eint18=30400000 fault=0
+GTSAMP172 address=33 eint1=c04000 eint3=200001bf eint18=30400000 fault=0
+GTSPROGRESS61 sample=3 seconds=90 calls=6566 wrap10=80/80 stash34=0/0 info93=0/0 state17=6045/0
+GTSPROGRESS61 process sample=3 pid=1 name=launchd
+GTSPROGRESS61 process sample=3 pid=24 name=UserEventAgent
+GTSPROGRESS61 process sample=3 pid=27 name=SpringBoard
+GTSPROGRESS61 process sample=3 pid=45 name=keybagd
+GTSPROGRESS61 process sample=3 pid=57 name=backboardd
+GTSPROGRESS61 process sample=3 pid=88 name=usermanagerd
+GTSPROGRESS61 process sample=3 pid=116 name=securityd
+GTSPROGRESS61 process sample=3 pid=117 name=mobileactivation
+GTSPROGRESS61 census sample=3 pid-limit=2048 present=237 watched=8
+GTSFRAME52 sample=3 stage=10 clients=12 last-client=262/0 swaps=2337 accepted=2337 rejected=0 copy-calls=2337 copy-ok=0 completed=2337 frames=4 vsync=0 guard=0 console=4
+GTSBL170 sample=3 stage=4 requests=4 target=0 current=0 errors=0 last=0
+GTSCADENCE165 completed=2337 delta=1370 us=30001212 swaps-per-sec-x1000=45664 configured-hz=120 events=0 refresh-published=1
+GTSTIMING166 intf=1 enable=0 status=0 counters=0 frame=10276 delta=3600 us=30001254 valid=1 intf-millihz=119994
+GTSPOWER64 pm-stage=4 status=0 ordinal=1 calls=4 d+5808: b90 738 921 921 921 ff000000 0 1 1 0 0 0 0 0 0 0
+GTSPERF65 sample=3 copies=0 last-us=0 mean-us=0 max-us=0 bytes-last=0 interval-copies-per-sec-x1000=0 interval-us=30001292
+GTSPERF65 recent-valid-swaps=64 submit-to-transfer-mean-us=4750 max-us=7976
+GTSCHG175 result=8 st=9/18 mode=5 q4-before=6c q4=6c input=10 fast=20 io=1 source=0 target-ma=0 die-temp-x10=-999 owned=0 vbus-mv=0 pump=1 cc=0 fast-ma=0
+GTSAUDIO170 sample=18 dsp=13/0 glink=4003 qrtr=3 audio=60 amps=f lock=f errors=0 service=1 opens=1 requests=4
+GTSPCM172 sample=18 running=1 want=1 sent=975 done=971 peak=601 writes=213 mix=9589 volume=182 written=4344828 played=83520 late=0 clock=19200000/0 q32=1717986918400
+GTSBAT167 valid=1 percent=30 mv=3732 ma=-736 external=1 charging=1 full=0

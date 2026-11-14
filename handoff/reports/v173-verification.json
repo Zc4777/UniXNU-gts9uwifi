@@ -1,0 +1,46 @@
+{
+  "version": 173,
+  "passed": true,
+  "hardware_tested": false,
+  "AP_sha256": "07c8cdbc28ac4851bfb47241c018c8a49948bd160ef02eb4c1808f793d74f55d",
+  "AP_bytes": 100669440,
+  "kernel_sha256": "134c12dc7823efecaca8ba694f1f871a7f92768e1afc6826c4d544bf419cbb5b",
+  "candidate_sha256": "66e09f2ba7e7d1f83a8704449ba9a60ae83f3d704d3c66414b80ab684c332a98",
+  "changed_payload_files": [
+    "EFI/UniXNU/Payloads/kernel.macho"
+  ],
+  "userdata_included": false,
+  "tests": {
+    "charging_policy": 40,
+    "ADC_transport": 10,
+    "USB_models": 28,
+    "USB_hotplug_cycles": 12,
+    "packed_ARM64_groups": 11,
+    "audio_diagnostics": "exact read-only function,16 live reads and8 sample limit"
+  },
+  "charging": {
+    "input": "measured4.5..5.5V only; SM5440 must be inactive",
+    "current": "SDP/unknown500mA; CDP/DCP capped1500mA",
+    "temperature": "fuel-gauge die fallback,5..45C stop limits;500mA above40C; recovery hysteresis",
+    "full_PD_PPS": false,
+    "pack_thermistor": false
+  },
+  "USB": {
+    "fixes": [
+      "complete hardware halt/reset before event-ring rewind",
+      "verify every endpoint command and require new host configuration/DTR",
+      "restore MUIC automatic sink D+/D- route only when VBUS and sink mode agree"
+    ],
+    "hardware_acceptance": "unplug/replug pending"
+  },
+  "audio": {
+    "status": "user reports v172 remains silent; nonzero PCM and5266 DSP completions observed",
+    "v173": "live PLL and input-pin activity; per-run PCM metrics; v172 audio parameters and gains preserved"
+  },
+  "limitations": [
+    "No audible playback or charging/hotplug success claimed before flash",
+    "PD/PPS and SM5440 fast charging are not implemented; high/unknown VBUS refuses switching-charge takeover",
+    "Pack thermistor is not ported; die temperature fallback is not a pack measurement",
+    "check_xnu.py profile validator supports darwin22 only; Darwin23 wrapper refused; full current Darwin23 kernel compilation/link and source-matched USB archive passed"
+  ]
+}

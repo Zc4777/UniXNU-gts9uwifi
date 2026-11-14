@@ -1,0 +1,3 @@
+
+
+Local gts9uwifi v144 directly integrates backboardd Metal discovery through the actual audited IOAcceleratorES subclass and owner-signed plugin. Normal display swaps use the official GPU scanout client/presenter;no startup colour/drawing probes. Backboardd has a separate512MiB VA/64MiB BO policy and scoped continuous submission;other desktop processes remain unadmitted. Plugin load,frame counts and failures are serial logged. Original executable/trust modules and native security paths remain. Local build/policy/signature/final-image checks passed;desktop discovery,QuartzCore compatibility and sustained rendering are hardware-pending.

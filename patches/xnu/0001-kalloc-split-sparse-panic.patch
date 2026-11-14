@@ -1,0 +1,19 @@
+--- /tmp/tmp.6g9nbH7G8K/kalloc.c.orig	2026-11-01 17:04:36.542378738 +0800
++++ /home/zc4777/unixnu-work/UniXNU/out/gts9uwifi/ipados-17.7.11-21H461/gts9uwifi/tree/.cache/xnu-work/osfmk/kern/kalloc.c	2026-11-01 17:04:36.558514623 +0800
+@@ -1072,7 +1072,15 @@
+ 			if (macho_list && (kext_mh->magic != MH_MAGIC_64 ||
+ 			    kext_mh->sizeofcmds > end - cur - sizeof(*kext_mh) ||
+ 			    kext_mh->ncmds > kext_mh->sizeofcmds / sizeof(struct load_command))) {
+-				panic("kalloc_type_view_parse: malformed sparse component header");
++				/* Split for this board's bring-up: the screen shows which
++				 * condition failed, since there is no console yet. */
++				if (kext_mh->magic != MH_MAGIC_64) {
++					panic("kalloc: sparse header magic");
++				}
++				if (kext_mh->sizeofcmds > end - cur - sizeof(*kext_mh)) {
++					panic("kalloc: sparse header sizeofcmds");
++				}
++				panic("kalloc: sparse header ncmds");
+ 			}
+ 			if (kext_mh->magic == 0) {
+ 				/*

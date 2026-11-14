@@ -1,0 +1,144 @@
+##
+#  Samsung Galaxy Tab S9 Ultra (Wi-Fi), SM-X910.
+#  Copyright (c) 2018, Linaro Limited. All rights reserved.
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  #
+  # The vendor DXE binaries. Samsung's SM8550 tablets share the boot firmware
+  # family, and the pinned Device-Binaries submodule ships gts9wifi but no
+  # SM-X910 dump yet. Everything below therefore resolves through this one
+  # name: after dumping the SM-X910 abl/xbl and importing it as
+  # Binaries/gts9uwifi, change this line and nothing else.
+  #
+  DEFINE VENDOR_BINARIES = gts9wifi
+
+################################################################################
+#
+# FD Section
+#
+################################################################################
+
+[FD.SILICIUM_UEFI]
+BaseAddress   = $(FD_BASE)|gArmTokenSpaceGuid.PcdFdBaseAddress # The base address of the FLASH Device.
+Size          = $(FD_SIZE)|gArmTokenSpaceGuid.PcdFdSize        # The size in bytes of the FLASH Device
+ErasePolarity = 1
+
+# This one is tricky, it must be: BlockSize * NumBlocks = Size
+#
+# Spelled out rather than $(FD_BLOCKS): the unixnu driver passes the block count
+# as a decimal string and the EDK II FDF parser reads numbers as hex, which
+# turned 768 blocks into 0x768. The block count is fixed by [uefi_fd] size in
+# Resources/Configs/gts9uwifi.toml (0x300000 / 0x1000 = 0x300); the board
+# preflight refuses the build if the two disagree.
+BlockSize     = 0x1000
+NumBlocks     = 0x300
+
+################################################################################
+#
+# FD Region layout: the whole flash device is one firmware volume, compressed.
+#
+################################################################################
+
+0x00000000|$(FD_SIZE)
+gArmTokenSpaceGuid.PcdFvBaseAddress|gArmTokenSpaceGuid.PcdFvSize
+FV = FVMAIN_COMPACT
+
+################################################################################
+#
+# FV Section
+#
+################################################################################
+
+[FV.FvMain]
+FvNameGuid         = 631008B0-B2D1-410A-8B49-2C5C4D8ECC7E
+BlockSize          = 0x1000
+NumBlocks          = 0        # This FV gets compressed so make it just big enough
+FvAlignment        = 8        # FV alignment and FV attributes setting.
+ERASE_POLARITY     = 1
+MEMORY_MAPPED      = TRUE
+STICKY_WRITE       = TRUE
+LOCK_CAP           = TRUE
+LOCK_STATUS        = TRUE
+WRITE_DISABLED_CAP = TRUE
+WRITE_ENABLED_CAP  = TRUE
+WRITE_STATUS       = TRUE
+WRITE_LOCK_CAP     = TRUE
+WRITE_LOCK_STATUS  = TRUE
+READ_DISABLED_CAP  = TRUE
+READ_ENABLED_CAP   = TRUE
+READ_STATUS        = TRUE
+READ_LOCK_CAP      = TRUE
+READ_LOCK_STATUS   = TRUE
+
+  !include Include/APRIORI.inc
+  !include Include/DXE.inc
+  !include Include/RAW.inc
+
+  # RAM Manager
+  #
+  # It walks the partitions to hand spare DRAM back to the allocator, and ASSERTS
+  # ("Failed to Locate RAW Partition Protocol!") when the storage stack is not
+  # there. With GTS9UWIFI_VENDOR_HW = 0 nothing publishes partitions, so it stays
+  # out; UniXNU's own ShengBootMemoryDxe does the memory expansion.
+!if $(GTS9UWIFI_VENDOR_HW) == 1
+  INF SiliciumPkg/Drivers/RamManagerDxe/RamManagerDxe.inf
+!endif
+
+  # SmBios
+  INF MdeModulePkg/Universal/SmbiosDxe/SmbiosDxe.inf
+  INF SiliciumPkg/Drivers/SmBiosTableDxe/SmBiosTableDxe.inf
+
+  # UniXNU boot chain: the boot manager, its driver registrar, the RAM disk
+  # driver that publishes the boot image payload as a block device, and the
+  # XNU loader.
+  INF UniXNUPkg/Application/UniXNU/UniXNU.inf
+  INF UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
+  INF UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
+  INF DarwinBootPkg/Driver/DarwinBoot.inf
+
+  # ACPI
+  #INF MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableDxe.inf
+  #INF MdeModulePkg/Universal/Acpi/AcpiPlatformDxe/AcpiPlatformDxe.inf
+  #INF RuleOverride = ACPITABLE gts9uwifi/AcpiTables.inf
+
+  # IORT DT
+  INF QcomPkg/Drivers/IortDtDxe/IortDtDxe.inf
+
+  # Device Tree
+  #INF EmbeddedPkg/Drivers/DtPlatformDxe/DtPlatformDxe.inf
+  #FILE FREEFORM = 25462CDA-221F-47DF-AC1D-259CFAA4E326 {
+  #  SECTION RAW = gts9uwifiPkg/FdtBlob/sm8550-samsung-gts9uwifi.dtb
+  #  SECTION UI = "Device Tree"
+  #}
+
+  !include QcomPkg/Extra.fdf.inc
+
+[FV.FVMAIN_COMPACT]
+FvAlignment        = 8
+ERASE_POLARITY     = 1
+MEMORY_MAPPED      = TRUE
+STICKY_WRITE       = TRUE
+LOCK_CAP           = TRUE
+LOCK_STATUS        = TRUE
+WRITE_DISABLED_CAP = TRUE
+WRITE_ENABLED_CAP  = TRUE
+WRITE_STATUS       = TRUE
+WRITE_LOCK_CAP     = TRUE
+WRITE_LOCK_STATUS  = TRUE
+READ_DISABLED_CAP  = TRUE
+READ_ENABLED_CAP   = TRUE
+READ_STATUS        = TRUE
+READ_LOCK_CAP      = TRUE
+READ_LOCK_STATUS   = TRUE
+
+  INF SiliciumPkg/Sec/Sec.inf
+
+  FILE FV_IMAGE = 9E21FD93-9C72-4c15-8C4B-E77F1DB2D792 {
+    SECTION GUIDED EE4E5898-3914-4259-9D6E-DC7BD79403CF PROCESSING_REQUIRED = TRUE {
+      SECTION FV_IMAGE = FVMAIN
+    }
+  }
+
+  !include SiliciumPkg/Common.fdf.inc

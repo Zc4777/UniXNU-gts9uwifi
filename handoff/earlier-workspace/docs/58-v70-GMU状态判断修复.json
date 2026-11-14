@@ -1,0 +1,88 @@
+{
+  "status": "validated_v70_GMU_state_guard_fix_hardware_pending",
+  "kernel_sha256": "7791ea50b752fa729627f9a3790101aaa1809473a18e8965d4993d9c5f156065",
+  "tar_sha256": "7cb8a8b13c533f17dd0b86b4643d5b2695d8edf7e7141f203e5b38cbd6d63412",
+  "efi_changes": [
+    "EFI/UniXNU/Payloads/kernel.macho"
+  ],
+  "source_changes": [
+    "kits/gts9uwifi/GtsGpuClocks70.h",
+    "kits/gts9uwifi/GtsGpuPlatform70.cpp",
+    "kits/gts9uwifi/GtsLegacyDisplay.cpp",
+    "scripts/build-gts-legacy-display.py"
+  ],
+  "source_removed": [
+    "kits/gts9uwifi/GtsGpuClocks69.h",
+    "kits/gts9uwifi/GtsGpuPlatform69.cpp"
+  ],
+  "basis": {
+    "version": 69,
+    "log_sha256": "f679a88983e52b7b4333d17b8f32c1c5a9ae9792cc140f21589820b0c07bc9f4",
+    "bytes": 199168,
+    "gpu_lines": [
+      "GTSGPU69 thread=0 stage=3OMobileFramebuff",
+      "GTSGPU69 begin stage=3 cpu-present-retained=1",
+      "GTSGPU69 enter-window=0 pa=171000 offset=4",
+      "GTSGPU69 enter-window=1 pa=3d90000 offset=9108",
+      "GTSGPU69 write-window=1 offset=9108 value=22f800",
+      "GTSGPU69 write-window=1 offset=9108 value=f822f800",
+      "GTSGPU69 write-window=1 offset=7000 value=80000001",
+      "GTSGPU69 enter-window=0 pa=171000 offset=10",
+      "GTSGPU69 write-window=0 offset=18 value=1",
+      "GTSGPU69 write-window=1 offset=911c value=1",
+      "GTSGPU69 enter-window=1 pa=3d90000 offset=911c",
+      "GTSGPU69 enter-window=2 pa=3da0000 offset=0",
+      "GTSGPU69 base error=0 complete=3 writes=5 step=8 cx-ready=1 smmu-ready=1",
+      "GTSGPU69 smmu scr0=2f0406 id0=4c017e18 id1=40000016 id2=5511 gfsr=0 streams=0 gmu-clock=80002001",
+      "GTSGPU69 enter-window=3 pa=152000 offset=0",
+      "GTSGPU69 enter-window=1 pa=3d90000 offset=1000",
+      "GTSGPU69 clocks error=13 step=1 ready=0 writes=0 lock-polls=0 hub-polls=0 gmu-polls=0",
+      "GTSGPU69 sources vote-before=e0257f after=0 pll-before=100 mode=100 op=0 l=0 alpha=0 hub-before=0 after=0 gmu-before=0 after=0",
+      "GTSGPU69 branches gmu-before=2001 after=0 ahb=0 cxo=0 hub=0 demet=0 axi=0 memnoc=0"
+    ],
+    "observed": "base CX/SMMU passed; GMU clock changed from 0x80002001 to 0x2001; PLL1 stopped and RCG configs zero; v69 clock-only ownership guard refused before writes",
+    "unverified": "actual CM3 reset/HFI/RSC/retention state, GMU clock-source startup, firmware/HFI/GPU or Metal readiness"
+  },
+  "changes": [
+    "retain hardware-proven v68 CX/SMMU base unchanged",
+    "replace v69 clock-on-is-live refusal with actual reset/HFI/RSC/retention preflight when GMU registers are clocked",
+    "proceed only for reset=1, HFI=0, RSC busy=0 and retention=0; reject active GX or preexisting SMMU streams",
+    "retain bounded PLL1/GMU/hub startup and read-only post-check; emit preflight values even on refusal"
+  ],
+  "safety": "GMU/RSCC/CX_MISC mappings remain read-only; no writes to GMU reset/firmware, GX, PLL0 or SMMU translations; actual active/busy/retained/unknown state refused before clock-source writes; no unclocked GMU reads; abort on first I/O error and bounded timeouts",
+  "unchanged": [
+    "Setup skip and Data contents",
+    "CPU framebuffer, write-combined mapping, touch and physical keys",
+    "root authentication, 3E CPU/memory configuration",
+    "original Apple code, trust caches, ADT, UEFI, boot args and device tree"
+  ],
+  "tests": {
+    "passed": true,
+    "results": [
+      "PASS 50 GPU clock gate/error/timeout/device-regression cases (software peer only)",
+      "PASS 172 GMU clock order/fault/timeout/ownership cases (software peer only)"
+    ],
+    "header_sha256": {
+      "GtsGpuPower68.h": "fc3c0774426fb42433ccae9881f363e5de8db8de475746195fac416f782c153f",
+      "GtsGpuClocks70.h": "707b953d4c2aa4983cda077345c969d8f783c17ed2af9adb383053ff4874f92b"
+    },
+    "hardware_tested": false
+  },
+  "original_Apple_text_and_boot_tar_roundtrip": true,
+  "expected_logs": [
+    "GTSGPU70 preflight observed=",
+    "GTSGPU70 base error=0 complete=3",
+    "GTSGPU70 clocks error=0 step=8 ready=1",
+    "GTSGPU70 gmu-state reset="
+  ],
+  "instructions_zh": "Odin AP 只刷 boot-gpu-gmu-state-v70-3E.tar。不刷 userdata。保持 USB 连接，启动约2分钟后检查桌面和日志。失败可刷回 boot-skip-setup-v66-3E.tar。",
+  "references": [
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/gpu/drm/msm/adreno/a6xx_gmu.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/clk/qcom/gpucc-sm8550.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/clk/qcom/clk-alpha-pll.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/clk/qcom/clk-rcg2.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/clk/qcom/gcc-sm8550.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/arch/arm64/boot/dts/qcom/sm8550.dtsi"
+  ],
+  "limits": "v70 hardware result pending; fixes observed false ownership refusal, actual GMU state must be observed on device; no firmware/HFI/GPU command submission or Metal acceleration yet"
+}

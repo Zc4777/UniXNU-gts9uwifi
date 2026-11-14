@@ -1,0 +1,164 @@
+--- /dev/null
++++ b/security/gts_loader_trace151.h
+@@ -0,0 +1,12 @@
++#pragma once
++/* Exact process/file scope for read-only loader diagnostics. */
++static inline int gtsLoaderName151(const char *name) {
++ return name && (!strcmp(name,"backboardd") || !strcmp(name,"gtsgpuprobe113"));
++}
++static inline int gtsLoaderPath151(const char *path) {
++ if(!path)return 0;
++ const char *base=strrchr(path,'/');base=base?base+1:path;
++ int bundle=0;for(const char *at=path;*at;++at)if(!strncmp(at,"/NativeAdrenoMetal.bundle/",sizeof("/NativeAdrenoMetal.bundle/")-1)){bundle=1;break;}
++ return !strcmp(base,"NativeAdrenoMetal") || !strcmp(base,"libgts_metal_bridge.dylib") || !strcmp(base,"libvulkan_freedreno.dylib") ||
++  (!strcmp(base,"Info.plist") && bundle);
++}
+--- a/security/mac_vfs.c
++++ b/security/mac_vfs.c
+@@ -1646,6 +1646,19 @@
+ 	return error;
+ }
+ 
++#include "gts_loader_trace151.h"
++/* Passive observation after the real policy callback; never changes its result. */
++void gts_loader_trace151(const char *phase, struct vnode *vp, int result)
++{
++ char name[17]={0},path[192]={0};int length=sizeof(path);
++ proc_selfname(name,sizeof(name));
++ if(!gtsLoaderName151(name) || !vp || vn_getpath(vp,path,&length) || !gtsLoaderPath151(path))return;
++ static unsigned counts[2][2];unsigned actor=!strcmp(name,"backboardd")?0:1;
++ unsigned n=__atomic_fetch_add(&counts[actor][result!=0],1,__ATOMIC_RELAXED);
++ if(n>=(result?32u:64u))return;
++ printf("GTSLOAD151 pid=%d process=%s phase=%s status=%d path=%s\n",proc_selfpid(),name,phase,result,path);
++}
++
+ int
+ mac_vnode_check_open(vfs_context_t ctx, struct vnode *vp, int acc_mode)
+ {
+@@ -1664,6 +1677,7 @@
+ 	}
+ 	VFS_KERNEL_DEBUG_START1(52, vp);
+ 	MAC_CHECK(vnode_check_open, cred, vp, mac_vnode_label(vp), acc_mode);
++	gts_loader_trace151("open",vp,error);
+ 	VFS_KERNEL_DEBUG_END1(52, vp);
+ 	return error;
+ }
+--- a/security/mac_file.c
++++ b/security/mac_file.c
+@@ -47,6 +47,8 @@
+ 
+ #include <security/mac_internal.h>
+ 
++extern void gts_loader_trace151(const char *, struct vnode *, int);
++
+ int
+ mac_file_check_create(struct ucred *cred)
+ {
+@@ -158,6 +160,7 @@
+ 	int error;
+ 
+ 	MAC_CHECK(file_check_library_validation, proc, fg, slice_offset, error_message, error_message_size);
++	if(fg && FILEGLOB_DTYPE(fg)==DTYPE_VNODE)gts_loader_trace151("library-validation",(struct vnode *)fg_get_data(fg),error);
+ 	return error;
+ }
+ 
+@@ -183,6 +186,7 @@
+ 		panic("file_check_mmap increased max protections");
+ 	}
+ 	*maxprot = maxp;
++	if(fg && FILEGLOB_DTYPE(fg)==DTYPE_VNODE)gts_loader_trace151("mmap",(struct vnode *)fg_get_data(fg),error);
+ 	return error;
+ }
+ 
+--- a/iokit/Kernel/IOUserClient.cpp
++++ b/iokit/Kernel/IOUserClient.cpp
+@@ -2694,6 +2694,21 @@
+ 	return internal_io_service_match_property_table(service, matching, matchingCnt, matches);
+ }
+ 
++extern "C" void proc_selfname(char *,int);
++static void gts_iokit_trace151(const char *phase,const char *key,int status,unsigned present)
++{
++ if(!key || (strcmp(key,"MetalPluginName") && strcmp(key,"MetalPluginClassName") && strcmp(key,"IOAcceleratorES")))return;
++ char name[17]={};proc_selfname(name,sizeof(name));unsigned actor;
++ if(!strcmp(name,"backboardd"))actor=0;else if(!strcmp(name,"gtsgpuprobe113"))actor=1;else return;
++ static unsigned counts[2];if(__atomic_fetch_add(&counts[actor],1,__ATOMIC_RELAXED)>=64)return;
++ printf("GTSIO151 pid=%d process=%s phase=%s key=%s status=%d present=%u\n",proc_selfpid(),name,phase,key,status,present);
++}
++static void gts_matching_trace151(const char *phase,OSDictionary *dict,int status,unsigned present)
++{
++ OSString *key=OSDynamicCast(OSString,dict->getObject("IOProviderClass"));
++ if(key)gts_iokit_trace151(phase,key->getCStringNoCopy(),status,present);
++}
++
+ static kern_return_t
+ internal_io_service_get_matching_services(
+ 	mach_port_t main_port,
+@@ -2716,6 +2731,7 @@
+ 		IOTaskRegistryCompatibilityMatching(current_task(), dict);
+ 		*existing = IOUserIterator::withIterator(IOService::getMatchingServices( dict ));
+ 		kr = kIOReturnSuccess;
++		gts_matching_trace151("matching-services",dict,kr,*existing!=nullptr);
+ 	} else {
+ 		kr = kIOReturnBadArgument;
+ 	}
+@@ -2799,6 +2815,7 @@
+ 		IOTaskRegistryCompatibilityMatching(current_task(), dict);
+ 		*service = IOService::copyMatchingService( dict );
+ 		kr = *service ? kIOReturnSuccess : kIOReturnNotFound;
++		gts_matching_trace151("matching-service",dict,kr,*service!=nullptr);
+ 	} else {
+ 		kr = kIOReturnBadArgument;
+ 	}
+@@ -3652,12 +3669,13 @@
+ 	CHECK( IORegistryEntry, registry_entry, entry );
+ 
+ #if CONFIG_MACF
+-	if (0 != mac_iokit_check_get_property(kauth_cred_get(), entry, property_name)) {
+-		return kIOReturnNotPermitted;
+-	}
++	int gts_mac151=mac_iokit_check_get_property(kauth_cred_get(), entry, property_name);
++	gts_iokit_trace151("property-policy",property_name,gts_mac151,2);
++	if(gts_mac151){return kIOReturnNotPermitted;}
+ #endif
+ 
+ 	obj = IOCopyPropertyCompatible(entry, property_name);
++	gts_iokit_trace151("property-object",property_name,0,obj!=nullptr);
+ 	if (!obj) {
+ 		return kIOReturnNoResources;
+ 	}
+@@ -3720,12 +3738,13 @@
+ 	CHECK( IORegistryEntry, registry_entry, entry );
+ 
+ #if CONFIG_MACF
+-	if (0 != mac_iokit_check_get_property(kauth_cred_get(), entry, property_name)) {
+-		return kIOReturnNotPermitted;
+-	}
++	int gts_mac151=mac_iokit_check_get_property(kauth_cred_get(), entry, property_name);
++	gts_iokit_trace151("property-policy",property_name,gts_mac151,2);
++	if(gts_mac151){return kIOReturnNotPermitted;}
+ #endif
+ 
+ 	obj = IOCopyPropertyCompatible(entry, property_name);
++	gts_iokit_trace151("property-object",property_name,0,obj!=nullptr);
+ 	if (!obj) {
+ 		return kIOReturnNotFound;
+ 	}
+@@ -3767,13 +3786,14 @@
+ 	CHECK( IORegistryEntry, registry_entry, entry );
+ 
+ #if CONFIG_MACF
+-	if (0 != mac_iokit_check_get_property(kauth_cred_get(), entry, property_name)) {
+-		return kIOReturnNotPermitted;
+-	}
++	int gts_mac151=mac_iokit_check_get_property(kauth_cred_get(), entry, property_name);
++	gts_iokit_trace151("property-policy",property_name,gts_mac151,2);
++	if(gts_mac151){return kIOReturnNotPermitted;}
+ #endif
+ 
+ 	obj = entry->copyProperty( property_name,
+ 	    IORegistryEntry::getPlane( plane ), options );
++	gts_iokit_trace151("property-object",property_name,0,obj!=nullptr);
+ 	if (!obj) {
+ 		return kIOReturnNotFound;
+ 	}

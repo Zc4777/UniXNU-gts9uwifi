@@ -1,0 +1,21 @@
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -7670,6 +7670,18 @@
+ static void
+ native_gpu_addon_prepare(proc_t p, user_addr_t scratch)
+ {
++	uint32_t probe113 = 0;
++	if (PE_parse_boot_argn("gts-gpu-probe", &probe113, sizeof(probe113)) && probe113 == 113) {
++		native_gpu_addon_install(p, scratch);
++		static const char source113[] = "/private/var/ngpu/daemons", point113[] = "/System/Library/LaunchDaemons";
++		native_gpu_addon_mount(p, scratch, 0x600, source113, sizeof(source113), point113, sizeof(point113),
++		    "/System/Library/LaunchDaemons/com.apple.backboardd.plist",
++		    "/System/Library/LaunchDaemons/org.blu-sharky.adrenoprobed.plist", &native_gpu_addon2_stage, &native_gpu_addon2_status);
++		printf("GTSUSER113 addon files=%d written=%d same=%d failed=%d error=%d mount=%d/%d before-launchd=1\n",
++		    native_gpu_addon_files, native_gpu_addon_written, native_gpu_addon_same, native_gpu_addon_failed, native_gpu_addon_error,
++		    native_gpu_addon2_stage, native_gpu_addon2_status);
++		return;
++	}
+ 	uint32_t enabled = 0;
+ 	if (!PE_parse_boot_argn("sheng-gpu-addon", &enabled, sizeof(enabled)) || enabled != 1) {
+ 		return;

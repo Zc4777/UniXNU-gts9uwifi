@@ -1,0 +1,41 @@
+{
+  "version": 176,
+  "base": 175,
+  "hardware_tested": false,
+  "AP_sha256": "c4f7c934583b26c79fbc0f44731845d83a8df309fe3d091e7a8d7db14dd9dce9",
+  "AP_bytes": 100669440,
+  "userdata_included": false,
+  "wifi_phase": "power and PCIe identity probe",
+  "Ath12kWifi": {
+    "revision": "5f7f5a8a9f02f7ab45ed10a2f226e348c519a838",
+    "production_objects": 125,
+    "XNU_imports": 13,
+    "missing_imports": 0,
+    "duplicate_definitions": 0,
+    "linked": true,
+    "runtime_started": false
+  },
+  "endpoint_DMA_enabled": false,
+  "firmware_loaded": false,
+  "OS_network_interface_published": false,
+  "changed_existing_sources": [
+    "package/AdspProbe.cpp",
+    "package/WifiProbe.cpp",
+    "package/GtsLegacyDisplay.cpp",
+    "scripts/build-gts-legacy-display.py",
+    "board.toml",
+    "feeds.toml"
+  ],
+  "changed_native_sources": [
+    "kits/gts9uwifi/GtsLegacyDisplay.cpp",
+    "scripts/build-gts-legacy-display.py",
+    "kits/gts9uwifi/AdspProbe.cpp"
+  ],
+  "USB_and_charging_unchanged": true,
+  "checks": {
+    "owner_power_cases": 28,
+    "PCIe_cases": 5,
+    "packed_ARM64_groups": 4
+  },
+  "next": "Verify GTSWIFI176 serial lines and endpoint 0x110717cb before DMA/firmware bring-up"
+}

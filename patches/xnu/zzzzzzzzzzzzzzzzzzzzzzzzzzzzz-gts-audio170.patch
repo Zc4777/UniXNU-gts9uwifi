@@ -1,0 +1,32 @@
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -7685,7 +7685,7 @@
+ 	uint32_t probe122 = 0;
+ 	if (PE_parse_boot_argn("gts-gpu-probe", &probe122, sizeof(probe122)) && probe122 == 122) {
+ 		native_gpu_addon_install(p, scratch);
+-		if ((native_gpu_addon_files != 7 && native_gpu_addon_files != 12 && native_gpu_addon_files != 14) || native_gpu_addon_failed || native_gpu_addon_error) {
++		if ((native_gpu_addon_files != 7 && native_gpu_addon_files != 12 && native_gpu_addon_files != 14 && native_gpu_addon_files != 16) || native_gpu_addon_failed || native_gpu_addon_error) {
+ 			printf("GTSEXEC122 refused files=%d failed=%d error=%d stock-cache=1\n", native_gpu_addon_files, native_gpu_addon_failed, native_gpu_addon_error);
+ 			return;
+ 		}
+@@ -7708,7 +7708,7 @@
+ 		    "/System/Library/Extensions/AGXMetalA10.bundle", "/System/Library/Extensions/NativeAdrenoMetal.bundle/Info.plist", &native_gpu_addon3_stage, &native_gpu_addon3_status);
+ 		printf("GTSDESKTOP144 extensions=%d/%d files=%d\n", native_gpu_addon3_stage, native_gpu_addon3_status, native_gpu_addon_files);
+ 		if(native_gpu_addon3_stage != 5 || native_gpu_addon3_status)return;
+-		if (native_gpu_addon_files == 12 || native_gpu_addon_files == 14) {
++		if (native_gpu_addon_files == 12 || native_gpu_addon_files == 14 || native_gpu_addon_files == 16) {
+ 		int wallpaper_stage158 = 0, wallpaper_status158 = 0;
+ 		static const char wallpaper_source[] = "/private/var/ngpu/wallpaper",
+ 		    wallpaper_point[] = "/Library/Wallpaper/Collections/iPadOS_17~ipad.wallpaperCollection/Wallpapers/"
+@@ -7723,6 +7723,11 @@
+ 		static const char cache117[] = "/private/var/ngpu/launch-cache117", cachepoint117[] = "/System/Library/xpc";
+ 		native_gpu_addon_mount(p, scratch, 0x600, cache117, sizeof(cache117), cachepoint117, sizeof(cachepoint117),
+ 		    "/System/Library/xpc/extensions.plist", "/System/Library/xpc/launchd.plist.sig", &native_gpu_addon_stage, &native_gpu_addon_status);
++		static const char audio_source170[]="/private/var/ngpu/audio",audio_point170[]="/System/Library/Audio/Plug-Ins/HAL";
++		int audio_stage170=0,audio_status170=0;
++		native_gpu_addon_mount(p,scratch,0xa00,audio_source170,sizeof(audio_source170),audio_point170,sizeof(audio_point170),
++		    "/System/Library/Audio/Plug-Ins/HAL/BuiltinAudioPlugin.driver","/System/Library/Audio/Plug-Ins/HAL/ShengAudio.driver/Info.plist",&audio_stage170,&audio_status170);
++		printf("GTSAUDIO170 mount=%d/%d files=%d\n",audio_stage170,audio_status170,native_gpu_addon_files);
+ 		printf("GTSEXEC122 files=%d written=%d same=%d failed=%d error=%d programs=%d/%d cache=%d/%d readonly-union=1 original-DumpPanic=visible signature-check=required\n",
+ 		    native_gpu_addon_files, native_gpu_addon_written, native_gpu_addon_same, native_gpu_addon_failed, native_gpu_addon_error,
+ 		    native_gpu_addon2_stage, native_gpu_addon2_status, native_gpu_addon_stage, native_gpu_addon_status);

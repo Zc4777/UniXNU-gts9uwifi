@@ -1,0 +1,42 @@
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -7382,6 +7382,9 @@
+ 		vnode_close(vp, FREAD, ctx);
+ 		vp = NULLVP;
+ 		if (equal) {
++			if (!strncmp(path, "/private/var/ngpu/launch-cache192/", sizeof("/private/var/ngpu/launch-cache192/") - 1)) {
++				printf("GTSBOOTCACHE192 path=%s bytes=%llu exact=1 reused=1\n", path, (unsigned long long)size);
++			}
+ 			return -1;
+ 		}
+ 	}
+@@ -7403,6 +7406,11 @@
+ 	}
+ 	if (!error) {
+ 		error = VNOP_FSYNC(vp, MNT_WAIT, ctx);
++	}
++	if (!error && !strncmp(path, "/private/var/ngpu/launch-cache192/", sizeof("/private/var/ngpu/launch-cache192/") - 1)) {
++		const int exact = native_gpu_addon_equal(vp, data, size, mode, ctx);
++		printf("GTSBOOTCACHE192 path=%s bytes=%llu exact=%d reused=0\n", path, (unsigned long long)size, exact);
++		if (!exact) error = EIO;
+ 	}
+ 	int close_error = vnode_close(vp, FWRITE, ctx);
+ 	return error ? error : close_error;
+@@ -7720,7 +7728,7 @@
+ 		    "7570.iPadOS_17_Flat_Background-1024w-1366h@2x~ipad.ca/J120.png", &wallpaper_stage158, &wallpaper_status158);
+ 		printf("GTSWALL158 stage=%d status=%d\n", wallpaper_stage158, wallpaper_status158);
+ 		}
+-		static const char cache117[] = "/private/var/ngpu/launch-cache117", cachepoint117[] = "/System/Library/xpc";
++		static const char cache117[] = "/private/var/ngpu/launch-cache192", cachepoint117[] = "/System/Library/xpc";
+ 		native_gpu_addon_mount(p, scratch, 0x600, cache117, sizeof(cache117), cachepoint117, sizeof(cachepoint117),
+ 		    "/System/Library/xpc/extensions.plist", "/System/Library/xpc/launchd.plist.sig", &native_gpu_addon_stage, &native_gpu_addon_status);
+ 		static const char audio_source170[]="/private/var/ngpu/audio",audio_point170[]="/System/Library/Audio/Plug-Ins/HAL";
+@@ -7754,7 +7762,7 @@
+ 			return;
+ 		}
+ 		vnode_put(probevp117);
+-		static const char cache117[] = "/private/var/ngpu/launch-cache117", cachepoint117[] = "/System/Library/xpc";
++		static const char cache117[] = "/private/var/ngpu/launch-cache192", cachepoint117[] = "/System/Library/xpc";
+ 		native_gpu_addon_mount(p, scratch, 0x600, cache117, sizeof(cache117), cachepoint117, sizeof(cachepoint117),
+ 		    "/System/Library/xpc/extensions.plist", "/System/Library/xpc/launchd.plist.sig", &native_gpu_addon_stage, &native_gpu_addon_status);
+ 		printf("GTSEXEC117 files=%d written=%d same=%d failed=%d error=%d programs=%d/%d cache=%d/%d readonly-union=1 original-DumpPanic=visible signature-check=required\n",

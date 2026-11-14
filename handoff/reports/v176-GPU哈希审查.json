@@ -1,0 +1,22 @@
+{
+  "hardware": false,
+  "firmware_bytes": 66844,
+  "embedded_matches_source": true,
+  "source_sha256": "1a2a419c39046d3141fc5fed5aa7f971de2db40cc7a1d89693c3e26fad64dd98",
+  "expected_constant": "1a2a419c39046d3141fc5fed5aa7f971de2db40cc7a1d89693c3e26fad64dd98",
+  "vectors": [
+    {
+      "name": "abc",
+      "expected": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "ARM64": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "match": true
+    },
+    {
+      "name": "firmware",
+      "expected": "1a2a419c39046d3141fc5fed5aa7f971de2db40cc7a1d89693c3e26fad64dd98",
+      "ARM64": "1a2a419c39046d3141fc5fed5aa7f971de2db40cc7a1d89693c3e26fad64dd98",
+      "match": true
+    }
+  ],
+  "kernel_sha256": "50154193675733be93207a522c7d03c46d45d20f081a1f3729d21a8b98afc67f"
+}

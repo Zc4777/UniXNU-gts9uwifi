@@ -1,0 +1,37 @@
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -7301,6 +7301,7 @@
+  * created. A malformed addon is refused as a whole; a file that cannot be written keeps its old content.
+  * Counters for the boot log: files in the addon (-1 none), files written, files already equal, failures and the last error. */
+ extern int native_ram_block_gpu_addon(const uint8_t **, uint64_t *) __attribute__((weak_import));
++extern int gts_userdata_gpu169(const uint8_t **, uint64_t *);
+ #include <libkern/zlib.h>
+ /* zlib's state, from kalloc with its size in front (the default allocator of the kernel's zlib is not meant for this). */
+ static voidpf
+@@ -7439,6 +7440,8 @@
+ 	if (!native_ram_block_gpu_addon || !native_ram_block_gpu_addon(&addon, &bytes)) {
+ 		return;
+ 	}
++	int fresh169 = gts_userdata_gpu169(&addon, &bytes);
++	if (fresh169 < 0) { native_gpu_addon_error = EAUTH; return; }
+ 	uint32_t count = 0;
+ 	uint64_t total = 0;
+ 	if (bytes < 24 || memcmp(addon, "NGPUADD2", 8)) {
+@@ -7682,7 +7685,7 @@
+ 	uint32_t probe122 = 0;
+ 	if (PE_parse_boot_argn("gts-gpu-probe", &probe122, sizeof(probe122)) && probe122 == 122) {
+ 		native_gpu_addon_install(p, scratch);
+-		if ((native_gpu_addon_files != 7 && native_gpu_addon_files != 12) || native_gpu_addon_failed || native_gpu_addon_error) {
++		if ((native_gpu_addon_files != 7 && native_gpu_addon_files != 12 && native_gpu_addon_files != 14) || native_gpu_addon_failed || native_gpu_addon_error) {
+ 			printf("GTSEXEC122 refused files=%d failed=%d error=%d stock-cache=1\n", native_gpu_addon_files, native_gpu_addon_failed, native_gpu_addon_error);
+ 			return;
+ 		}
+@@ -7705,7 +7708,7 @@
+ 		    "/System/Library/Extensions/AGXMetalA10.bundle", "/System/Library/Extensions/NativeAdrenoMetal.bundle/Info.plist", &native_gpu_addon3_stage, &native_gpu_addon3_status);
+ 		printf("GTSDESKTOP144 extensions=%d/%d files=%d\n", native_gpu_addon3_stage, native_gpu_addon3_status, native_gpu_addon_files);
+ 		if(native_gpu_addon3_stage != 5 || native_gpu_addon3_status)return;
+-		if (native_gpu_addon_files == 12) {
++		if (native_gpu_addon_files == 12 || native_gpu_addon_files == 14) {
+ 		int wallpaper_stage158 = 0, wallpaper_status158 = 0;
+ 		static const char wallpaper_source[] = "/private/var/ngpu/wallpaper",
+ 		    wallpaper_point[] = "/Library/Wallpaper/Collections/iPadOS_17~ipad.wallpaperCollection/Wallpapers/"

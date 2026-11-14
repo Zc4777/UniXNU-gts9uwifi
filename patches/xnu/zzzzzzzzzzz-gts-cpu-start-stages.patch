@@ -1,0 +1,26 @@
+--- a/osfmk/arm64/cpu.c
++++ b/osfmk/arm64/cpu.c
+@@ -933,10 +933,13 @@
+ 		first_thread->machine.pcpu_data_base =
+ 		    (char *)cpu_data_ptr - __PERCPU_ADDR(cpu_data);
+ 
++		kprintf("SMP46 kernel-start cpu=%d stage=thread-ready cluster=%u\n", cpu, cpu_data_ptr->cpu_cluster_id);
+ 		configure_coresight_registers(cpu_data_ptr);
++		kprintf("SMP46 kernel-start cpu=%d stage=coresight-done\n", cpu);
+ 
+ 		flush_dcache((vm_offset_t)&CpuDataEntries[cpu], sizeof(cpu_data_entry_t), FALSE);
+ 		flush_dcache((vm_offset_t)cpu_data_ptr, sizeof(cpu_data_t), FALSE);
++		kprintf("SMP46 kernel-start cpu=%d stage=cache-done\n", cpu);
+ #if CONFIG_SPTM
+ 		/**
+ 		 * On SPTM devices, CTRR is configured entirely by the SPTM. Due to this, this logic
+@@ -965,7 +968,9 @@
+ 		}
+ #endif
+ #endif /* CONFIG_SPTM */
++		kprintf("SMP46 kernel-start cpu=%d stage=driver-call\n", cpu);
+ 		(void) PE_cpu_start(cpu_data_ptr->cpu_id, (vm_offset_t)NULL, (vm_offset_t)NULL);
++		kprintf("SMP46 kernel-start cpu=%d stage=driver-return\n", cpu);
+ 	}
+ 
+ 	return KERN_SUCCESS;

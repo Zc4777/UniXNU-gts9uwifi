@@ -1,0 +1,12 @@
+##
+#  Samsung Galaxy Tab S9 Ultra (Wi-Fi) platform package.
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+[Defines]
+  DEC_SPECIFICATION = 0x00010005
+  PACKAGE_NAME      = gts9uwifiPkg
+  PACKAGE_GUID      = 0F3D6B21-8C4A-4E77-9B15-62D0A4C7E891
+  PACKAGE_VERSION   = 0.1
+
+[Includes]
+  Include

@@ -1,0 +1,8 @@
+{
+  "adreno_metal": "73d582fd4d5772b1f5fa83581a25077a16f2b6cd",
+  "unixnu_build_scripts": "7d85ede80092050f4d87f72ac7229bb605ce07fb",
+  "translator": "555b13d57e09bff70996a88cff64f1275256d5cf",
+  "upstream_build": "/home/zc4777/unixnu-work/tools/gts-metal194",
+  "old_checkouts_preserved": true,
+  "hardware_tested": false
+}

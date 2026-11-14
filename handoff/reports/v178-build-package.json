@@ -1,0 +1,24 @@
+{
+  "version": 178,
+  "base": 177,
+  "AP_sha256": "8748d00e987587f1fa64277349a80928be437c4ff454322107e4cb700a9a3746",
+  "AP_bytes": 100669440,
+  "hardware_tested": false,
+  "userdata_included": false,
+  "changed_existing_sources": [
+    "package/WifiProbe.cpp",
+    "scripts/build-gts-legacy-display.py"
+  ],
+  "GPU_sources_unchanged": true,
+  "USB_and_charging_sources_unchanged": true,
+  "build_succeeded": true,
+  "AP_members": [
+    "boot.img"
+  ],
+  "boot_partition_MiB": 96,
+  "internal_FAT_MiB": 92,
+  "leading_gap_MiB": 24,
+  "full_offline_regression_repeated": false,
+  "workflow": "User requested build/package then direct physical testing; do not wait for repeated full offline suites.",
+  "wifi": "private native4K DMA and fault IRQs, verified official firmware, MHI/QRTR/QMI through pinned Ath12kWifi, diagnostic scan; no OS network interface yet"
+}

@@ -1,0 +1,7 @@
+172白苹果现场：COM4已恢复，新日志持续增长。
+约30秒进程列表含SpringBoard(pid27)，约60秒开始连续多轮不再包含该进程；launchd、backboardd、securityd仍在。
+画面提交计数持续停在swaps=3/completed=3。
+挂盘完成，GPU初始化和测试返回成功；采集范围内未见kernel panic。
+音频dsp=13/0、audio=60、service=1；本轮requests=0、sent=0、done=0，未进入铃声播放验证。
+电池上报13%，external=1、charging=0；电流行被并发输出打断，不对其精确数值作判断。
+推断：卡点指向桌面用户态，SpringBoard疑似退出。当前串口没有退出码或崩溃栈，不能确认具体原因，也不能据此断言Data损坏。

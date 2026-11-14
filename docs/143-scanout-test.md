@@ -1,0 +1,6 @@
+
+
+Local gts9uwifi v143: v142 hardware registered the actual presenter and queried2960x1848,stride11840,bytes21880320;all prior GPU phases and123/123 teardown passed. v143 adds one exact-owner mapping-only AGX handoff connection after completed fence123. It creates no GPU VM and accepts only mode RPC and a cached1MiB scanout subdescriptor with the actual GOP cache attributes. The original3 GPU-open and8 runtime-submit budgets remain;postqualification own-task import grows from64KiB to1MiB. The probe asks the GPU to clear a private BGRA green patch,blit64 rows into real scanout,verify pixels and remaining guards,hold750ms,then blit back the original snapshot and verify restoration. Timeout keeps mapping,port and GPU owners. Local tests/build are separate from pending hardware screen transfer. Desktop plugin/backboardd are still not enabled;concurrent normal display copies may cause a verification mismatch.
+
+
+本地gts9uwifi v143：v142实机呈现服务注册成功，模式2960×1848、行距11840、缓冲21880320字节，原GPU三段及123/123清理均通过。v143在完成fence123后增加一次准确owner的映射专用AGX连接，不创建GPU VM，仅允许模式RPC及缓存的前1MiB扫描缓冲子描述符，缓存属性沿用真实GOP映射。原3次GPU打开和8次运行时提交预算保持；原任务页面导入上限从64KiB增至1MiB。探针让GPU清绿私有BGRA纹理、复制64行到真实扫描缓冲、检查像素和其余保护区，保持750毫秒，再由GPU复制回保存的原始画面并校验。超时保留映射、端口和GPU对象。本地验证不代表实机屏幕传输通过；桌面插件和backboardd仍未启用，正常显示复制并发可能造成校验不一致。

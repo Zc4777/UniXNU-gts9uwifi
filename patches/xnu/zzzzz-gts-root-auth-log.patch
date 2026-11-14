@@ -1,0 +1,10 @@
+--- a/bsd/kern/bsd_init.c
++++ b/bsd/kern/bsd_init.c
+@@ -1200,5 +1200,7 @@
+ native_owner_root_checkpoint(int apple, int owner, dev_t device)
+ {
++	printf("OWNERROOT37 apple=%d owner=%d readonly=%d mounted=%x selected=%x\n",
++	    apple, owner, native_owner_root_readonly, (unsigned)device, (unsigned)native_owner_root_selected_device);
+ 	__asm__ volatile("" : : "r"(apple), "r"(owner), "r"(device) : "memory");
+ }
+ #endif

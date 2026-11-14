@@ -1,0 +1,50 @@
+--- a/bsd/kern/kern_exit.c
++++ b/bsd/kern/kern_exit.c
+@@ -74,6 +74,11 @@
+  */
+ 
+ #include <machine/reg.h>
++#if defined(__arm64__)
++#include <arm/thread.h>
++#include <mach/arm/thread_status.h>
++#include <vm/vm_shared_region.h>
++#endif
+ #include <machine/psl.h>
+ #include <stdatomic.h>
+ 
+@@ -1954,6 +1959,35 @@
+ 			    (unsigned long long)ut->uu_code, (unsigned long long)ut->uu_subcode,
+ 			    why ? why->osr_namespace : 0, why ? (unsigned long long)why->osr_code : 0ULL,
+ 			    description ? description : "none");
++
++#if defined(__arm64__)
++            /* Bounded, read-only mode-object observation. Never change user state. */
++            if (ut->uu_exception == EXC_BREAKPOINT && current_proc() == p &&
++                (!strcmp(p->p_comm,"SpringBoard") || !strcmp(p->p_comm,"PreBoard") || !strcmp(p->p_comm,"mediaserverd"))) {
++                static uint32_t mode_reports;
++                if (__sync_fetch_and_add(&mode_reports,1) < 16) {
++                    arm_saved_state_t *state = get_user_regs(current_thread());
++                    uint64_t pc=0, pointer=0, words[10]={0}, scale=0, width=0, height=0;
++                    mach_vm_offset_t cache_start=0;
++                    int error=EINVAL;
++                    vm_shared_region_t region=vm_shared_region_get(current_task());
++                    if(region) {(void)vm_shared_region_start_address(region,&cache_start,current_task());vm_shared_region_deallocate(region);}
++                    if(state && is_saved_state64(state) && !(get_saved_state_cpsr(state)&0x1f)) {
++                        pc=get_saved_state_pc(state);
++                        pointer=get_saved_state_reg(state,19);
++                        scale=get_saved_state_reg(state,24);
++                        width=get_saved_state_reg(state,25);
++                        height=get_saved_state_reg(state,26);
++                        if(pc==(uint64_t)ut->uu_subcode)error=copyin((user_addr_t)pointer,words,sizeof(words));
++                    }
++                    printf("GTSMODE49 pid=%d name=%s saved_pc=%llx exception_pc=%llx cache_start=%llx ptr=%llx copy=%d reg_width=%llu reg_height=%llu reg_scale=%llu\n",
++                        proc_getpid(p),p->p_comm,pc,(uint64_t)ut->uu_subcode,cache_start,pointer,error,width,height,scale);
++                    if(!error)printf("GTSMODE49 object isa=%llx width=%llu height=%llu scale=%llu override_bits=%llx refresh_bits=%llx gamut=%llu hdr=%llu rotation=%llu virtual=%llu\n",
++                        words[0],words[1],words[2],words[3],words[4],words[5],words[6],words[7],words[8],words[9]&0xff);
++                }
++            }
++#endif
++
+ 		}
+ 
+ 

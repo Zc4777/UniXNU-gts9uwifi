@@ -1,0 +1,82 @@
+{
+  "status": "validated_v69_GMU_clock_candidate_hardware_pending",
+  "kernel_sha256": "d6f275422bf3ceb2578712f4e78dc2005dedc86c9048029224d4e0b6a44159cd",
+  "tar_sha256": "e57e50bacd5f529eec27f0d162ba61ce8a635f62f2264df3d57e04401c9a3a2d",
+  "efi_changes": [
+    "EFI/UniXNU/Payloads/kernel.macho"
+  ],
+  "source_changes": [
+    "kits/gts9uwifi/GtsGpuClocks69.h",
+    "kits/gts9uwifi/GtsGpuPlatform69.cpp",
+    "kits/gts9uwifi/GtsLegacyDisplay.cpp",
+    "scripts/build-gts-legacy-display.py"
+  ],
+  "source_removed": [
+    "kits/gts9uwifi/GtsGpuPlatform68.cpp"
+  ],
+  "basis": {
+    "version": 68,
+    "log_sha256": "50c3b91b2a3f9d4be58faea534a63ba69144ed98bbca767116ea493fef7f47dd",
+    "bytes": 97569,
+    "gpu_lines": [
+      "GTSGPU68 thread=0 stage=3",
+      "GTSGPU68 begin stage=3 cpu-present-retained=1",
+      "GTSGPU68 enter-window=0 pa=171000 offset=4",
+      "GTSGPU68 enter-window=1 pa=3d90000 offset=9108",
+      "GTSGPU68 write-window=1 offset=9108 value=22f800",
+      "GTSGPU68 write-window=1 offset=9108 value=f822f800",
+      "GTSGPU68 write-window=1 offset=7000 value=80000001",
+      "GTSGPU68 enter-window=0 pa=171000 offset=10",
+      "GTSGPU68 write-window=0 offset=18 value=1",
+      "GTSGPU68 write-window=1 offset=911c value=1",
+      "GTSGPU68 enter-window=1 pa=3d90000 offset=911c",
+      "GTSGPU68 enter-window=2 pa=3da0000 offset=0",
+      "GTSGPU68 status error=0 complete=3 writes=5 step=8 cx-ready=1 smmu-ready=1",
+      "GTSGPU68 gcc ahb-before=80000003 after=80000003 cx-before=22f801 after=f822f800 hw=b8809fe0 gx=22f801 cc-ahb=0 smmu-clock=1 gmu-clock=80002001",
+      "GTSGPU68 bus memnoc-before=3 after=3 dvm-before=1 after=1 ahb-status=0",
+      "GTSGPU68 smmu scr0=2f0406 id0=4c017e18 id1=40000016 id2=5511 gfsr=0 streams=0 first-smr=0 first-s2cr=0 acceleration=0"
+    ],
+    "observed": "CX and SMMU prerequisite sequence completed; valid SMMU IDs, GFSR zero; GMU clock enabled but CLK_OFF remains set",
+    "unverified": "GMU parent PLL/clock tree, GMU/HFI firmware readiness, GPU commands or Metal acceleration"
+  },
+  "changes": [
+    "retain hardware-proven v68 power/SMMU prerequisite code byte-for-byte",
+    "enable GPU GPLL0 source votes; configure stopped PLL1 to the upstream 440MHz parameters and wait for lock",
+    "set hub 200MHz and GMU 220MHz clock parents/dividers with bounded root/update waits",
+    "enable required GMU branch clocks and AXI; only then map GMU/RSCC/CX_MISC read-only and read reset/retention/RSC/HFI state"
+  ],
+  "safety": "refuse a live GMU clock, unknown PLL FSM ownership, partial PLL state, unexpected running PLL frequency or another RCG force/update; PLL0/GX/reset/firmware/SMMU translation untouched; first I/O failure stops, all polls bounded",
+  "unchanged": [
+    "Setup skip and Data contents",
+    "CPU framebuffer, write-combined mapping, touch and physical keys",
+    "root authentication, 3E CPU/memory configuration",
+    "original Apple code, trust caches, ADT, UEFI, boot args and device tree"
+  ],
+  "tests": {
+    "passed": true,
+    "results": [
+      "PASS 50 GPU clock gate/error/timeout/device-regression cases (software peer only)",
+      "PASS 88 GMU clock order/fault/timeout/ownership cases (software peer only)"
+    ],
+    "header_sha256": {
+      "GtsGpuPower68.h": "fc3c0774426fb42433ccae9881f363e5de8db8de475746195fac416f782c153f",
+      "GtsGpuClocks69.h": "7226a56b625a13512c5cbf5489a808d58eb5ed50417ed756d57d6703fd992073"
+    },
+    "hardware_tested": false
+  },
+  "original_Apple_text_and_boot_tar_roundtrip": true,
+  "expected_logs": [
+    "GTSGPU69 base error=0 complete=3",
+    "GTSGPU69 clocks error=0 step=8 ready=1",
+    "GTSGPU69 gmu-state reset="
+  ],
+  "instructions_zh": "Odin AP 只刷 boot-gpu-gmu-clock-v69-3E.tar。不刷 userdata。保持 USB 连接，启动约2分钟后检查桌面和日志。失败可刷回 boot-skip-setup-v66-3E.tar。",
+  "references": [
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/clk/qcom/gpucc-sm8550.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/clk/qcom/clk-alpha-pll.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/clk/qcom/clk-rcg2.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/clk/qcom/gcc-sm8550.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/arch/arm64/boot/dts/qcom/sm8550.dtsi"
+  ],
+  "limits": "v69 hardware result pending; adds clock bring-up for the observed stopped GMU, not firmware/HFI/GPU command submission or Metal acceleration; required RPMh/interconnect and board firmware prerequisites still need validation before firmware startup"
+}

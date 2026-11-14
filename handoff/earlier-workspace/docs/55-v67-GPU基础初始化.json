@@ -1,0 +1,49 @@
+{
+  "status": "validated_GPU_prerequisite_candidate_hardware_pending",
+  "kernel_sha256": "2a80e43d32a9decbc7bf782dbe20c689ed3482139aef61c14c190dc7314b2f63",
+  "tar_sha256": "fd959d236301e290bc1a5e386dc8a940a23d00d0706a64f5194e527dbdfa0bf2",
+  "efi_changes": [
+    "EFI/UniXNU/Payloads/kernel.macho",
+    "EFI/UniXNU/unixnu.toml"
+  ],
+  "source_changes": [
+    "kits/gts9uwifi/GtsGpuPlatform67.cpp",
+    "kits/gts9uwifi/GtsGpuPower67.h",
+    "kits/gts9uwifi/GtsLegacyDisplay.cpp",
+    "scripts/build-gts-legacy-display.py"
+  ],
+  "changes": "bounded delayed GPU config-AHB enable, HLOS CX vote, RETAIN_FF, AHB and HLOS SMMU clock enable; read-only SMMU ID/fault/stream snapshot",
+  "safety": "runs once 15 seconds after first display transfer; only four writable register offsets; existing display CPU presentation retained; aborts at first IO failure or bounded power/clock timeout; no GX/PLL/reset/SMMU translation/CP/firmware programming",
+  "unchanged": [
+    "v66 Setup skip and persistent Data",
+    "v65 WC display and CPU renderer",
+    "touch, physical keys, root authentication",
+    "3E CPU/memory configuration",
+    "original Apple executable hashes, trust caches, ADT, UEFI and device tree"
+  ],
+  "tests": {
+    "passed": true,
+    "result": "PASS 38 GPU power gate/error/timeout cases (software peer only)",
+    "header_sha256": "89da27ecfbf8f81d4d1f98e22a8e2a8e6e4f287f6b693b7e39e91149aaa1c3ba",
+    "hardware_tested": false
+  },
+  "original_Apple_text_and_boot_tar_roundtrip": true,
+  "base_desktop": {
+    "version": 66,
+    "confirmed_by": "user",
+    "statement": "进桌面了。修显卡驱动吧"
+  },
+  "expected_logs": [
+    "GTSGPU67 begin stage=3",
+    "GTSGPU67 status error=0 complete=3",
+    "GTSGPU67 smmu"
+  ],
+  "instructions_zh": "Odin AP 只刷 boot-gpu-platform-v67-3E.tar。保留 USB 连接并启动，约2分钟后观察桌面和串口日志。不刷 userdata。回退刷 boot-skip-setup-v66-3E.tar。",
+  "references": [
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/clk/qcom/gpucc-sm8550.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/clk/qcom/gdsc.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/arch/arm64/boot/dts/qcom/sm8550.dtsi",
+    "https://unixnu.com/porting/gpu"
+  ],
+  "limits": "hardware test pending; no GPU command submission, GMU/ZAP firmware, fence verification or Metal acceleration yet; powered domains remain voted until reboot"
+}

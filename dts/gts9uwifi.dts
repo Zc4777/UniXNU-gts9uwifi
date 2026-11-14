@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: BSD-3-Clause
+//
+// Samsung Galaxy Tab S9 Ultra (Wi-Fi), SM-X910 (gts9uwifi), Qualcomm SM8550-AC.
+//
+// Only what the XNU side needs: the memory window the firmware hands over, the
+// splash buffer ABL keeps scanning out, the CPU cluster split and the
+// peripherals UniXNU's drivers own. The hardware description of the SoC itself
+// is soc:dts/sm8550.dtsi from UniXNU-sm8550-common.
+//
+// Values:
+//   * splash_region: 0xb8000000 + 0x2b00000, the `cont_splash_region` of the
+//     device's own stock device tree (samsung/gts9uwifi_eur_open_*.dts,
+//     fragment@30). Same address and size as the Tab S9 / Pad 6S Pro: ABL
+//     carves the display buffer at a fixed place on SM8550.
+//   * memory: the handoff window, not the installed DRAM. The 12 GiB and 16 GiB
+//     SKUs both start at 0x80000000; ShengBootMemoryDxe only adds DRAM that the
+//     firmware memory map marks free, so a conservative 2 GiB window here is
+//     safe and is what sheng boots with. Widen it once the memory map of the
+//     SM-X910 firmware dump is known.
+//
+/dts-v1/;
+/include/ "sm8550.dtsi"
+
+/ {
+    model = "Samsung Galaxy Tab S9 Ultra (Wi-Fi)";
+    compatible = "samsung,gts9uwifi", "qcom,sm8550";
+
+    /* The window DarwinBoot actually hands over. The biggest contiguous free run
+       of the ABL memory map is 0x15800000 (344 MiB) at 0xBF400000, and the
+       84 MiB payload ramdisk lives in it too: a 320 MiB window cannot fit beside
+       it, so the two overlap and the window's zeroing eats the payload (the
+       payload file reads back as zeros exactly over __PRELINK_TEXT). 256 MiB is
+       the smallest window unixnu accepts and leaves 88 MiB for the 84 MiB
+       payload in the same run; the kernel image itself only spans 64 MiB. */
+    memory@bf400000 {
+        device_type = "memory";
+        reg = <0 0xbf400000 0 0x10000000>;
+    };
+
+    reserved-memory {
+        #address-cells = <2>;
+        #size-cells = <2>;
+        ranges;
+        splash_region: framebuffer@b8000000 {
+            label = "cont_splash_region";
+            reg = <0 0xb8000000 0 0x2b00000>;
+            no-map;
+        };
+    };
+};
+
+// The scheduler runs the A510 cores as an E cluster and the others as a P cluster.
+&cpu0 { unixnu,cluster-type = "E"; };
+&cpu1 { unixnu,cluster-type = "E"; };
+&cpu2 { unixnu,cluster-type = "E"; };
+&cpu3 { unixnu,cluster-type = "P"; };
+&cpu4 { unixnu,cluster-type = "P"; };
+&cpu5 { unixnu,cluster-type = "P"; };
+&cpu6 { unixnu,cluster-type = "P"; };
+&cpu7 { unixnu,cluster-type = "P"; };
+
+&ufs { status = "okay"; };
+&ufsphy { status = "okay"; };
+&gpu { status = "okay"; };
+&gmu { status = "okay"; };
+&gpu_smmu { status = "okay"; };

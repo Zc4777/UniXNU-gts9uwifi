@@ -43,3 +43,12 @@ __pycache__/
 *.key
 .env
 local.toml
+
+# Handoff: owner-provided firmware, OS payloads and credentials stay local.
+*.lz4
+*.zlib
+*.tar
+*.zip
+*.pem
+*.key
+.env*
