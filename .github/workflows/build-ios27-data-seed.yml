@@ -1,0 +1,80 @@
+name: Build clean iPadOS 27 Data seed
+
+on:
+  push:
+    branches:
+      - build/ios27-nativemetal
+    paths:
+      - .github/workflows/build-ios27-data-seed.yml
+
+permissions:
+  contents: read
+
+jobs:
+  data-seed:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: UniXNU/UniXNU
+          ref: 733ec93c4b6e41e9b08eef71c7062a9f4758418f
+          path: UniXNU
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: UniXNU/DarwinBoot
+          ref: 28bf7aead2e1aa5db8433c58db5d3c9bad8bc71d
+          path: UniXNU/drivers/DarwinBoot
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: UniXNU/UniXNU-sheng
+          ref: 358df514adf25918951b6391954964776d215315
+          path: sheng
+          persist-credentials: false
+      - name: Install IPSW tooling
+        run: |
+          set -euo pipefail
+          brew install blacktop/tap/ipsw
+          command -v aea
+          command -v hdiutil
+      - name: Generate a fresh APFS Data volume from the official image
+        run: |
+          set -euo pipefail
+          mkdir -p artifact
+          PYTHONPATH="$PWD/UniXNU/scripts" python3 - <<'PY'
+          import importlib.util
+          from pathlib import Path
+          import subprocess
+          import sys
+          import tempfile
+
+          from unixnu.cli import parser
+          from unixnu.config import Context
+          from unixnu.ipsw import Ipsw
+
+          root = Path.cwd()
+          tree = root / 'UniXNU'
+          args = parser().parse_args(['build', 'runtime', '-D', str(root / 'sheng'),
+                                      '--os', 'ipados-27.0.1-24A446', '--out', str(root / 'build')])
+          ctx = Context(args)
+          ipsw = Ipsw(ctx)
+          if ipsw.manifest['ProductBuildVersion'] != '24A446':
+              raise SystemExit('Unexpected IPSW build')
+          image = ipsw.disk_image('OS')
+          runtime_spec = importlib.util.spec_from_file_location('runtime_builder', tree / 'scripts/build-boot-runtime.py')
+          runtime = importlib.util.module_from_spec(runtime_spec)
+          runtime_spec.loader.exec_module(runtime)
+          with tempfile.TemporaryDirectory(dir=root) as temporary:
+              with runtime.os_mount(image, Path(temporary)) as mount:
+                  subprocess.run([sys.executable, tree / 'scripts/make-data-seed.py', mount,
+                                  root / 'artifact/data-24A446.dbr', '--gib', '200',
+                                  '--build', '24A446'], check=True)
+          PY
+          shasum -a 256 artifact/data-24A446.dbr > artifact/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Clean-iPadOS-24A446-Data-seed
+          path: artifact/
+          if-no-files-found: error
