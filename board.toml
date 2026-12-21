@@ -4,7 +4,7 @@ schema_version = 2
 name = "gts9uwifi"
 soc = "SM8550"
 soc_source = "sm8550"
-os_profile = "ipados-17.7.11-21H461"
+os_profile = "ipados-27.0.1-24A446"
 description = "Samsung Galaxy Tab S9 Ultra (Wi-Fi), SM-X910"
 kit = "gts9uwifi"
 
@@ -91,6 +91,13 @@ BUILDID_STRING = "gts9uwifi-research"
 # so the tree comes from the tablet's own vendor_boot image
 # (scripts/fetch-gts9uwifi-dtb.py, run as a preflight).
 dtb = "build/gts9uwifi/gts9uwifi.dtb"
+# The SM-X910 stock boot partition is 96 MiB. Check the complete image,
+# including its headers and appended DTB, before Odin packaging.
+max_image_bytes = 100663296
+
+[bootimg.image]
+# The prior X910 bring-up used version 2 to pass the initrd to UEFI.
+header_version = 2
 
 # ABL turns the panel off when the appended tree has no splash reservation.
 [[bootimg.dtb_node]]
@@ -211,8 +218,7 @@ text_fixups = [
 [payload.adt]
 packed_data_ramdisk = true
 persistent_data = true
-root_match_volume_uuid = "04769D26-2CA0-4825-B443-E2E5F88300F2"
-chip_id = "207"
+chip_id = "8142"
 # The 84 MiB payload ramdisk sits in the same 344 MiB run (0x15800000 at
 # 0xBF400000), so a 320 MiB window overlaps it and the window's zeroing eats the
 # payload: reading the kernel file back returns zeros over __PRELINK_TEXT. 192 MiB
@@ -233,7 +239,6 @@ windows = [
 ]
 
 [adt.product.string]
-model = "J120AP"
 artwork-display-gamut = "sRGB"
 
 [adt.product.u32]
@@ -269,7 +274,45 @@ home-button-type = 2
 unixnu = "../UniXNU"
 
 [package.defconfig]
-"ipados-17.7.11-21H461" = "gts9uwifi_defconfig"
+"ipados-27.0.1-24A446" = "gts9uwifi_ipados27_defconfig"
+
+[os_overrides."ipados-27.0.1-24A446"]
+# The old trust-cache pins and text substitutions belong to 21H461.
+remove = ["payload.trust_cache_sha256", "payload.text_fixups"]
+
+[os_overrides."ipados-27.0.1-24A446".components]
+include = ["ArmDTPlatform", "ArmCpu", "XnuPrelink", "DarwinBoot", "ShengUfs", "VerifiedRoot", "RamBlock", "GopFramebuffer", "AppleKeyStoreState", "Adreno740", "NativeMetal"]
+
+[os_overrides."ipados-27.0.1-24A446".kernel]
+defconfig = "gts9uwifi_ipados27_defconfig"
+config_fragments = ["arch:configs/common.config", "os:configs/ipados.config"]
+patch_series = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series"]
+archives = [
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "component:ArmDTPlatform",
+  "component:ArmCpu",
+  "build-libpthread-kernel.py",
+  "component:ShengUfs",
+  "component:RamBlock",
+  "component:Adreno740",
+  "build-adreno740-accelerator.py",
+  "component:AppleKeyStoreState",
+  "build-fileset-release-reference.py --tree . --lto",
+]
+
+[os_overrides."ipados-27.0.1-24A446".payload]
+root_policies = "{tree}/build/sheng-source-storage/root-policies.bin"
+kernel_args = ["-v", "smp=1", "armcpu-self-ipi=1", "armcpu-spi-ipi=1", "native-source-storage=1", "native-ufs-root=1", "data-persist=2"]
+
+[os_overrides."ipados-27.0.1-24A446".payload.runtime]
+tool = "scripts/build-boot-runtime.py"
+target = "ios27"
+build = "24A446"
+gpu_backend = "native"
+apple_auth_compat = false
+data_gib = 200
+trust_components = ["StaticTrustCache", "Cryptex1,SystemTrustCache", "Cryptex1,AppTrustCache"]
 
 
 [[bootimg.dtb_node]]
