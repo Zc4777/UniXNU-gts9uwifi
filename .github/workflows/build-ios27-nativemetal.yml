@@ -34,6 +34,72 @@ jobs:
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
           rustup toolchain install stable --profile minimal --component rust-src
           rustup default stable
+      - name: Adapt Metal API availability for iPadOS
+        run: |
+          set -euo pipefail
+          mkdir -p artifact
+          cat > artifact/ios27-compat.patch <<'PATCH'
+          diff --git a/objc/NativeAdrenoMetalV2/NativeAdrenoMetalV2.mm b/objc/NativeAdrenoMetalV2/NativeAdrenoMetalV2.mm
+          index e35fd91..8fea5be 100644
+          --- a/objc/NativeAdrenoMetalV2/NativeAdrenoMetalV2.mm
+          +++ b/objc/NativeAdrenoMetalV2/NativeAdrenoMetalV2.mm
+          @@ -34721,13 +34721,14 @@ destinationBytesPerImage:(NSUInteger)destinationBytesPerImage {
+               }
+           }
+           - (void)setStencilStoreActionOptions:(MTLStoreActionOptions)storeActionOptions { (void)storeActionOptions; }
+          +// Internal A740 scope used for attachment hazards on both Metal targets.
+          +static constexpr MTLBarrierScope kNMV2BarrierScopeRenderTargets = (MTLBarrierScope)(1UL << 2);
+           - (void)memoryBarrierWithScope:(MTLBarrierScope)scope afterStages:(MTLRenderStages)after beforeStages:(MTLRenderStages)before {
+               if (!_ended && _cmdBuf && _cmdBuf->_batch) {
+                   // nm03 OPT-NM1: A fragment-only MTLBarrierScopeRenderTargets barrier (or textureBarrier)
+                   // synchronizes framebuffer-fetch reads inside GMEM without flushing to DDR (flush_cache=2
+                   // -> fb_fetch_only=true). Non-RenderTargets (Buffers/Textures) barriers pass their exact
+                   // Vertex/Fragment stage masks so SP->SP hazards stay UCHE-coherent on A740!
+          -        static constexpr MTLBarrierScope kNMV2BarrierScopeRenderTargets = (MTLBarrierScope)(1UL << 2);
+                   const BOOL fbFetchOnly =
+                       (scope == kNMV2BarrierScopeRenderTargets) &&
+                       (after == MTLRenderStageFragment) &&
+          @@ -34786,12 +34787,12 @@ destinationBytesPerImage:(NSUInteger)destinationBytesPerImage {
+                       }
+                   }
+               }
+          -    [self memoryBarrierWithScope:(allColorAttachments ? MTLBarrierScopeRenderTargets : MTLBarrierScopeBuffers)
+          +    [self memoryBarrierWithScope:(allColorAttachments ? kNMV2BarrierScopeRenderTargets : MTLBarrierScopeBuffers)
+                                afterStages:after
+                               beforeStages:before];
+           }
+           - (void)textureBarrier {
+          -    [self memoryBarrierWithScope:MTLBarrierScopeRenderTargets
+          +    [self memoryBarrierWithScope:kNMV2BarrierScopeRenderTargets
+                                afterStages:MTLRenderStageFragment
+                               beforeStages:MTLRenderStageFragment];
+           }
+          @@ -38291,7 +38292,9 @@ controlPointIndexBufferOffset:(NSUInteger)controlPointIndexBufferOffset
+               [self memoryBarrierWithScope:MTLBarrierScopeBuffers afterStages:after beforeStages:before];
+           }
+           - (void)textureBarrier {
+          -    [self _push:^(NMV2RenderCommandEncoder *e) { [e textureBarrier]; }];
+          +    [self memoryBarrierWithScope:kNMV2BarrierScopeRenderTargets
+          +                     afterStages:MTLRenderStageFragment
+          +                    beforeStages:MTLRenderStageFragment];
+           }
+           - (void)endEncoding {
+               _ended = YES;
+          @@ -39305,7 +39308,11 @@ static inline Class nm_v2_device_superclass(void) {
+                   return nil;
+               }
+               const BOOL wantRo = ((options & (1UL << 24)) != 0);
+          +#if TARGET_OS_OSX || TARGET_OS_MACCATALYST
+               const BOOL isManaged = ((options & MTLResourceStorageModeMask) == MTLResourceStorageModeManaged);
+          +#else
+          +    const BOOL isManaged = NO;
+          +#endif
+               int32_t rootRc = NM_V2_OK;
+               NMV2NoCopyImportRoot *root = [st _acquireNoCopyRootForDevice:(id<MTLDevice>)self
+                                                                   pageBase:pageBase
+          PATCH
+          git -C drivers/NativeMetal apply --check "$PWD/artifact/ios27-compat.patch"
+          git -C drivers/NativeMetal apply "$PWD/artifact/ios27-compat.patch"
       - name: Build and verify the arm64e bundle
         run: |
           set -euo pipefail
