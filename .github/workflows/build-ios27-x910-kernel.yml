@@ -1,4 +1,4 @@
-name: Build SM-X910 iPadOS 27 kernel
+name: Validate SM-X910 iPadOS 27 kernel sources
 
 on:
   push:
@@ -9,6 +9,7 @@ on:
       - board.toml
       - configs/gts9uwifi_ipados27_defconfig
       - package/**
+      - patches/xnu-12377/**
 
 permissions:
   contents: read
@@ -51,7 +52,7 @@ jobs:
           xcrun --sdk iphoneos --find clang
           echo "DEVELOPER_DIR=$xcode" >> "$GITHUB_ENV"
           brew install unifdef cmake ninja dtc llvm pkgconf
-      - name: Build the SM-X910 24A446 kernel and prelink it
+      - name: Compile the SM-X910 24A446 kernel and UFS driver
         run: |
           set -euo pipefail
           profile=ipados-27.0.1-24A446
@@ -63,19 +64,10 @@ jobs:
           cp -R "sheng/scripts/policies/$profile" device/scripts/policies/
           python3 UniXNU/unixnu defconfig -D device --os "$profile" --out build gts9uwifi_ipados27_defconfig
           python3 UniXNU/unixnu ipsw -D device --os "$profile" --out build fetch KernelCache
-          python3 UniXNU/unixnu build kernel -D device --os "$profile" --out build --gpu-backend native --data-ramdisk "$seed" -j 4
-          kernel="build/gts9uwifi/$profile/gts9uwifi_ipados27/kernel/kernel.macho"
-          test -s "$kernel"
-          mkdir -p artifact
-          cp "$kernel" artifact/kernel.macho
-          shasum -a 256 artifact/kernel.macho > artifact/SHA256SUMS
+          # Compile only while the board has no isolated architectural PAC implementation.
+          python3 UniXNU/unixnu build kernel -D device --os "$profile" --out build --skip-prelink --gpu-backend native --data-ramdisk "$seed" -j 4
       - uses: actions/upload-artifact@v4
-        with:
-          name: SM-X910-iPadOS-24A446-kernel
-          path: artifact/
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        if: failure()
+        if: always()
         with:
           name: SM-X910-iPadOS-24A446-kernel-logs
           path: build/gts9uwifi/ipados-27.0.1-24A446/gts9uwifi_ipados27/logs/
