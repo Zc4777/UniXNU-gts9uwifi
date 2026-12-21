@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   kernel:
@@ -35,6 +36,12 @@ jobs:
           ref: 358df514adf25918951b6391954964776d215315
           path: sheng
           persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: Clean-iPadOS-24A446-Data-seed
+          run-id: 50790869954
+          github-token: ${{ github.token }}
+          path: data-seed
       - name: Install the supported AppleClang toolchain
         run: |
           set -euo pipefail
@@ -48,11 +55,15 @@ jobs:
         run: |
           set -euo pipefail
           profile=ipados-27.0.1-24A446
+          seed=data-seed/data-24A446.dbr
+          shasum -a 256 -c <<'SHA256'
+          c8ccc7e4ca1781c0940e9eaa2035213c231b475093c86273e9a37cb7f7839ac4  data-seed/data-24A446.dbr
+          SHA256
           mkdir -p device/scripts/policies
           cp -R "sheng/scripts/policies/$profile" device/scripts/policies/
           python3 UniXNU/unixnu defconfig -D device --os "$profile" --out build gts9uwifi_ipados27_defconfig
           python3 UniXNU/unixnu ipsw -D device --os "$profile" --out build fetch KernelCache
-          python3 UniXNU/unixnu build kernel -D device --os "$profile" --out build --gpu-backend native -j 4
+          python3 UniXNU/unixnu build kernel -D device --os "$profile" --out build --gpu-backend native --data-ramdisk "$seed" -j 4
           kernel="build/gts9uwifi/$profile/gts9uwifi_ipados27/kernel/kernel.macho"
           test -s "$kernel"
           mkdir -p artifact
