@@ -290,7 +290,7 @@ include = ["ArmDTPlatform", "ArmCpu", "XnuPrelink", "DarwinBoot", "ShengUfs", "V
 [os_overrides."ipados-27.0.1-24A446".kernel]
 defconfig = "gts9uwifi_ipados27_defconfig"
 config_fragments = ["arch:configs/common.config", "os:configs/ipados.config"]
-patch_series = ["device:patches/xnu-12377/arm64e-series", "soc:patches/xnu-12377/series", "device:patches/xnu-12377/ipados27-series"]
+patch_series = ["device:patches/xnu-12377/arm64e-series", "soc:patches/xnu-12377/series", "device:patches/xnu-12377/ipados27-series", "device:patches/xnu-12377/series"]
 archives = [
   "build-corecrypto-14.py",
   "build-corecrypto-14.py --namespace",

@@ -1,0 +1,2 @@
+# Board initialization hooks for the iPadOS 27 source drivers.
+source-storage-runtime.patch
