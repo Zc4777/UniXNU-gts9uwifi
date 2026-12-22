@@ -1,0 +1,33 @@
+name: Validate SM8550 PAC build probes
+
+on:
+  push:
+    branches:
+      - build/ios27-nativemetal
+    paths:
+      - .github/workflows/validate-sm8550-pac.yml
+      - tests/sm8550-pac/**
+
+permissions:
+  contents: read
+
+jobs:
+  apple-clang:
+    runs-on: macos-26-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the iPadOS 27 arm64e compiler and assembler
+        run: |
+          set -euo pipefail
+          export DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer
+          xcodebuild -version
+          sdk=$(xcrun --sdk iphoneos --show-sdk-path)
+          for source in AppleClangProbe.S AuthenticatedNullProbe.c; do
+            xcrun --sdk iphoneos clang -target arm64e-apple-ios27.0 -mkernel \
+              -isysroot "$sdk" -Werror -c "tests/sm8550-pac/$source" \
+              -o "$RUNNER_TEMP/$source.o"
+            file "$RUNNER_TEMP/$source.o" | grep 'arm64e'
+          done
