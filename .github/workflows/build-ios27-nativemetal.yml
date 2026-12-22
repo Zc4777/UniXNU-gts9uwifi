@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   native-metal:
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -24,11 +24,9 @@ jobs:
       - name: Prepare Xcode and build tools
         run: |
           set -euo pipefail
-          xcode=/Applications/Xcode_26.6.app/Contents/Developer
-          test -d "$xcode" || { echo 'Xcode 26.6 is missing from the runner' >&2; exit 1; }
-          export DEVELOPER_DIR="$xcode"
-          xcrun --sdk iphoneos --show-sdk-version
-          echo "DEVELOPER_DIR=$xcode" >> "$GITHUB_ENV"
+          xcodebuild -version
+          sdk_version=$(xcrun --sdk iphoneos --show-sdk-version)
+          [[ "$sdk_version" == 27.* ]] || { echo "Expected an iOS 27 SDK, found $sdk_version" >&2; exit 1; }
           brew install bison glslang ninja pkgconf llvm rustup
           echo "$(brew --prefix bison)/bin" >> "$GITHUB_PATH"
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
